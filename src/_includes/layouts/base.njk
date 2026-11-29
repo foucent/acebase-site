@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title or site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}" />
+  <meta property="og:title" content="{{ title or site.title }}" />
+  <meta property="og:description" content="{{ description or site.description }}" />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/acebase.css" />
+</head>
+<body class="antialiased selection:bg-zinc-900 selection:text-white">
+
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#e4e4e7]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <span class="font-serif-brand text-xl sm:text-2xl font-bold tracking-tight text-zinc-900">{{ site.brand }}</span>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 bg-zinc-100 border border-zinc-200/80 px-2.5 py-0.5 rounded-full">{{ site.badge }}</span>
+        </a>
+        <button type="button" class="ab-crisp-open lg:hidden text-xs font-semibold text-zinc-900 underline" data-crisp-msg="Hello, I'd like some help with an order.">Chat</button>
+      </div>
+
+      <nav aria-label="Sections" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+        <a href="/" class="nav-link{% if page.url == '/' %} is-active{% endif %}">Home</a>
+        <a href="/first-order/" class="nav-link{% if '/first-order/' in page.url %} is-active{% endif %}">First order</a>
+        <a href="/news/" class="nav-link{% if '/news/' in page.url %} is-active{% endif %}">News</a>
+        <a href="/guides/" class="nav-link{% if '/guides/' in page.url %} is-active{% endif %}">Guides</a>
+      </nav>
+
+      <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-zinc-900 text-white text-xs font-semibold px-4 py-2 hover:bg-zinc-700 transition-colors ab-crisp-open" data-crisp-msg="Hello, I'd like some help with an order.">
+        Chat with us
+      </button>
+    </div>
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <footer class="border-t border-[#e4e4e7] bg-white py-10 px-4 text-center mt-16">
+    <p class="font-serif-brand text-base font-bold text-zinc-900">{{ site.brand }}</p>
+    <p class="text-xs text-zinc-500 mt-1.5">&copy; {{ site.year }} {{ site.brand }}. {{ site.footer }}</p>
+    <p class="text-[11px] text-zinc-400 mt-3">
+      <a href="/first-order/" class="underline">First order</a> ·
+      <a href="/news/" class="underline">News</a> ·
+      <a href="/guides/" class="underline">Guides</a>
+    </p>
+  </footer>
+
+  {% if page.url == "/" or "/category/" in page.url %}
+  <div id="gearModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6">
+    <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#e4e4e7] grid grid-cols-1 md:grid-cols-12 max-h-[92vh]">
+      <button type="button" id="closeGearBtn" aria-label="Close" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-zinc-900/75 hover:bg-zinc-900 text-white flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div class="md:col-span-7 bg-zinc-100 relative flex items-center justify-center overflow-hidden max-h-[52vh] md:max-h-[84vh]">
+        <img id="gmImage" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto bg-white">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="gmCategory" class="inline-block text-xs font-semibold tracking-wide bg-zinc-900 text-white px-3 py-1 rounded-full">Top-ups</span>
+          </div>
+          <h2 id="gmTitle" class="font-serif-brand text-2xl sm:text-[26px] font-bold text-zinc-900 leading-snug mt-4">Product</h2>
+          <p id="gmNote" class="text-sm text-zinc-600 leading-relaxed mt-3.5">We check the channel and the price, then confirm the total in chat before you pay.</p>
+          <div id="gmSpecsWrap" class="mt-4 hidden">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-2">Specs &amp; prices</p>
+            <div id="gmSpecs" class="max-h-44 overflow-y-auto rounded-xl border border-[#e4e4e7] divide-y divide-[#f4f4f5]"></div>
+          </div>
+        </div>
+        <div class="mt-7 pt-5 border-t border-[#e4e4e7] space-y-3">
+          <button id="gmQuote" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm py-3.5 px-5 rounded-xl transition-all shadow-sm">
+            <span>Get this price in chat</span><span aria-hidden="true">&rarr;</span>
+          </button>
+          <a id="gmDetail" href="#" class="hidden w-full text-center text-xs font-semibold text-zinc-700 underline underline-offset-2">Open the detail page</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if page.url == "/" or "/category/" in page.url %}
+  <script type="application/json" id="gear-data">{{ gear | dump | safe }}</script>
+  {% endif %}
+  <script src="/assets/js/crisp.js"></script>
+  <script src="/assets/js/sourcing.js"></script>
+  <script src="/assets/js/acebase.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: categories
+  size: 1
+  alias: category
+permalink: "/category/{{ category.slug }}/"
+eleventyComputed:
+  title: "{{ category.label }} — AceBase"
+  description: "{{ category.label }} bought for you from the brand supplier or Pinduoduo, JD and Taobao, then inspected and delivered."
+---
+<section class="ab-sb max-w-[1440px] mx-auto px-4 sm:px-6 pt-10">
+  <header class="max-w-2xl">
+    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">Category</p>
+    <h1 class="font-serif-brand text-3xl sm:text-4xl font-bold text-zinc-900 mt-1">{{ category.label }}</h1>
+    <p class="text-sm text-zinc-500 mt-3 leading-relaxed">
+      {{ category.count }} products. We check the channel and the price, then confirm the total in chat before you pay.
+    </p>
+  </header>
+
+  <div class="mt-6">
+    {% include "partials/filter-pills.njk" %}
+  </div>
+
+  <div class="masonry-grid mt-5" id="gear-grid">
+    {% for item in gear %}
+      {% if item.category == category.slug %}
+        {% set card = item %}
+        {% include "partials/gear-card.njk" %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
