@@ -1,0 +1,508 @@
+// Generated from acebase.cc/docs/index.md — FPS game products only.
+export default [
+  {
+    "id": "delta-force-wallpapers",
+    "category": "wallpapers",
+    "name": "Delta Force Wallpaper Pack",
+    "search": "delta force wallpapers wallpaper pack",
+    "price": "Free",
+    "tier": "42 wallpapers · free",
+    "image": "/assets/wallpapers/delta-force/01.jpg",
+    "alt": "Delta Force fan-art wallpaper pack",
+    "detailUrl": "",
+    "actionLabel": "Download pack",
+    "quoteName": "Delta Force Wallpaper Pack",
+    "quotePrice": "",
+    "images": [
+      "/assets/wallpapers/delta-force/01.jpg",
+      "/assets/wallpapers/delta-force/02.jpg",
+      "/assets/wallpapers/delta-force/03.jpg",
+      "/assets/wallpapers/delta-force/04.jpg",
+      "/assets/wallpapers/delta-force/05.jpg",
+      "/assets/wallpapers/delta-force/06.jpg",
+      "/assets/wallpapers/delta-force/07.jpg",
+      "/assets/wallpapers/delta-force/08.jpg",
+      "/assets/wallpapers/delta-force/09.jpg",
+      "/assets/wallpapers/delta-force/10.jpg",
+      "/assets/wallpapers/delta-force/11.jpg",
+      "/assets/wallpapers/delta-force/12.jpg",
+      "/assets/wallpapers/delta-force/13.jpg",
+      "/assets/wallpapers/delta-force/14.jpg",
+      "/assets/wallpapers/delta-force/15.jpg",
+      "/assets/wallpapers/delta-force/16.jpg",
+      "/assets/wallpapers/delta-force/17.jpg",
+      "/assets/wallpapers/delta-force/18.jpg",
+      "/assets/wallpapers/delta-force/19.jpg",
+      "/assets/wallpapers/delta-force/20.jpg",
+      "/assets/wallpapers/delta-force/21.jpg",
+      "/assets/wallpapers/delta-force/22.jpg",
+      "/assets/wallpapers/delta-force/23.jpg",
+      "/assets/wallpapers/delta-force/24.jpg",
+      "/assets/wallpapers/delta-force/25.jpg",
+      "/assets/wallpapers/delta-force/26.jpg",
+      "/assets/wallpapers/delta-force/27.jpg",
+      "/assets/wallpapers/delta-force/28.jpg",
+      "/assets/wallpapers/delta-force/29.jpg",
+      "/assets/wallpapers/delta-force/30.jpg",
+      "/assets/wallpapers/delta-force/31.jpg",
+      "/assets/wallpapers/delta-force/32.jpg",
+      "/assets/wallpapers/delta-force/33.jpg",
+      "/assets/wallpapers/delta-force/34.jpg",
+      "/assets/wallpapers/delta-force/35.jpg",
+      "/assets/wallpapers/delta-force/36.jpg",
+      "/assets/wallpapers/delta-force/37.jpg",
+      "/assets/wallpapers/delta-force/38.jpg",
+      "/assets/wallpapers/delta-force/39.jpg",
+      "/assets/wallpapers/delta-force/40.jpg",
+      "/assets/wallpapers/delta-force/41.jpg",
+      "/assets/wallpapers/delta-force/42.jpg"
+    ],
+    "downloadUrl": "/assets/wallpapers/delta-force-wallpapers.zip"
+  },
+  {
+    "id": "pubg-mobile",
+    "category": "topup",
+    "name": "PUBG Mobile UC",
+    "search": "pubg mobile uc topup top-up",
+    "price": "From $0.80",
+    "tier": "60 UC",
+    "image": "/assets/digital/pubg-mobile-square.png",
+    "alt": "PUBG Mobile UC wordmark",
+    "detailUrl": "/top-ups/pubg-mobile/",
+    "actionLabel": "Get channel coupons",
+    "quoteName": "PUBG Mobile UC — 60 UC",
+    "quotePrice": "0.80",
+    "specs": [
+      {
+        "name": "PUBG Mobile UC — 60 UC",
+        "price": "0.80",
+        "label": "60 UC",
+        "priceText": "$0.80"
+      },
+      {
+        "name": "PUBG Mobile UC — 300 + 25 UC",
+        "price": "3.94",
+        "label": "300 + 25 UC",
+        "priceText": "$3.94"
+      },
+      {
+        "name": "PUBG Mobile UC — 600 + 60 UC",
+        "price": "7.88",
+        "label": "600 + 60 UC",
+        "priceText": "$7.88"
+      },
+      {
+        "name": "PUBG Mobile UC — 1500 + 300 UC",
+        "price": "20.10",
+        "label": "1500 + 300 UC",
+        "priceText": "$20.10"
+      },
+      {
+        "name": "PUBG Mobile UC — 3000 + 850 UC",
+        "price": "40.21",
+        "label": "3000 + 850 UC",
+        "priceText": "$40.21"
+      },
+      {
+        "name": "PUBG Mobile UC — 6000 + 2100 UC",
+        "price": "80.40",
+        "label": "6000 + 2100 UC",
+        "priceText": "$80.40"
+      },
+      {
+        "name": "PUBG Mobile UC — 12000 + 4200 UC",
+        "price": "160.80",
+        "label": "12000 + 4200 UC",
+        "priceText": "$160.80"
+      },
+      {
+        "name": "PUBG Mobile UC — 18000 + 6300 UC",
+        "price": "241.21",
+        "label": "18000 + 6300 UC",
+        "priceText": "$241.21"
+      },
+      {
+        "name": "PUBG Mobile UC — 24000 + 8400 UC",
+        "price": "321.61",
+        "label": "24000 + 8400 UC",
+        "priceText": "$321.61"
+      },
+      {
+        "name": "PUBG Mobile UC — 30000 + 10500 UC",
+        "price": "402.01",
+        "label": "30000 + 10500 UC",
+        "priceText": "$402.01"
+      }
+    ]
+  },
+  {
+    "id": "pubg-gcoin",
+    "category": "topup",
+    "name": "PUBG G-COIN",
+    "search": "pubg g-coin topup top-up",
+    "price": "From $0.86",
+    "tier": "100 G-COIN",
+    "image": "/assets/digital/pubg-gcoin-square.png",
+    "alt": "PUBG G-COIN wordmark",
+    "detailUrl": "",
+    "actionLabel": "Get channel coupons",
+    "quoteName": "PUBG G-COIN — 100 G-COIN",
+    "quotePrice": "0.86",
+    "specs": [
+      {
+        "name": "PUBG G-COIN — 100 G-COIN",
+        "price": "0.86",
+        "label": "100 G-COIN",
+        "priceText": "$0.86"
+      },
+      {
+        "name": "PUBG G-COIN — 510 G-COIN",
+        "price": "3.88",
+        "label": "510 G-COIN",
+        "priceText": "$3.88"
+      },
+      {
+        "name": "PUBG G-COIN — 1050 G-COIN",
+        "price": "7.77",
+        "label": "1050 G-COIN",
+        "priceText": "$7.77"
+      },
+      {
+        "name": "PUBG G-COIN — 2700 G-COIN",
+        "price": "19.42",
+        "label": "2700 G-COIN",
+        "priceText": "$19.42"
+      },
+      {
+        "name": "PUBG G-COIN — 5500 G-COIN",
+        "price": "38.83",
+        "label": "5500 G-COIN",
+        "priceText": "$38.83"
+      },
+      {
+        "name": "PUBG G-COIN — 11200 G-COIN",
+        "price": "77.67",
+        "label": "11200 G-COIN",
+        "priceText": "$77.67"
+      }
+    ]
+  },
+  {
+    "id": "arena-breakout",
+    "category": "topup",
+    "name": "Arena Breakout",
+    "search": "arena breakout topup top-up",
+    "price": "From $0.75",
+    "tier": "60 + 6 Bonds",
+    "image": "/assets/digital/arena-breakout-square.png",
+    "alt": "Arena Breakout wordmark",
+    "detailUrl": "",
+    "actionLabel": "Get channel coupons",
+    "quoteName": "Arena Breakout — 60 + 6 Bonds",
+    "quotePrice": "0.75",
+    "specs": [
+      {
+        "name": "Arena Breakout — 60 + 6 Bonds",
+        "price": "0.75",
+        "label": "60 + 6 Bonds",
+        "priceText": "$0.75"
+      },
+      {
+        "name": "Arena Breakout — 310 + 25 Bonds",
+        "price": "3.80",
+        "label": "310 + 25 Bonds",
+        "priceText": "$3.80"
+      },
+      {
+        "name": "Arena Breakout — 630 + 45 Bonds",
+        "price": "7.44",
+        "label": "630 + 45 Bonds",
+        "priceText": "$7.44"
+      },
+      {
+        "name": "Arena Breakout — 1580 + 110 Bonds",
+        "price": "18.51",
+        "label": "1580 + 110 Bonds",
+        "priceText": "$18.51"
+      },
+      {
+        "name": "Arena Breakout — 3200 + 200 Bonds",
+        "price": "37.56",
+        "label": "3200 + 200 Bonds",
+        "priceText": "$37.56"
+      },
+      {
+        "name": "Arena Breakout — 6500 + 320 Bonds",
+        "price": "72.39",
+        "label": "6500 + 320 Bonds",
+        "priceText": "$72.39"
+      },
+      {
+        "name": "Arena Breakout — 13000 + 640 Bonds",
+        "price": "144.77",
+        "label": "13000 + 640 Bonds",
+        "priceText": "$144.77"
+      }
+    ]
+  },
+  {
+    "id": "delta-force",
+    "category": "topup",
+    "name": "Delta Force",
+    "search": "delta force topup top-up",
+    "price": "From $0.40",
+    "tier": "30 Coins",
+    "image": "/assets/digital/delta-force-square.png",
+    "alt": "Delta Force wordmark",
+    "detailUrl": "",
+    "actionLabel": "Get channel coupons",
+    "quoteName": "Delta Force — 30 Coins",
+    "quotePrice": "0.40",
+    "specs": [
+      {
+        "name": "Delta Force — 30 Coins",
+        "price": "0.40",
+        "label": "30 Coins",
+        "priceText": "$0.40"
+      },
+      {
+        "name": "Delta Force — 60 Coins",
+        "price": "0.75",
+        "label": "60 Coins",
+        "priceText": "$0.75"
+      },
+      {
+        "name": "Delta Force — 300 + 20 Coins",
+        "price": "3.79",
+        "label": "300 + 20 Coins",
+        "priceText": "$3.79"
+      },
+      {
+        "name": "Delta Force — 420 + 40 Coins",
+        "price": "5.35",
+        "label": "420 + 40 Coins",
+        "priceText": "$5.35"
+      },
+      {
+        "name": "Delta Force — 680 + 70 Coins",
+        "price": "7.58",
+        "label": "680 + 70 Coins",
+        "priceText": "$7.58"
+      },
+      {
+        "name": "Delta Force — 1280 + 200 Coins",
+        "price": "15.82",
+        "label": "1280 + 200 Coins",
+        "priceText": "$15.82"
+      },
+      {
+        "name": "Delta Force — 1680 + 300 Coins",
+        "price": "19.90",
+        "label": "1680 + 300 Coins",
+        "priceText": "$19.90"
+      },
+      {
+        "name": "Delta Force — 3280 + 670 Coins",
+        "price": "39.52",
+        "label": "3280 + 670 Coins",
+        "priceText": "$39.52"
+      },
+      {
+        "name": "Delta Force — 6480 + 1620 Coins",
+        "price": "76.91",
+        "label": "6480 + 1620 Coins",
+        "priceText": "$76.91"
+      }
+    ]
+  },
+  {
+    "id": "valorant",
+    "category": "topup",
+    "name": "VALORANT",
+    "search": "valorant topup top-up",
+    "price": "From $3.15",
+    "tier": "475 VP",
+    "image": "/assets/digital/valorant-square.png",
+    "alt": "VALORANT wordmark",
+    "detailUrl": "",
+    "actionLabel": "Get channel coupons",
+    "quoteName": "VALORANT — 475 VP",
+    "quotePrice": "3.15",
+    "specs": [
+      {
+        "name": "VALORANT — 475 VP",
+        "price": "3.15",
+        "label": "475 VP",
+        "priceText": "$3.15"
+      },
+      {
+        "name": "VALORANT — 1000 VP",
+        "price": "6.28",
+        "label": "1000 VP",
+        "priceText": "$6.28"
+      },
+      {
+        "name": "VALORANT — 2050 VP",
+        "price": "13.01",
+        "label": "2050 VP",
+        "priceText": "$13.01"
+      },
+      {
+        "name": "VALORANT — 3650 VP",
+        "price": "22.95",
+        "label": "3650 VP",
+        "priceText": "$22.95"
+      },
+      {
+        "name": "VALORANT — 5350 VP",
+        "price": "32.76",
+        "label": "5350 VP",
+        "priceText": "$32.76"
+      },
+      {
+        "name": "VALORANT — 11000 VP",
+        "price": "65.00",
+        "label": "11000 VP",
+        "priceText": "$65"
+      }
+    ]
+  },
+  {
+    "id": "cs2",
+    "category": "topup",
+    "name": "CS2 Skins &amp; Credits",
+    "search": "cs2 skins &amp; credits topup top-up",
+    "price": "From $2.29",
+    "tier": "CS2 Case Key",
+    "image": "/assets/digital/cs2-square.png",
+    "alt": "CS2 Skins &amp; Credits wordmark",
+    "detailUrl": "",
+    "actionLabel": "Get channel coupons",
+    "quoteName": "CS2 Skins &amp; Credits — CS2 Case Key",
+    "quotePrice": "2.29",
+    "specs": [
+      {
+        "name": "CS2 Skins &amp; Credits — CS2 Case Key",
+        "price": "2.29",
+        "label": "CS2 Case Key",
+        "priceText": "$2.29"
+      },
+      {
+        "name": "CS2 Skins &amp; Credits — Steam Wallet $5",
+        "price": "4.69",
+        "label": "Steam Wallet $5",
+        "priceText": "$4.69"
+      },
+      {
+        "name": "CS2 Skins &amp; Credits — Steam Wallet $10",
+        "price": "9.39",
+        "label": "Steam Wallet $10",
+        "priceText": "$9.39"
+      },
+      {
+        "name": "CS2 Skins &amp; Credits — Steam Wallet $20",
+        "price": "18.79",
+        "label": "Steam Wallet $20",
+        "priceText": "$18.79"
+      }
+    ]
+  },
+  {
+    "id": "apex-legends",
+    "category": "cdkeys",
+    "name": "Apex Legends Coins",
+    "search": "apex legends coins cdkeys cdkey",
+    "price": "From $11.12",
+    "tier": "1000 Coins",
+    "image": "/assets/digital/apex-legends-square.png",
+    "alt": "Apex Legends Coins wordmark",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Apex Legends Coins — 1000 Coins",
+    "quotePrice": "11.12",
+    "specs": [
+      {
+        "name": "Apex Legends Coins — 1000 Coins",
+        "price": "11.12",
+        "label": "1000 Coins",
+        "priceText": "$11.12"
+      },
+      {
+        "name": "Apex Legends Coins — 2150 Coins",
+        "price": "22.43",
+        "label": "2150 Coins",
+        "priceText": "$22.43"
+      },
+      {
+        "name": "Apex Legends Coins — 4350 Coins",
+        "price": "37.27",
+        "label": "4350 Coins",
+        "priceText": "$37.27"
+      },
+      {
+        "name": "Apex Legends Coins — 6700 Coins",
+        "price": "55.29",
+        "label": "6700 Coins",
+        "priceText": "$55.29"
+      },
+      {
+        "name": "Apex Legends Coins — 10500 Coins",
+        "price": "112.68",
+        "label": "10500 Coins",
+        "priceText": "$112.68"
+      }
+    ]
+  },
+  {
+    "id": "pubg-gcoins",
+    "category": "cdkeys",
+    "name": "PUBG G-COIN CDK",
+    "search": "pubg g-coin cdk cdkeys cdkey",
+    "price": "From $0.91",
+    "tier": "100 coin",
+    "image": "/assets/digital/pubg-gcoins-square.png",
+    "alt": "PUBG G-COIN CDK wordmark",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "PUBG G-COIN CDK — 100 coin",
+    "quotePrice": "0.91",
+    "specs": [
+      {
+        "name": "PUBG G-COIN CDK — 100 coin",
+        "price": "0.91",
+        "label": "100 coin",
+        "priceText": "$0.91"
+      },
+      {
+        "name": "PUBG G-COIN CDK — 510 coin",
+        "price": "4.56",
+        "label": "510 coin",
+        "priceText": "$4.56"
+      },
+      {
+        "name": "PUBG G-COIN CDK — 1050 coin",
+        "price": "8.93",
+        "label": "1050 coin",
+        "priceText": "$8.93"
+      },
+      {
+        "name": "PUBG G-COIN CDK — 2700 coin",
+        "price": "22.82",
+        "label": "2700 coin",
+        "priceText": "$22.82"
+      },
+      {
+        "name": "PUBG G-COIN CDK — 5500 coin",
+        "price": "44.65",
+        "label": "5500 coin",
+        "priceText": "$44.65"
+      },
+      {
+        "name": "PUBG G-COIN CDK — 11200 coin",
+        "price": "88.60",
+        "label": "11200 coin",
+        "priceText": "$88.60"
+      }
+    ]
+  }
+];

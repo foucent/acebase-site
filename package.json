@@ -1,0 +1,18 @@
+{
+  "name": "acebase-lookbook",
+  "version": "1.0.0",
+  "description": "AceBase rebuilt on the lookbook frame \u2014 Eleventy + Tailwind masonry catalogue, category filters and live-chat quotes.",
+  "main": "index.js",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port=8082",
+    "clean": "rm -rf _site"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}
