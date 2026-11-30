@@ -1,11 +1,45 @@
-// Generated from acebase.cc/docs/index.md — FPS products + ITX builds + wallpaper pack.
+// Generated — acebase catalogue with ITX builds, the SGM mousepad line and the wallpaper pack.
+// The four ITX entries carry a priceCents value (integer cents): they are the only items sold
+// directly (PayPal), and the amounts are TEST values until real prices land.
 export default [
+  {
+    "id": "uno-sgm-mousepad-line",
+    "category": "mousepad",
+    "name": "Uno-SGM Mousepad Line (SE)",
+    "search": "uno sgm mousepad line lotos lotus clove focus anemone",
+    "price": "Price on request",
+    "tier": "Lotus · Clove · Focus · Anemone",
+    "image": "/assets/mousepads/sgm-lineup.jpg",
+    "alt": "Uno-SGM SE mousepad line: Lotus, Clove, Focus and Anemone",
+    "detailUrl": "/mousepad/uno-sgm-mousepad-line/",
+    "actionLabel": "Ask about this line",
+    "quoteName": "Uno-SGM Mousepad Line (SE)",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/sgm-lineup.jpg",
+      "/assets/mousepads/sgm-lotus-se/01.jpg",
+      "/assets/mousepads/sgm-clove-se/01.jpg",
+      "/assets/mousepads/sgm-focus-se/01.jpg",
+      "/assets/mousepads/sgm-anemone-se/01.jpg"
+    ],
+    "desc": "Glide ranking across the line: Anemone > Lotus > Focus > Clove.\n\nLotus SE — the standard edition of the Lotus PRO: a balanced, neutral pad with the same fast-start, slow-glide cloth. Dry, very durable and with more stopping power than most neutral pads; the mid base keeps the feel consistent. The all-rounder of the SGM line, and it works across sensitivities.\n\nClove SE — the control pad of the line and the author's favourite. Very powerful, extremely soft and skin-friendly, built for aiming: it stops exactly where you point it, and the X and Y axes start and glide together. The slowest, most tacky SGM pad — close to a 99Soft but more comfortable and longer-lasting — and it stays balanced even on big swipes. Recommended for low-to-mid sensitivity arm players.\n\nFocus SE — the aim-plateau pad. Surface and speed sit close to a SteelSeries QcK Heavy, a little more abrasive; it is not for beginners and needs strong mouse control or it can catch. If you have used a ZED Pro, that is the reference. Start and glide are very consistent. Recommended for low-to-mid sensitivity wrist players.\n\nAnemone SE — effectively a faster Lotus: quicker to start, one of the few fast-start, slow-glide neutral-slightly-fast pads. The weave gives visible texture and fine highlights under the mouse, with the Y axis a touch slower than X; the texture feels like it helps both the stop and the start. Not for small mouse feet — the glide changes versus large feet — and recommended for mid-to-high sensitivity wrist players who are bored of ordinary pads.",
+    "paragraphs": [
+      "Glide ranking across the line: Anemone > Lotus > Focus > Clove.",
+      "Lotus SE — the standard edition of the Lotus PRO: a balanced, neutral pad with the same fast-start, slow-glide cloth. Dry, very durable and with more stopping power than most neutral pads; the mid base keeps the feel consistent. The all-rounder of the SGM line, and it works across sensitivities.",
+      "Clove SE — the control pad of the line and the author's favourite. Very powerful, extremely soft and skin-friendly, built for aiming: it stops exactly where you point it, and the X and Y axes start and glide together. The slowest, most tacky SGM pad — close to a 99Soft but more comfortable and longer-lasting — and it stays balanced even on big swipes. Recommended for low-to-mid sensitivity arm players.",
+      "Focus SE — the aim-plateau pad. Surface and speed sit close to a SteelSeries QcK Heavy, a little more abrasive; it is not for beginners and needs strong mouse control or it can catch. If you have used a ZED Pro, that is the reference. Start and glide are very consistent. Recommended for low-to-mid sensitivity wrist players.",
+      "Anemone SE — effectively a faster Lotus: quicker to start, one of the few fast-start, slow-glide neutral-slightly-fast pads. The weave gives visible texture and fine highlights under the mouse, with the Y axis a touch slower than X; the texture feels like it helps both the stop and the start. Not for small mouse feet — the glide changes versus large feet — and recommended for mid-to-high sensitivity wrist players who are bored of ordinary pads."
+    ],
+    "summary": "Four SE pads from the Uno-SGM line — Lotus, Clove, Focus and Anemone — ranked here from fastest to most controlled, with the full review on its own page.",
+    "detailLabel": "Read the full review"
+  },
   {
     "id": "itx-pink-white-dream-build",
     "category": "itx",
     "name": "Pink & White ITX Dream Build",
     "search": "pink & white itx dream build itx build pc 十一",
-    "price": "Price on request",
+    "price": "$1,299.00",
+    "priceCents": 129900,
     "tier": "",
     "image": "/assets/itx/itx-pink-white-dream-build/01.jpg",
     "alt": "Pink & White ITX Dream Build",
@@ -25,7 +59,8 @@ export default [
     "category": "itx",
     "name": "What Is ITX? — Type P2 Build",
     "search": "what is itx? — type p2 build itx build pc 什么才是itx",
-    "price": "Price on request",
+    "price": "$1,699.00",
+    "priceCents": 169900,
     "tier": "",
     "image": "/assets/itx/itx-type-p2-build/01.jpg",
     "alt": "What Is ITX? — Type P2 Build",
@@ -47,7 +82,8 @@ export default [
     "category": "itx",
     "name": "HAIRBLADE ITX Case",
     "search": "hairblade itx case itx build pc 机箱还是得有设计",
-    "price": "Price on request",
+    "price": "$219.00",
+    "priceCents": 21900,
     "tier": "",
     "image": "/assets/itx/itx-hairblade-case/01.jpg",
     "alt": "HAIRBLADE ITX Case",
@@ -70,7 +106,8 @@ export default [
     "category": "itx",
     "name": "Dorm Room ITX Setup",
     "search": "dorm room itx setup itx build pc itx才是宿舍最优选",
-    "price": "Price on request",
+    "price": "$1,099.00",
+    "priceCents": 109900,
     "tier": "",
     "image": "/assets/itx/itx-dorm-room-setup/01.jpg",
     "alt": "Dorm Room ITX Setup",
@@ -455,37 +492,37 @@ export default [
   {
     "id": "cs2",
     "category": "topup",
-    "name": "CS2 Skins &amp; Credits",
-    "search": "cs2 skins &amp; credits topup top-up",
+    "name": "CS2 Skins & Credits",
+    "search": "cs2 skins & credits topup top-up",
     "price": "From $2.29",
     "tier": "CS2 Case Key",
     "image": "/assets/digital/cs2-square.png",
-    "alt": "CS2 Skins &amp; Credits wordmark",
+    "alt": "CS2 Skins & Credits wordmark",
     "detailUrl": "",
     "actionLabel": "Get channel coupons",
-    "quoteName": "CS2 Skins &amp; Credits — CS2 Case Key",
+    "quoteName": "CS2 Skins & Credits — CS2 Case Key",
     "quotePrice": "2.29",
     "specs": [
       {
-        "name": "CS2 Skins &amp; Credits — CS2 Case Key",
+        "name": "CS2 Skins & Credits — CS2 Case Key",
         "price": "2.29",
         "label": "CS2 Case Key",
         "priceText": "$2.29"
       },
       {
-        "name": "CS2 Skins &amp; Credits — Steam Wallet $5",
+        "name": "CS2 Skins & Credits — Steam Wallet $5",
         "price": "4.69",
         "label": "Steam Wallet $5",
         "priceText": "$4.69"
       },
       {
-        "name": "CS2 Skins &amp; Credits — Steam Wallet $10",
+        "name": "CS2 Skins & Credits — Steam Wallet $10",
         "price": "9.39",
         "label": "Steam Wallet $10",
         "priceText": "$9.39"
       },
       {
-        "name": "CS2 Skins &amp; Credits — Steam Wallet $20",
+        "name": "CS2 Skins & Credits — Steam Wallet $20",
         "price": "18.79",
         "label": "Steam Wallet $20",
         "priceText": "$18.79"

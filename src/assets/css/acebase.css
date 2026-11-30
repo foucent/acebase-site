@@ -253,3 +253,23 @@ body {
 }
 
 .ab-crisp-close.is-visible { display: flex; }
+
+/* Quick view: an item sold directly keeps the PayPal button as the primary
+   action, so the chat quote drops to a quiet outline beside it. */
+#gmQuote.is-quiet {
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+  box-shadow: none;
+}
+#gmQuote.is-quiet:hover {
+  background: #fafafa;
+  color: #18181b;
+}
+
+/* Checkout form: the field border turns red only after a PayPal click was
+   rejected for a missing value. */
+.ab-field.is-invalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+}

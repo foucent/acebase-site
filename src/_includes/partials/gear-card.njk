@@ -1,4 +1,4 @@
-{% set isDigital = card.category in ["topup", "cdkeys", "giftcards", "wallpapers", "itx"] %}
+{% set isDigital = card.category in ["topup", "cdkeys", "giftcards", "wallpapers", "itx", "mousepad"] %}
 {% set primary = card.specs[0] if card.specs else null %}
 <article id="{{ card.id }}" class="masonry-item bg-white rounded-2xl border border-[#e4e4e7] overflow-hidden shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col"
          data-gear-id="{{ card.id }}"
@@ -20,6 +20,11 @@
     <h3 class="text-[15px] font-semibold text-zinc-900 leading-snug cursor-pointer hover:text-zinc-600 transition-colors"
         data-open-gear="{{ card.id }}">{{ card.name }}</h3>
     {% if card.tier and not card.specs %}<p class="text-[11px] font-medium text-zinc-400 mt-1">{{ card.tier }}</p>{% endif %}
+    {% if card.summary %}
+    <p class="mt-2 text-xs text-zinc-500 leading-relaxed">{{ card.summary }}</p>
+    {% elif card.category == "mousepad" and card.desc %}
+    <p class="mt-2 text-xs text-zinc-500 leading-relaxed">{{ card.desc }}</p>
+    {% endif %}
 
     {% if card.specs %}
     <div class="mt-2 border-t border-zinc-100 pt-2">
@@ -46,7 +51,15 @@
 
     <div class="mt-auto pt-3 border-t border-zinc-100 flex items-center justify-between gap-2">
       <span class="text-sm font-bold text-zinc-900" data-card-price>{% if primary %}{{ primary.priceText }}{% else %}{{ card.price }}{% endif %}</span>
-      {% if card.downloadUrl %}
+      {% if card.priceCents %}
+      <button type="button"
+              class="ab-buy inline-flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
+              aria-label="Buy {{ card.name }} with PayPal"
+              data-buy-id="{{ card.id }}">
+        <span>Buy now</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+      {% elif card.downloadUrl %}
       <a href="{{ card.downloadUrl }}" download
          class="inline-flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
          aria-label="{{ card.actionLabel }} — {{ card.quoteName }}">
@@ -65,7 +78,7 @@
       {% endif %}
     </div>
     {% if card.detailUrl %}
-    <a href="{{ card.detailUrl }}" class="mt-2 text-[11px] font-semibold text-zinc-500 underline underline-offset-2 hover:text-zinc-900">Open the detail page</a>
+    <a href="{{ card.detailUrl }}" class="mt-2 text-[11px] font-semibold text-zinc-500 underline underline-offset-2 hover:text-zinc-900">{{ card.detailLabel or "Open the detail page" }}</a>
     {% endif %}
   </div>
 </article>

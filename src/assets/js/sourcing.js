@@ -40,6 +40,13 @@
           "\n\nPlease tell me the parts, the price and how I can order it."
         );
       }
+      if (btn.closest('[data-category="mousepad"]')) {
+        return (
+          "Hello, I'd like to ask about this mousepad line:\n\n" +
+          line +
+          "\n\nPlease tell me the price and how I can order it."
+        );
+      }
       if (btn.closest('[data-category="topup"]')) {
         return (
           "Hello, I'd like the channel coupons for:\n\n" +
