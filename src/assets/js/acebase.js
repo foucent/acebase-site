@@ -179,7 +179,7 @@
     var labels = {
       mouse: "Mice", keyboard: "Keyboards", mousepad: "Mousepads",
       monitor: "Monitors", headset: "Headsets", chair: "Chairs",
-      topup: "Top-ups", cdkeys: "CDKeys", giftcards: "Gift-cards",
+      topup: "Top-ups", giftcards: "Gift-cards",
       wallpapers: "Wallpapers", itx: "ITX"
     };
     var activeSpec = null;

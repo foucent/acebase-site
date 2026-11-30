@@ -1,4 +1,4 @@
-{% set isDigital = card.category in ["topup", "cdkeys", "giftcards", "wallpapers", "itx", "mousepad"] %}
+{% set isDigital = card.category in ["topup", "giftcards", "wallpapers", "itx", "mousepad"] %}
 {% set primary = card.specs[0] if card.specs else null %}
 <article id="{{ card.id }}" class="masonry-item bg-white rounded-2xl border border-[#e4e4e7] overflow-hidden shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col"
          data-gear-id="{{ card.id }}"

@@ -531,7 +531,7 @@ export default [
   },
   {
     "id": "apex-legends",
-    "category": "cdkeys",
+    "category": "topup",
     "name": "Apex Legends Coins",
     "search": "apex legends coins cdkeys cdkey",
     "price": "From $11.12",
@@ -577,7 +577,7 @@ export default [
   },
   {
     "id": "pubg-gcoins",
-    "category": "cdkeys",
+    "category": "topup",
     "name": "PUBG G-COIN CDK",
     "search": "pubg g-coin cdk cdkeys cdkey",
     "price": "From $0.91",
