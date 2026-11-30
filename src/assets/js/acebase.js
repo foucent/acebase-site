@@ -53,6 +53,10 @@
     var line = spec
       ? spec.name + " — " + spec.priceText + " each"
       : item.quoteName + (item.quotePrice ? " — " + money(item.quotePrice) + " each" : "");
+    if (item.category === "itx") {
+      return "Hello, I'd like to ask about this build:\n\n" + line +
+        "\n\nPlease tell me the parts, the price and how I can order it.";
+    }
     if (item.category === "topup") {
       return "Hello, I'd like the channel coupons for:\n\n" + line +
         "\n\nPlease reply in the chat with which channel it is bought on, and any coupons that apply.";
@@ -219,6 +223,9 @@
       if (item.downloadUrl) {
         el.note.textContent = "A free pack of Delta Force fan-art wallpapers. Download the ZIP and use it on any screen.";
         el.quote.innerHTML = '<span>Download the pack</span><span aria-hidden="true">&darr;</span>';
+      } else if (item.category === "itx" && item.desc) {
+        el.note.textContent = item.desc;
+        el.quote.innerHTML = '<span>Ask about this build</span><span aria-hidden="true">&rarr;</span>';
       } else {
         el.note.textContent = "We check the channel and the price, then confirm the total in chat before you pay.";
         el.quote.innerHTML = '<span>Get this price in chat</span><span aria-hidden="true">&rarr;</span>';

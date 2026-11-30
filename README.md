@@ -13,8 +13,8 @@ from the extracted data.
 
 | Original | Here |
 | --- | --- |
-| 9 shelf cards (6 FPS top-ups + 2 CDKeys + 1 wallpaper pack) | `src/_data/gear.js`, rendered as a masonry grid |
-| 3 category pills | instant filter on `/`, static pages at `/category/<slug>/` |
+| 13 shelf cards (6 FPS top-ups + 2 CDKeys + 1 wallpaper pack + 4 ITX builds) | `src/_data/gear.js`, rendered as a masonry grid |
+| 4 category pills | instant filter on `/`, static pages at `/category/<slug>/` |
 | 10 news cards + 10 detail pages | `/news/` + `/news/<slug>/` |
 | 19 settings guides + 19 detail pages | `/guides/` + `/guides/<slug>/` |
 | `/first-order/` walkthrough | rewritten in the new frame |
@@ -32,6 +32,7 @@ from the extracted data.
 - **Quote buttons** — every card keeps the original `ab-request` contract:
   `sourcing.js` opens Crisp with the product name and price; top-ups ask for
   channel coupons instead.
+- **ITX builds** — four build cards from the tech folder, each rotating through its own 3–6 photos per visit.
 - **Wallpaper pack** — the Delta Force card rotates through 42 images, one per
   visit (`data-rotate-images` + a random pick in `acebase.js`); the quick view
   picks another from the same set. The pack is **free**: the card and modal
@@ -57,8 +58,8 @@ C:\1Work\penv\Scripts\python.exe -m http.server 8090 --bind 0.0.0.0
 
 ```
 src/
-  _data/gear.js        9 FPS products + the Delta Force wallpaper pack
-  _data/categories.js  the three category pills and their counts
+  _data/gear.js        9 FPS products + the Delta Force wallpaper pack + 4 ITX builds
+  _data/categories.js  the four category pills and their counts
   _data/news.js        10 news cards
   _data/guides.js      19 guide cards
   _data/labels.json    category slug → label
