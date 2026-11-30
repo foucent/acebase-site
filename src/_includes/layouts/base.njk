@@ -55,14 +55,21 @@
 
   {% if page.url == "/" or "/category/" in page.url %}
   <div id="gearModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6">
-    <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#e4e4e7] grid grid-cols-1 md:grid-cols-12 max-h-[92vh]">
+    <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#e4e4e7] grid grid-cols-1 md:grid-cols-12 max-h-[92vh] md:h-[86vh] md:max-h-[760px]">
       <button type="button" id="closeGearBtn" aria-label="Close" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-zinc-900/75 hover:bg-zinc-900 text-white flex items-center justify-center transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
-      <div class="md:col-span-7 bg-zinc-100 relative flex items-center justify-center overflow-hidden max-h-[52vh] md:max-h-[84vh]">
-        <img id="gmImage" src="" alt="" class="w-full h-full object-cover" />
+      <div class="md:col-span-7 bg-zinc-100 relative overflow-hidden h-[42vh] md:h-full min-h-0">
+        <img id="gmImage" src="" alt="" class="absolute inset-0 w-full h-full object-cover cursor-pointer" />
+        <button type="button" id="gmPrev" aria-label="Previous image" class="gm-arrow absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-zinc-900/70 hover:bg-zinc-900 text-white items-center justify-center transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6" /></svg>
+        </button>
+        <button type="button" id="gmNext" aria-label="Next image" class="gm-arrow absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-zinc-900/70 hover:bg-zinc-900 text-white items-center justify-center transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" /></svg>
+        </button>
+        <span id="gmCounter" class="hidden absolute bottom-3 left-3 z-10 bg-zinc-900/70 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full"></span>
       </div>
-      <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto bg-white">
+      <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto bg-white min-h-0">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <span id="gmCategory" class="inline-block text-xs font-semibold tracking-wide bg-zinc-900 text-white px-3 py-1 rounded-full">Top-ups</span>

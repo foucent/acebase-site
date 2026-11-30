@@ -163,7 +163,10 @@
       note: document.getElementById("gmNote"),
       detail: document.getElementById("gmDetail"),
       specsWrap: document.getElementById("gmSpecsWrap"),
-      specs: document.getElementById("gmSpecs")
+      specs: document.getElementById("gmSpecs"),
+      prev: document.getElementById("gmPrev"),
+      next: document.getElementById("gmNext"),
+      counter: document.getElementById("gmCounter")
     };
     var active = null;
     var labels = {
@@ -173,6 +176,37 @@
       wallpapers: "Wallpapers"
     };
     var activeSpec = null;
+    var gallery = { images: [], index: 0 };
+
+    function renderImage() {
+      if (!gallery.images.length) return;
+      el.image.src = gallery.images[gallery.index];
+      var multi = gallery.images.length > 1;
+      if (el.prev) el.prev.classList.toggle("is-on", multi);
+      if (el.next) el.next.classList.toggle("is-on", multi);
+      if (el.counter) {
+        el.counter.hidden = !multi;
+        if (multi) el.counter.textContent = (gallery.index + 1) + " / " + gallery.images.length;
+      }
+    }
+
+    function stepImage(delta) {
+      if (gallery.images.length < 2) return;
+      gallery.index = (gallery.index + delta + gallery.images.length) % gallery.images.length;
+      renderImage();
+    }
+
+    function startGallery(item) {
+      gallery.images = item.images && item.images.length ? item.images.slice() : [item.image];
+      var card = document.querySelector('[data-gear-id="' + item.id + '"]');
+      var shown = card ? card.querySelector("img") : null;
+      var idx = shown ? gallery.images.indexOf(shown.getAttribute("src")) : -1;
+      if (idx === -1) {
+        idx = gallery.images.length > 1 ? Math.floor(Math.random() * gallery.images.length) : 0;
+      }
+      gallery.index = idx;
+      renderImage();
+    }
 
     function markSpec(rows, selected) {
       rows.forEach(function (r) { r.classList.toggle("is-selected", r === selected); });
@@ -213,8 +247,7 @@
       var item = byId.get(id);
       if (!item) return;
       active = item;
-      var image = item.images && item.images.length ? pick(item.images) : item.image;
-      el.image.src = image;
+      startGallery(item);
       el.image.alt = item.alt;
       el.category.textContent = labels[item.category] || item.category;
       el.title.textContent = item.name;
@@ -274,12 +307,20 @@
         openGear(opener.getAttribute("data-open-gear"));
         return;
       }
+      if (!modal.classList.contains("hidden")) {
+        if (event.key === "ArrowRight") { stepImage(1); return; }
+        if (event.key === "ArrowLeft") { stepImage(-1); return; }
+      }
       if (event.key === "Escape" && !modal.classList.contains("hidden")) closeGear();
     });
 
     modal.addEventListener("click", function (event) {
       if (event.target === modal) closeGear();
     });
+
+    if (el.prev) el.prev.addEventListener("click", function () { stepImage(-1); });
+    if (el.next) el.next.addEventListener("click", function () { stepImage(1); });
+    el.image.addEventListener("click", function () { stepImage(1); });
 
     el.quote.addEventListener("click", function () {
       if (!active) return;

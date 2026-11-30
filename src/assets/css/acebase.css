@@ -91,6 +91,15 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+/* Gallery arrows in the quick-view modal */
+.gm-arrow {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.gm-arrow.is-on { display: flex; }
+
 .spec-row { cursor: pointer; }
 
 .spec-row.is-selected {
