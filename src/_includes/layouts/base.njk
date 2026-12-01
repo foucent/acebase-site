@@ -18,10 +18,15 @@
 
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#e4e4e7]">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-      <a href="/" class="flex items-center gap-2.5 group shrink-0">
-        <span class="font-serif-brand text-xl sm:text-2xl font-bold tracking-tight text-zinc-900">{{ site.brand }}</span>
-        <span class="hidden xl:inline-block text-[11px] font-semibold uppercase tracking-wider text-zinc-600 bg-zinc-100 border border-zinc-200/80 px-2.5 py-0.5 rounded-full">{{ site.badge }}</span>
-      </a>
+      <div class="flex items-center gap-1.5 min-w-0">
+        <button type="button" id="navDrawerBtn" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu" class="lg:hidden -ml-2 w-10 h-10 shrink-0 rounded-full text-zinc-900 hover:bg-zinc-100 flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a href="/" class="flex items-center gap-2.5 group shrink-0">
+          <span class="font-serif-brand text-xl sm:text-2xl font-bold tracking-tight text-zinc-900">{{ site.brand }}</span>
+          <span class="hidden xl:inline-block text-[11px] font-semibold uppercase tracking-wider text-zinc-600 bg-zinc-100 border border-zinc-200/80 px-2.5 py-0.5 rounded-full">{{ site.badge }}</span>
+        </a>
+      </div>
 
       <nav aria-label="Sections" class="hidden lg:flex items-center gap-2">
         <a href="/" class="nav-link{% if page.url == '/' %} is-active{% endif %}">Home</a>
@@ -33,14 +38,9 @@
         <a href="/guides/" class="nav-link{% if '/guides/' in page.url %} is-active{% endif %}">Guides</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button type="button" id="navDrawerBtn" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu" class="lg:hidden w-10 h-10 -mr-1.5 rounded-full text-zinc-900 hover:bg-zinc-100 flex items-center justify-center transition-colors">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-        <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-zinc-900 text-white text-xs font-semibold px-4 py-2 hover:bg-zinc-700 transition-colors ab-crisp-open" data-crisp-msg="Hello, I'd like some help with an order.">
-          Chat with us
-        </button>
-      </div>
+      <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-zinc-900 text-white text-xs font-semibold px-4 py-2 hover:bg-zinc-700 transition-colors ab-crisp-open" data-crisp-msg="Hello, I'd like some help with an order.">
+        Chat with us
+      </button>
     </div>
   </header>
 
