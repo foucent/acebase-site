@@ -72,7 +72,7 @@ body {
 .ab-drawer.is-open .ab-drawer__backdrop { opacity: 1; }
 
 .ab-drawer__panel {
-  transform: translateX(100%);
+  transform: translateX(-100%);
   transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1);
 }
 .ab-drawer.is-open .ab-drawer__panel { transform: translateX(0); }
