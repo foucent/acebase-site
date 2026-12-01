@@ -57,6 +57,10 @@
       return "Hello, I'd like to ask about this build:\n\n" + line +
         "\n\nPlease tell me the parts, the price and how I can order it.";
     }
+    if (item.category === "mousepad") {
+      return "Hello, I'd like to ask about this mousepad line:\n\n" + line +
+        "\n\nPlease tell me the price and how I can order it.";
+    }
     if (item.category === "topup") {
       return "Hello, I'd like the channel coupons for:\n\n" + line +
         "\n\nPlease reply in the chat with which channel it is bought on, and any coupons that apply.";
@@ -65,46 +69,29 @@
       line + "\n\nPlease reply with the price and how I get it.";
   }
 
-  /* ---------- shelf: search + category filter ---------- */
+  /* ---------- shelf: search ---------- */
 
   var grid = document.getElementById("gear-grid");
-  var pills = document.getElementById("gear-pills");
   var searchForm = document.getElementById("gear-search-form");
   var searchInput = document.getElementById("gear-search");
   var countEl = document.getElementById("gear-count");
   var emptyEl = document.getElementById("gear-empty");
 
-  if (grid && pills) {
+  if (grid) {
     var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-gear-id]"));
-    var buttons = Array.prototype.slice.call(pills.querySelectorAll(".filter-btn[data-category]"));
-    var category = "all";
     var terms = [];
 
     function apply() {
       var shown = 0;
       cards.forEach(function (card) {
-        var inCategory = category === "all" || card.getAttribute("data-category") === category;
         var hay = (card.getAttribute("data-search") || "").toLowerCase();
         var matches = terms.every(function (term) { return hay.indexOf(term) !== -1; });
-        var show = inCategory && matches;
-        card.hidden = !show;
-        if (show) shown += 1;
+        card.hidden = !matches;
+        if (matches) shown += 1;
       });
       if (countEl) countEl.textContent = String(shown);
       if (emptyEl) emptyEl.hidden = shown !== 0;
-      buttons.forEach(function (button) {
-        var on = button.getAttribute("data-category") === category;
-        button.classList.toggle("is-active", on);
-        button.setAttribute("aria-pressed", on ? "true" : "false");
-      });
     }
-
-    buttons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        category = button.getAttribute("data-category") || "all";
-        apply();
-      });
-    });
 
     if (searchForm) {
       searchForm.addEventListener("submit", function (event) {
@@ -162,6 +149,9 @@
       quote: document.getElementById("gmQuote"),
       note: document.getElementById("gmNote"),
       detail: document.getElementById("gmDetail"),
+      priceRow: document.getElementById("gmPriceRow"),
+      price: document.getElementById("gmPrice"),
+      buy: document.getElementById("gmBuy"),
       specsWrap: document.getElementById("gmSpecsWrap"),
       specs: document.getElementById("gmSpecs"),
       prev: document.getElementById("gmPrev"),
@@ -172,8 +162,8 @@
     var labels = {
       mouse: "Mice", keyboard: "Keyboards", mousepad: "Mousepads",
       monitor: "Monitors", headset: "Headsets", chair: "Chairs",
-      topup: "Top-ups", cdkeys: "CDKeys", giftcards: "Gift-cards",
-      wallpapers: "Wallpapers"
+      topup: "Top-ups", giftcards: "Gift-cards",
+      wallpapers: "Wallpapers", itx: "ITX"
     };
     var activeSpec = null;
     var gallery = { images: [], index: 0 };
@@ -251,7 +241,17 @@
       el.image.alt = item.alt;
       el.category.textContent = labels[item.category] || item.category;
       el.title.textContent = item.name;
+      /* priceCents marks an item that is sold directly, so it shows a price and
+         a "Buy now" button; everything else keeps the chat-quote flow. */
+      var purchasable = typeof item.priceCents === "number";
+      if (el.priceRow) {
+        el.priceRow.classList.toggle("hidden", !purchasable);
+        el.priceRow.classList.toggle("flex", purchasable);
+      }
       if (el.price) el.price.textContent = item.price || "Price on request";
+      if (el.buy) el.buy.classList.toggle("hidden", !purchasable);
+      if (el.buy) el.buy.classList.toggle("inline-flex", purchasable);
+      if (el.quote) el.quote.classList.toggle("is-quiet", purchasable);
       buildSpecs(item);
       if (item.downloadUrl) {
         el.note.textContent = "A free pack of Delta Force fan-art wallpapers. Download the ZIP and use it on any screen.";
@@ -259,6 +259,15 @@
       } else if (item.category === "itx" && item.desc) {
         el.note.textContent = item.desc;
         el.quote.innerHTML = '<span>Ask about this build</span><span aria-hidden="true">&rarr;</span>';
+      } else if (item.category === "mousepad" && item.desc) {
+        if (item.paragraphs && item.paragraphs.length) {
+          el.note.innerHTML = item.paragraphs.map(function (p) {
+            return '<span class="block mt-2">' + p + "</span>";
+          }).join("");
+        } else {
+          el.note.textContent = item.desc;
+        }
+        el.quote.innerHTML = '<span>Ask about this line</span><span aria-hidden="true">&rarr;</span>';
       } else {
         el.note.textContent = "We check the channel and the price, then confirm the total in chat before you pay.";
         el.quote.innerHTML = '<span>Get this price in chat</span><span aria-hidden="true">&rarr;</span>';
@@ -321,6 +330,17 @@
     if (el.prev) el.prev.addEventListener("click", function () { stepImage(-1); });
     if (el.next) el.next.addEventListener("click", function () { stepImage(1); });
     el.image.addEventListener("click", function () { stepImage(1); });
+
+    /* "Buy now" hands the item to paypal-checkout.js, which owns the checkout
+       modal. The quick view closes first so the two dialogs never stack. */
+    if (el.buy) {
+      el.buy.addEventListener("click", function () {
+        if (!active || typeof active.priceCents !== "number") return;
+        var id = active.id;
+        closeGear();
+        document.dispatchEvent(new CustomEvent("ab:buy", { detail: { id: id } }));
+      });
+    }
 
     el.quote.addEventListener("click", function () {
       if (!active) return;

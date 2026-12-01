@@ -13,8 +13,8 @@ from the extracted data.
 
 | Original | Here |
 | --- | --- |
-| 13 shelf cards (6 FPS top-ups + 2 CDKeys + 1 wallpaper pack + 4 ITX builds) | `src/_data/gear.js`, rendered as a masonry grid |
-| 4 category pills | instant filter on `/`, static pages at `/category/<slug>/` |
+| 14 shelf cards (6 FPS top-ups + 2 CDKeys + 1 wallpaper pack + 4 ITX builds + 1 SGM mousepad line) | `src/_data/gear.js`, rendered as a masonry grid |
+| 5 category pills | instant filter on `/`, static pages at `/category/<slug>/` |
 | 10 news cards + 10 detail pages | `/news/` + `/news/<slug>/` |
 | 19 settings guides + 19 detail pages | `/guides/` + `/guides/<slug>/` |
 | `/first-order/` walkthrough | rewritten in the new frame |
@@ -32,6 +32,7 @@ from the extracted data.
 - **Quote buttons** — every card keeps the original `ab-request` contract:
   `sourcing.js` opens Crisp with the product name and price; top-ups ask for
   channel coupons instead.
+- **SGM mousepads** — one card for the Uno-SGM SE line, carrying the translated review copy for all four pads and rotating through their photos.
 - **ITX builds** — four build cards from the tech folder, each rotating through its own 3–6 photos per visit.
 - **Wallpaper pack** — the Delta Force card rotates through 42 images, one per
   visit (`data-rotate-images` + a random pick in `acebase.js`); the quick view
@@ -58,8 +59,8 @@ C:\1Work\penv\Scripts\python.exe -m http.server 8090 --bind 0.0.0.0
 
 ```
 src/
-  _data/gear.js        9 FPS products + the Delta Force wallpaper pack + 4 ITX builds
-  _data/categories.js  the four category pills and their counts
+  _data/gear.js        9 FPS products + the Delta Force wallpaper pack + 4 ITX builds + the SGM mousepad line
+  _data/categories.js  the five category pills and their counts
   _data/news.js        10 news cards
   _data/guides.js      19 guide cards
   _data/labels.json    category slug → label
@@ -90,3 +91,42 @@ tools/migrate_from_acebase.py           the one-off extractor
 - Crisp uses the same website ID as acebase.cc, so both sites land in one inbox.
 - Prices are the old site's placeholders (US retail × 0.7, rounded). They are
   not live quotes.
+
+## PayPal checkout (ITX items only)
+
+The four ITX entries in `src/_data/gear.js` carry a `priceCents` value and are
+sold directly: the card shows **Buy now**, the quick view gains a price row and
+a **Buy now with PayPal** button, and both open the checkout modal. Everything
+else on the shelf keeps the chat-quote flow.
+
+- **Configure:** put a client id in `src/_data/paypal.json`
+  (`{ "clientId": "AY...", "currency": "USD", "testMode": true }`). Sandbox ids
+  come from developer.paypal.com → Apps & Credentials. The client id is public;
+  there is no secret, because a static site has nowhere to keep one. With an
+  empty id the modal shows setup instructions instead of breaking.
+- **Prices:** `priceCents` is integer cents and is the only input to the charge.
+  The `price` string next to it is what the card prints.
+- **Shipping:** these are physical goods, so the checkout modal has a shipping
+  form (name, phone, email, address, country; state is required for US/CA/AU/MX/
+  IN/BR). An incomplete form blocks the PayPal click and marks the missing
+  fields. On a valid form the order is created with
+  `purchase_units[0].shipping` + `application_context.shipping_preference =
+  "SET_PROVIDED_ADDRESS"`, so the buyer sees the address on PayPal and cannot
+  edit it. PayPal has no phone slot in an order address, so phone and email ride
+  in `custom_id` (`phone=… | email=…`) — that string is what the merchant
+  dashboard and the capture response show. If PayPal rejects the address, the
+  code retries once with `GET_FROM_FILE` and lets PayPal collect the address on
+  its own page, so checkout never dead-ends.
+- **Fulfilment is manual:** nothing is emailed automatically — read the order in
+  the PayPal dashboard (or the success panel: order id, address, email) and ship.
+- **Test:** set `testMode: true` (shows a "Sandbox test" chip) and pay with a
+  sandbox buyer account, then set the live client id and `testMode: false`.
+- **No cart, no backend.** The Smart Buttons create and capture the order in
+  the browser through the PayPal JS SDK, which is what GitHub Pages allows.
+  The trade-off: the amount is computed client-side, so a determined visitor
+  can alter it. For real listings, move `createOrder` to a serverless function
+  (Cloudflare Worker / Netlify Function) that looks the price up itself.
+- **GitHub Pages:** the templates use root-absolute URLs (`/assets/...`), so
+  the site must be served from a domain root — a custom domain, or a
+  `<user>.github.io` repository. A project page (`/<repo>/`) needs Eleventy's
+  `--pathprefix` and the `url` filter applied to every asset/link first.

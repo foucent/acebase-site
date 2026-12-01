@@ -2,12 +2,7 @@ export default [
   {
     "slug": "topup",
     "label": "Top-ups",
-    "count": 6
-  },
-  {
-    "slug": "cdkeys",
-    "label": "CDKeys",
-    "count": 2
+    "count": 8
   },
   {
     "slug": "wallpapers",
@@ -18,5 +13,10 @@ export default [
     "slug": "itx",
     "label": "ITX",
     "count": 4
+  },
+  {
+    "slug": "mousepad",
+    "label": "Mousepads",
+    "count": 1
   }
 ];
