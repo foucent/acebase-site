@@ -1,36 +1,11 @@
-/* Header navigation: the Shop dropdown on desktop and the slide-in drawer
-   that carries the same links plus the category list on small screens. */
+/* Header navigation: the slide-in drawer that carries the menu links on
+   small screens (the categories sit at the same level as News, no submenu). */
 (function () {
   "use strict";
 
-  var menu = document.getElementById("shopMenu");
-  var menuBtn = document.getElementById("shopMenuBtn");
   var drawer = document.getElementById("navDrawer");
   var drawerBtn = document.getElementById("navDrawerBtn");
   var drawerClose = document.getElementById("navDrawerClose");
-
-  /* ---------- shop dropdown ---------- */
-
-  function setMenuOpen(open) {
-    if (!menu || !menuBtn) return;
-    menu.classList.toggle("is-open", open);
-    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-
-  if (menuBtn) {
-    menuBtn.addEventListener("click", function (event) {
-      event.stopPropagation();
-      setMenuOpen(!menu.classList.contains("is-open"));
-    });
-  }
-
-  document.addEventListener("click", function (event) {
-    if (menu && menu.classList.contains("is-open") && !menu.contains(event.target)) {
-      setMenuOpen(false);
-    }
-  });
-
-  /* ---------- mobile drawer ---------- */
 
   function setDrawerOpen(open) {
     if (!drawer || !drawerBtn) return;
@@ -67,13 +42,6 @@
 
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
-    if (drawer && drawer.classList.contains("is-open")) {
-      setDrawerOpen(false);
-      return;
-    }
-    if (menu && menu.classList.contains("is-open")) {
-      setMenuOpen(false);
-      if (menuBtn) menuBtn.focus();
-    }
+    if (drawer && drawer.classList.contains("is-open")) setDrawerOpen(false);
   });
 })();
