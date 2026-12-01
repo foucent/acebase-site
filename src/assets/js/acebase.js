@@ -241,9 +241,11 @@
       el.image.alt = item.alt;
       el.category.textContent = labels[item.category] || item.category;
       el.title.textContent = item.name;
-      /* priceCents marks an item that is sold directly, so it shows a price and
-         a "Buy now" button; everything else keeps the chat-quote flow. */
-      var purchasable = typeof item.priceCents === "number";
+      /* A priceCents value (on the item, or on its variants) marks an item that
+         is sold directly, so it shows a price and a "Buy now" button;
+         everything else keeps the chat-quote flow. */
+      var purchasable = typeof item.priceCents === "number" ||
+        !!(item.specs && item.specs.length && typeof item.specs[0].priceCents === "number");
       if (el.priceRow) {
         el.priceRow.classList.toggle("hidden", !purchasable);
         el.priceRow.classList.toggle("flex", purchasable);
@@ -335,10 +337,18 @@
        modal. The quick view closes first so the two dialogs never stack. */
     if (el.buy) {
       el.buy.addEventListener("click", function () {
-        if (!active || typeof active.priceCents !== "number") return;
+        if (!active) return;
+        var specIndex = 0;
+        if (active.specs && active.specs.length) {
+          specIndex = activeSpec ? active.specs.indexOf(activeSpec) : 0;
+          if (specIndex < 0) specIndex = 0;
+          if (typeof active.specs[specIndex].priceCents !== "number") return;
+        } else if (typeof active.priceCents !== "number") {
+          return;
+        }
         var id = active.id;
         closeGear();
-        document.dispatchEvent(new CustomEvent("ab:buy", { detail: { id: id } }));
+        document.dispatchEvent(new CustomEvent("ab:buy", { detail: { id: id, specIndex: specIndex } }));
       });
     }
 

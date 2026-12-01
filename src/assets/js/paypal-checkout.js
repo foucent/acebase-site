@@ -1,7 +1,7 @@
-/* PayPal checkout for the items that carry a priceCents value (none at
-   present). No cart, no backend: the Smart Buttons create and capture the
-   order in the browser through the PayPal JS SDK, which is what a static
-   GitHub Pages deploy can do.
+/* PayPal checkout for physical items (mousepads and mice; each variant carries
+   a priceCents value). No cart, no backend: the Smart Buttons create and
+   capture the order in the browser through the PayPal JS SDK, which is what a
+   static GitHub Pages deploy can do.
 
    The client id is public by design (every PayPal integration ships it to the
    browser); it lives in src/_data/paypal.json. Leave it empty and the modal
@@ -267,17 +267,37 @@
     });
   }
 
-  function openCheckout(id) {
-    var item = byId.get(id);
-    if (!item || typeof item.priceCents !== "number") return;
+  /* Resolve what is being bought: the chosen variant of a multi-spec item, or
+     the item itself when it has a single price. Returns null when that variant
+     has no price (the SGM line is "Price on request"). */
+  function purchaseOf(item, specIndex) {
+    if (!item) return null;
+    if (item.specs && item.specs.length) {
+      var i = parseInt(specIndex, 10);
+      if (isNaN(i) || i < 0 || i >= item.specs.length) i = 0;
+      var spec = item.specs[i];
+      if (!spec || typeof spec.priceCents !== "number") return null;
+      return {
+        id: item.id,
+        name: item.name + " — " + spec.label,
+        priceCents: spec.priceCents
+      };
+    }
+    if (typeof item.priceCents !== "number") return null;
+    return { id: item.id, name: item.name, priceCents: item.priceCents };
+  }
+
+  function openCheckout(id, specIndex) {
+    var purchase = purchaseOf(byId.get(id), specIndex);
+    if (!purchase) return;
     if (rendering) return;
     rendering = true;
 
-    el.title.textContent = item.name;
-    el.price.textContent = money(item.priceCents);
+    el.title.textContent = purchase.name;
+    el.price.textContent = money(purchase.priceCents);
     el.mode.classList.toggle("hidden", cfg.testMode !== true);
     showFormError([]);
-    renderButtons(item);
+    renderButtons(purchase);
 
     modal.classList.remove("hidden");
     modal.classList.add("flex");
@@ -303,14 +323,16 @@
     var trigger = event.target.closest ? event.target.closest(".ab-buy") : null;
     if (trigger) {
       event.preventDefault();
-      openCheckout(trigger.getAttribute("data-buy-id"));
+      var card = trigger.closest("[data-gear-id]");
+      var specIndex = card ? parseInt(card.getAttribute("data-selected-spec") || "0", 10) : 0;
+      openCheckout(trigger.getAttribute("data-buy-id"), specIndex);
       return;
     }
     if (event.target.closest && event.target.closest("#closePayBtn")) closeCheckout();
   });
 
   document.addEventListener("ab:buy", function (event) {
-    if (event.detail && event.detail.id) openCheckout(event.detail.id);
+    if (event.detail && event.detail.id) openCheckout(event.detail.id, event.detail.specIndex);
   });
 
   document.addEventListener("keydown", function (event) {

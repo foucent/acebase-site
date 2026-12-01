@@ -1,5 +1,6 @@
 // Generated — acebase catalogue with the SGM mousepad line, the AUS mousepad and mouse lines and the wallpaper pack.
-export default [
+// Mousepads and mice are sold directly (PayPal); their variants get a derived priceCents below.
+const gear = [
   {
     "id": "uno-sgm-mousepad-line",
     "category": "mousepad",
@@ -1346,3 +1347,26 @@ export default [
     ]
   }
 ];
+
+/* Physical goods are sold directly, so each mousepad/mouse variant gets an
+   integer-cents price for the Buy now button and the PayPal checkout. It is
+   derived from the display price so the two can never disagree; an item with
+   no `$` price (the SGM line is "Price on request") stays on the quote flow. */
+function centsFrom(price) {
+  var n = parseFloat(String(price).replace(/[^0-9.]/g, ""));
+  return isNaN(n) ? null : Math.round(n * 100);
+}
+for (const item of gear) {
+  if (item.category !== "mousepad" && item.category !== "mouse") continue;
+  if (item.specs && item.specs.length) {
+    item.specs.forEach(function (spec) {
+      var cents = centsFrom(spec.price);
+      if (cents !== null) spec.priceCents = cents;
+    });
+  } else if (typeof item.price === "string" && item.price.trim().charAt(0) === "$") {
+    var cents = centsFrom(item.price);
+    if (cents !== null) item.priceCents = cents;
+  }
+}
+
+export default gear;
