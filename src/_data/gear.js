@@ -1,6 +1,4 @@
-// Generated — acebase catalogue with ITX builds, the SGM mousepad line, the AUS mousepad and mouse lines and the wallpaper pack.
-// The four ITX entries carry a priceCents value (integer cents): they are the only items sold
-// directly (PayPal), and the amounts are TEST values until real prices land.
+// Generated — acebase catalogue with the SGM mousepad line, the AUS mousepad and mouse lines and the wallpaper pack.
 export default [
   {
     "id": "uno-sgm-mousepad-line",
@@ -425,95 +423,6 @@ export default [
         "priceText": "$79.00"
       }
     ]
-  },
-  {
-    "id": "itx-pink-white-dream-build",
-    "category": "itx",
-    "name": "Pink & White ITX Dream Build",
-    "search": "pink & white itx dream build itx build pc 十一",
-    "price": "$1,299.00",
-    "priceCents": 129900,
-    "tier": "",
-    "image": "/assets/itx/itx-pink-white-dream-build/01.jpg",
-    "alt": "Pink & White ITX Dream Build",
-    "detailUrl": "",
-    "actionLabel": "Ask about this build",
-    "quoteName": "Pink & White ITX Dream Build",
-    "quotePrice": "",
-    "images": [
-      "/assets/itx/itx-pink-white-dream-build/01.jpg",
-      "/assets/itx/itx-pink-white-dream-build/02.jpg",
-      "/assets/itx/itx-pink-white-dream-build/03.jpg"
-    ],
-    "desc": "A white-and-pink ITX build with an RTX card, soft pink lighting and an anime-themed desk. The point of the build is the footprint: a full gaming PC inside a case small enough for a shelf."
-  },
-  {
-    "id": "itx-type-p2-build",
-    "category": "itx",
-    "name": "What Is ITX? — Type P2 Build",
-    "search": "what is itx? — type p2 build itx build pc 什么才是itx",
-    "price": "$1,699.00",
-    "priceCents": 169900,
-    "tier": "",
-    "image": "/assets/itx/itx-type-p2-build/01.jpg",
-    "alt": "What Is ITX? — Type P2 Build",
-    "detailUrl": "",
-    "actionLabel": "Ask about this build",
-    "quoteName": "What Is ITX? — Type P2 Build",
-    "quotePrice": "",
-    "images": [
-      "/assets/itx/itx-type-p2-build/01.jpg",
-      "/assets/itx/itx-type-p2-build/02.jpg",
-      "/assets/itx/itx-type-p2-build/03.jpg",
-      "/assets/itx/itx-type-p2-build/04.jpg",
-      "/assets/itx/itx-type-p2-build/05.jpg"
-    ],
-    "desc": "A hand-built Type P2 concept: a tiny chassis, an external-looking PSU module and a small status display. ITX is not just a smaller box — every part has to earn its millimetres."
-  },
-  {
-    "id": "itx-hairblade-case",
-    "category": "itx",
-    "name": "HAIRBLADE ITX Case",
-    "search": "hairblade itx case itx build pc 机箱还是得有设计",
-    "price": "$219.00",
-    "priceCents": 21900,
-    "tier": "",
-    "image": "/assets/itx/itx-hairblade-case/01.jpg",
-    "alt": "HAIRBLADE ITX Case",
-    "detailUrl": "",
-    "actionLabel": "Ask about this build",
-    "quoteName": "HAIRBLADE ITX Case",
-    "quotePrice": "",
-    "images": [
-      "/assets/itx/itx-hairblade-case/01.jpg",
-      "/assets/itx/itx-hairblade-case/02.jpg",
-      "/assets/itx/itx-hairblade-case/03.jpg",
-      "/assets/itx/itx-hairblade-case/04.jpg",
-      "/assets/itx/itx-hairblade-case/05.jpg",
-      "/assets/itx/itx-hairblade-case/06.jpg"
-    ],
-    "desc": "A bare HAIRBLADE case on the bench: brushed panels, a perforated top and a sculpted front. The build starts with the case, because in ITX the case decides what fits."
-  },
-  {
-    "id": "itx-dorm-room-setup",
-    "category": "itx",
-    "name": "Dorm Room ITX Setup",
-    "search": "dorm room itx setup itx build pc itx才是宿舍最优选",
-    "price": "$1,099.00",
-    "priceCents": 109900,
-    "tier": "",
-    "image": "/assets/itx/itx-dorm-room-setup/01.jpg",
-    "alt": "Dorm Room ITX Setup",
-    "detailUrl": "",
-    "actionLabel": "Ask about this build",
-    "quoteName": "Dorm Room ITX Setup",
-    "quotePrice": "",
-    "images": [
-      "/assets/itx/itx-dorm-room-setup/01.jpg",
-      "/assets/itx/itx-dorm-room-setup/02.jpg",
-      "/assets/itx/itx-dorm-room-setup/03.jpg"
-    ],
-    "desc": "A dorm-desk ITX setup: a compact silver cube with a carry handle, one monitor, and just enough desk left for a keyboard and mouse. Small, quiet and easy to move."
   },
   {
     "id": "delta-force-wallpapers",

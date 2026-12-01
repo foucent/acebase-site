@@ -1,5 +1,5 @@
-/* PayPal checkout for the items that carry a priceCents value (the four ITX
-   builds/case). No cart, no backend: the Smart Buttons create and capture the
+/* PayPal checkout for the items that carry a priceCents value (none at
+   present). No cart, no backend: the Smart Buttons create and capture the
    order in the browser through the PayPal JS SDK, which is what a static
    GitHub Pages deploy can do.
 

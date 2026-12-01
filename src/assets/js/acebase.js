@@ -53,10 +53,6 @@
     var line = spec
       ? spec.name + " — " + spec.priceText + " each"
       : item.quoteName + (item.quotePrice ? " — " + money(item.quotePrice) + " each" : "");
-    if (item.category === "itx") {
-      return "Hello, I'd like to ask about this build:\n\n" + line +
-        "\n\nPlease tell me the parts, the price and how I can order it.";
-    }
     if (item.category === "mousepad") {
       return "Hello, I'd like to ask about this mousepad line:\n\n" + line +
         "\n\nPlease tell me the price and how I can order it.";
@@ -167,7 +163,7 @@
       mouse: "Mice", keyboard: "Keyboards", mousepad: "Mousepads",
       monitor: "Monitors", headset: "Headsets", chair: "Chairs",
       topup: "Top-ups", giftcards: "Gift-cards",
-      wallpapers: "Wallpapers", itx: "ITX"
+      wallpapers: "Wallpapers"
     };
     var activeSpec = null;
     var gallery = { images: [], index: 0 };
@@ -260,9 +256,6 @@
       if (item.downloadUrl) {
         el.note.textContent = "A free pack of Delta Force fan-art wallpapers. Download the ZIP and use it on any screen.";
         el.quote.innerHTML = '<span>Download the pack</span><span aria-hidden="true">&darr;</span>';
-      } else if (item.category === "itx" && item.desc) {
-        el.note.textContent = item.desc;
-        el.quote.innerHTML = '<span>Ask about this build</span><span aria-hidden="true">&rarr;</span>';
       } else if (item.category === "mousepad" && item.desc) {
         if (item.paragraphs && item.paragraphs.length) {
           el.note.innerHTML = item.paragraphs.map(function (p) {
