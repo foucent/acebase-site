@@ -61,6 +61,10 @@
       return "Hello, I'd like to ask about this mousepad line:\n\n" + line +
         "\n\nPlease tell me the price and how I can order it.";
     }
+    if (item.category === "mouse") {
+      return "Hello, I'd like to ask about this mouse:\n\n" + line +
+        "\n\nPlease tell me the price and how I can order it.";
+    }
     if (item.category === "topup") {
       return "Hello, I'd like the channel coupons for:\n\n" + line +
         "\n\nPlease reply in the chat with which channel it is bought on, and any coupons that apply.";
@@ -268,6 +272,9 @@
           el.note.textContent = item.desc;
         }
         el.quote.innerHTML = '<span>Ask about this line</span><span aria-hidden="true">&rarr;</span>';
+      } else if (item.category === "mouse" && item.desc) {
+        el.note.textContent = item.desc;
+        el.quote.innerHTML = '<span>Ask about this mouse</span><span aria-hidden="true">&rarr;</span>';
       } else {
         el.note.textContent = "We check the channel and the price, then confirm the total in chat before you pay.";
         el.quote.innerHTML = '<span>Get this price in chat</span><span aria-hidden="true">&rarr;</span>';

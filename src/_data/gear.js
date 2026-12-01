@@ -1,4 +1,4 @@
-// Generated — acebase catalogue with ITX builds, the SGM mousepad line and the wallpaper pack.
+// Generated — acebase catalogue with ITX builds, the SGM mousepad line, the AUS mousepad and mouse lines and the wallpaper pack.
 // The four ITX entries carry a priceCents value (integer cents): they are the only items sold
 // directly (PayPal), and the amounts are TEST values until real prices land.
 export default [
@@ -1017,6 +1017,422 @@ export default [
         "price": "88.60",
         "label": "11200 coin",
         "priceText": "$88.60"
+      }
+    ]
+  },
+  {
+    "id": "aus-lamzu-maya-x-8k",
+    "category": "mouse",
+    "name": "Lamzu Maya X 8K",
+    "search": "lamzu maya x 8k mayax wireless gaming mouse symmetrical medium large 8k dongle",
+    "price": "From $112.00",
+    "tier": "",
+    "image": "/assets/mice/aus-lamzu-maya-x-8k/01.jpg",
+    "alt": "Lamzu Maya X 8K wireless gaming mouse",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Lamzu Maya X 8K",
+    "quotePrice": "",
+    "images": [
+      "/assets/mice/aus-lamzu-maya-x-8k/01.jpg",
+      "/assets/mice/aus-lamzu-maya-x-8k/02.jpg",
+      "/assets/mice/aus-lamzu-maya-x-8k/03.jpg"
+    ],
+    "desc": "Lamzu's medium-large symmetric shell with the 8K dongle in the box. About 124 × 64 × 40 mm, USB-C charging, web-based Aurora software, and PTFE feet plus grip tape included.",
+    "specs": [
+      {
+        "name": "Lamzu Maya X 8K — Charcoal Black",
+        "price": "112.00",
+        "label": "Charcoal Black",
+        "priceText": "$112.00"
+      },
+      {
+        "name": "Lamzu Maya X 8K — Purple Shadow",
+        "price": "112.00",
+        "label": "Purple Shadow",
+        "priceText": "$112.00"
+      },
+      {
+        "name": "Lamzu Maya X 8K — White",
+        "price": "112.00",
+        "label": "White",
+        "priceText": "$112.00"
+      },
+      {
+        "name": "Lamzu Maya X 8K — Light Pink",
+        "price": "112.00",
+        "label": "Light Pink",
+        "priceText": "$112.00"
+      }
+    ]
+  },
+  {
+    "id": "aus-finalmouse-ulx-frostlord",
+    "category": "mouse",
+    "name": "Finalmouse ULX Frostlord",
+    "search": "finalmouse ulx frostlord ultralightx wireless gaming mouse limited carbon fibre 8k",
+    "price": "From $198.00",
+    "tier": "",
+    "image": "/assets/mice/aus-finalmouse-ulx-frostlord/01.jpg",
+    "alt": "Finalmouse ULX Frostlord wireless gaming mouse",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Finalmouse ULX Frostlord",
+    "quotePrice": "",
+    "images": [
+      "/assets/mice/aus-finalmouse-ulx-frostlord/01.jpg",
+      "/assets/mice/aus-finalmouse-ulx-frostlord/02.jpg",
+      "/assets/mice/aus-finalmouse-ulx-frostlord/03.jpg"
+    ],
+    "desc": "A limited final run of Finalmouse's UltralightX: carbon-fibre composite shell, 8K wireless, around 33 g, and the Frostkey included. Three sizes: Small, Medium and Classic.",
+    "specs": [
+      {
+        "name": "Finalmouse ULX Frostlord — Small",
+        "price": "198.00",
+        "label": "Small",
+        "priceText": "$198.00"
+      },
+      {
+        "name": "Finalmouse ULX Frostlord — Medium",
+        "price": "198.00",
+        "label": "Medium",
+        "priceText": "$198.00"
+      },
+      {
+        "name": "Finalmouse ULX Frostlord — Classic",
+        "price": "198.00",
+        "label": "Classic",
+        "priceText": "$198.00"
+      }
+    ]
+  },
+  {
+    "id": "aus-scyrox-v8",
+    "category": "mouse",
+    "name": "Scyrox V8",
+    "search": "scyrox v8 wireless gaming mouse symmetrical omron optical medium standard",
+    "price": "From $79.00",
+    "tier": "",
+    "image": "/assets/mice/aus-scyrox-v8/01.jpg",
+    "alt": "Scyrox V8 wireless gaming mouse in black",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Scyrox V8",
+    "quotePrice": "",
+    "images": [
+      "/assets/mice/aus-scyrox-v8/01.jpg",
+      "/assets/mice/aus-scyrox-v8/02.jpg",
+      "/assets/mice/aus-scyrox-v8/03.jpg"
+    ],
+    "desc": "A medium-standard symmetric wireless mouse with Omron optical switches, 4K/8K polling capable, and a straightforward shape — a simple base for competitive play.",
+    "specs": [
+      {
+        "name": "Scyrox V8 — Black",
+        "price": "79.00",
+        "label": "Black",
+        "priceText": "$79.00"
+      },
+      {
+        "name": "Scyrox V8 — White",
+        "price": "79.00",
+        "label": "White",
+        "priceText": "$79.00"
+      }
+    ]
+  },
+  {
+    "id": "aus-endgame-gear-op1-8k-v2",
+    "category": "mouse",
+    "name": "Endgame Gear OP1 8K v2",
+    "search": "endgame gear op1 8k v2 wired gaming mouse paw3950 8000hz kailh",
+    "price": "From $99.00",
+    "tier": "",
+    "image": "/assets/mice/aus-endgame-gear-op1-8k-v2/01.jpg",
+    "alt": "Endgame Gear OP1 8K v2 wired gaming mouse in black",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Endgame Gear OP1 8K v2",
+    "quotePrice": "",
+    "images": [
+      "/assets/mice/aus-endgame-gear-op1-8k-v2/01.jpg",
+      "/assets/mice/aus-endgame-gear-op1-8k-v2/02.jpg",
+      "/assets/mice/aus-endgame-gear-op1-8k-v2/03.jpg"
+    ],
+    "desc": "A wired 8K mouse: PixArt PAW3950 sensor, a Nuvoton MCU for true 8000 Hz polling, and Kailh GX mechanical switches in the compact OP1 shape.",
+    "specs": [
+      {
+        "name": "Endgame Gear OP1 8K v2 — Black",
+        "price": "99.00",
+        "label": "Black",
+        "priceText": "$99.00"
+      },
+      {
+        "name": "Endgame Gear OP1 8K v2 — White",
+        "price": "99.00",
+        "label": "White",
+        "priceText": "$99.00"
+      },
+      {
+        "name": "Endgame Gear OP1 8K v2 — Dark Frost",
+        "price": "99.00",
+        "label": "Dark Frost",
+        "priceText": "$99.00"
+      }
+    ]
+  },
+  {
+    "id": "aus-wlmouse-beast-x-pro",
+    "category": "mouse",
+    "name": "WLmouse Beast X Pro",
+    "search": "wlmouse beast x pro magnesium wireless gaming mouse 3950 solid sides",
+    "price": "From $159.00",
+    "tier": "",
+    "image": "/assets/mice/aus-wlmouse-beast-x-pro/01.jpg",
+    "alt": "WLmouse Beast X Pro magnesium wireless gaming mouse",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "WLmouse Beast X Pro",
+    "quotePrice": "",
+    "images": [
+      "/assets/mice/aus-wlmouse-beast-x-pro/01.jpg",
+      "/assets/mice/aus-wlmouse-beast-x-pro/02.jpg",
+      "/assets/mice/aus-wlmouse-beast-x-pro/03.jpg"
+    ],
+    "desc": "A ~39 g magnesium-alloy shell with the PAW3950 HS sensor, Omron optical switches and an 8K dongle in the box. Standard/medium size; some colours add solid side panels.",
+    "specs": [
+      {
+        "name": "WLmouse Beast X Pro — Metallic Silver (Solid sides)",
+        "price": "159.00",
+        "label": "Metallic Silver (Solid sides)",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Pro — Infinity Blue",
+        "price": "159.00",
+        "label": "Infinity Blue",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Pro — Soft Lilac",
+        "price": "159.00",
+        "label": "Soft Lilac",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Pro — Red (Solid sides)",
+        "price": "159.00",
+        "label": "Red (Solid sides)",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Pro — Celadon",
+        "price": "165.00",
+        "label": "Celadon",
+        "priceText": "$165.00"
+      },
+      {
+        "name": "WLmouse Beast X Pro — Blue and Orange (Solid sides)",
+        "price": "165.00",
+        "label": "Blue and Orange (Solid sides)",
+        "priceText": "$165.00"
+      },
+      {
+        "name": "WLmouse Beast X Pro — Red and Black (Solid sides)",
+        "price": "165.00",
+        "label": "Red and Black (Solid sides)",
+        "priceText": "$165.00"
+      },
+      {
+        "name": "WLmouse Beast X Pro — Pink and Blue",
+        "price": "179.00",
+        "label": "Pink and Blue",
+        "priceText": "$179.00"
+      },
+      {
+        "name": "WLmouse Beast X Pro — Pink and Blue (Solid sides)",
+        "price": "179.00",
+        "label": "Pink and Blue (Solid sides)",
+        "priceText": "$179.00"
+      }
+    ]
+  },
+  {
+    "id": "aus-ninjutso-snappyfire-8k",
+    "category": "mouse",
+    "name": "Ninjutso SnappyFire 8K Receiver Dongle",
+    "search": "ninjutso snappyfire 8k receiver dongle sora v2",
+    "price": "$26.00",
+    "tier": "",
+    "image": "/assets/mice/aus-ninjutso-snappyfire-8k/01.jpg",
+    "alt": "Ninjutso SnappyFire 8K receiver dongle",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Ninjutso SnappyFire 8K Receiver Dongle",
+    "quotePrice": "",
+    "images": [
+      "/assets/mice/aus-ninjutso-snappyfire-8k/01.jpg"
+    ],
+    "desc": "The 8K receiver dongle for the Ninjutso Sora V2, with a USB-A to USB-C cable in the box. Not compatible with the Vaxee × Ninjutso Sora 4K."
+  },
+  {
+    "id": "aus-pulsar-x2-crazylight",
+    "category": "mouse",
+    "name": "Pulsar X2 CrazyLight",
+    "search": "pulsar x2 crazylight wireless gaming mouse mini ultralight forest",
+    "price": "$119.00",
+    "tier": "",
+    "image": "/assets/mice/aus-pulsar-x2-crazylight/01.jpg",
+    "alt": "Pulsar X2 CrazyLight wireless gaming mouse in forest green",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Pulsar X2 CrazyLight",
+    "quotePrice": "",
+    "images": [
+      "/assets/mice/aus-pulsar-x2-crazylight/01.jpg",
+      "/assets/mice/aus-pulsar-x2-crazylight/02.jpg",
+      "/assets/mice/aus-pulsar-x2-crazylight/03.jpg"
+    ],
+    "desc": "Pulsar's ~35 g mini symmetric mouse: XS-1 sensor (32,000 DPI), 8K polling, 100-million-click optical switches, dot skates and the 8K dongle included."
+  },
+  {
+    "id": "aus-wlmouse-beast-x-mini-pro",
+    "category": "mouse",
+    "name": "WLmouse Beast X Mini Pro",
+    "search": "wlmouse beast x mini pro magnesium wireless gaming mouse 3950 solid sides",
+    "price": "From $159.00",
+    "tier": "",
+    "image": "/assets/mice/aus-wlmouse-beast-x-mini-pro/01.jpg",
+    "alt": "WLmouse Beast X Mini Pro magnesium wireless gaming mouse",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "WLmouse Beast X Mini Pro",
+    "quotePrice": "",
+    "images": [
+      "/assets/mice/aus-wlmouse-beast-x-mini-pro/01.jpg",
+      "/assets/mice/aus-wlmouse-beast-x-mini-pro/02.jpg",
+      "/assets/mice/aus-wlmouse-beast-x-mini-pro/03.jpg"
+    ],
+    "desc": "The smaller Beast: a ~34 g magnesium shell, PAW3950 HS sensor, Omron optical switches and an 8K dongle. Mini/small size, with solid-side options.",
+    "specs": [
+      {
+        "name": "WLmouse Beast X Mini Pro — Black (Solid sides)",
+        "price": "159.00",
+        "label": "Black (Solid sides)",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Mini Pro — Metallic Silver",
+        "price": "159.00",
+        "label": "Metallic Silver",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Mini Pro — Metallic Silver (Solid sides)",
+        "price": "159.00",
+        "label": "Metallic Silver (Solid sides)",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Mini Pro — Deep Cocoa",
+        "price": "159.00",
+        "label": "Deep Cocoa",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Mini Pro — Purple",
+        "price": "159.00",
+        "label": "Purple",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Mini Pro — Soft Lilac",
+        "price": "159.00",
+        "label": "Soft Lilac",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Mini Pro — Red (Solid sides)",
+        "price": "159.00",
+        "label": "Red (Solid sides)",
+        "priceText": "$159.00"
+      },
+      {
+        "name": "WLmouse Beast X Mini Pro — Celadon",
+        "price": "165.00",
+        "label": "Celadon",
+        "priceText": "$165.00"
+      },
+      {
+        "name": "WLmouse Beast X Mini Pro — Pink and Blue",
+        "price": "165.00",
+        "label": "Pink and Blue",
+        "priceText": "$165.00"
+      },
+      {
+        "name": "WLmouse Beast X Mini Pro — Blue and Orange (Solid sides)",
+        "price": "165.00",
+        "label": "Blue and Orange (Solid sides)",
+        "priceText": "$165.00"
+      },
+      {
+        "name": "WLmouse Beast X Mini Pro — Red and Black (Solid sides)",
+        "price": "165.00",
+        "label": "Red and Black (Solid sides)",
+        "priceText": "$165.00"
+      }
+    ]
+  },
+  {
+    "id": "aus-logitech-g-pro-x2-superstrike",
+    "category": "mouse",
+    "name": "Logitech G Pro X2 Superstrike Lightspeed",
+    "search": "logitech g pro x2 superstrike lightspeed wireless gaming mouse gpx2 hero 2",
+    "price": "$198.00",
+    "tier": "",
+    "image": "/assets/mice/aus-logitech-g-pro-x2-superstrike/01.jpg",
+    "alt": "Logitech G Pro X2 Superstrike Lightspeed wireless gaming mouse in white",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Logitech G Pro X2 Superstrike Lightspeed",
+    "quotePrice": "",
+    "images": [
+      "/assets/mice/aus-logitech-g-pro-x2-superstrike/01.jpg",
+      "/assets/mice/aus-logitech-g-pro-x2-superstrike/02.jpg",
+      "/assets/mice/aus-logitech-g-pro-x2-superstrike/03.jpg"
+    ],
+    "desc": "Logitech's SUPERSTRIKE haptic inductive trigger system, HERO 2 sensor up to 44,000 DPI, LIGHTSPEED wireless and 60–90 hours of battery in the G Pro shape."
+  },
+  {
+    "id": "aus-finalmouse-slx-achilles",
+    "category": "mouse",
+    "name": "Finalmouse SLX Achilles (pre-order)",
+    "search": "finalmouse slx achilles starlight x wireless gaming mouse pre-order",
+    "price": "From $198.00",
+    "tier": "",
+    "image": "/assets/mice/aus-finalmouse-slx-achilles/01.jpg",
+    "alt": "Finalmouse SLX Achilles wireless gaming mouse",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Finalmouse SLX Achilles (pre-order)",
+    "quotePrice": "",
+    "images": [
+      "/assets/mice/aus-finalmouse-slx-achilles/01.jpg",
+      "/assets/mice/aus-finalmouse-slx-achilles/02.jpg",
+      "/assets/mice/aus-finalmouse-slx-achilles/03.jpg"
+    ],
+    "desc": "Pre-order. Finalmouse's Starlight X platform at ~38 g, with TMR-DS analogue clicks in 0.01 mm steps, Rapid Trigger and a fuller rear hump. Carbon-fibre composite shell.",
+    "specs": [
+      {
+        "name": "Finalmouse SLX Achilles (pre-order) — Son of Peleus",
+        "price": "198.00",
+        "label": "Son of Peleus",
+        "priceText": "$198.00"
+      },
+      {
+        "name": "Finalmouse SLX Achilles (pre-order) — Son of Thetis",
+        "price": "198.00",
+        "label": "Son of Thetis",
+        "priceText": "$198.00"
       }
     ]
   }

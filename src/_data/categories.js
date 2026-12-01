@@ -18,5 +18,10 @@ export default [
     "slug": "mousepad",
     "label": "Mousepads",
     "count": 11
+  },
+  {
+    "slug": "mouse",
+    "label": "Mice",
+    "count": 10
   }
 ];
