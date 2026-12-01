@@ -34,6 +34,399 @@ export default [
     "detailLabel": "Read the full review"
   },
   {
+    "id": "aus-artisan-fx-zero",
+    "category": "mousepad",
+    "name": "Artisan FX Zero — Black",
+    "search": "artisan fx zero black zero xl mousepad pad control ninja fx",
+    "price": "From A$89.95",
+    "tier": "",
+    "image": "/assets/mousepads/aus-artisan-fx-zero-xl/01.jpg",
+    "alt": "Artisan FX Zero mousepad in black",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Artisan FX Zero — Black",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/aus-artisan-fx-zero-xl/01.jpg",
+      "/assets/mousepads/aus-artisan-fx-zero-xl/02.jpg",
+      "/assets/mousepads/aus-artisan-fx-zero-xl/03.jpg"
+    ],
+    "desc": "Artisan's control-leaning cloth pad: a calm, consistent surface that stops where you put the mouse. L, XL and XXL, in XSOFT, SOFT or MID.",
+    "specs": [
+      {
+        "name": "Artisan FX Zero — Black — L 420×330mm",
+        "price": "89.95",
+        "label": "L 420×330mm",
+        "priceText": "A$89.95"
+      },
+      {
+        "name": "Artisan FX Zero — Black — XL 490×420mm",
+        "price": "99.95",
+        "label": "XL 490×420mm",
+        "priceText": "A$99.95"
+      },
+      {
+        "name": "Artisan FX Zero — Black — XXL 500×490mm",
+        "price": "109.95",
+        "label": "XXL 500×490mm",
+        "priceText": "A$109.95"
+      }
+    ]
+  },
+  {
+    "id": "aus-artisan-fx-zero-daidai-orange",
+    "category": "mousepad",
+    "name": "Artisan FX Zero — Daidai Orange",
+    "search": "artisan fx zero daidai orange zero xl mousepad pad control ninja fx",
+    "price": "From A$89.95",
+    "tier": "",
+    "image": "/assets/mousepads/aus-artisan-fx-zero-daidai-orange-xl/01.jpg",
+    "alt": "Artisan FX Zero mousepad in Daidai orange",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Artisan FX Zero — Daidai Orange",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/aus-artisan-fx-zero-daidai-orange-xl/01.jpg",
+      "/assets/mousepads/aus-artisan-fx-zero-daidai-orange-xl/02.jpg",
+      "/assets/mousepads/aus-artisan-fx-zero-daidai-orange-xl/03.jpg"
+    ],
+    "desc": "The FX Zero surface in Artisan's Daidai orange: control-leaning, calm and consistent, with a strong stop. L, XL and XXL, three hardnesses.",
+    "specs": [
+      {
+        "name": "Artisan FX Zero — Daidai Orange — L 420×330mm",
+        "price": "89.95",
+        "label": "L 420×330mm",
+        "priceText": "A$89.95"
+      },
+      {
+        "name": "Artisan FX Zero — Daidai Orange — XL 490×420mm",
+        "price": "99.95",
+        "label": "XL 490×420mm",
+        "priceText": "A$99.95"
+      },
+      {
+        "name": "Artisan FX Zero — Daidai Orange — XXL 500×490mm",
+        "price": "109.95",
+        "label": "XXL 500×490mm",
+        "priceText": "A$109.95"
+      }
+    ]
+  },
+  {
+    "id": "aus-artisan-fx-raiden",
+    "category": "mousepad",
+    "name": "Artisan FX Raiden — Coffee Brown",
+    "search": "artisan fx raiden coffee brown raiden xl mousepad pad speed ninja fx",
+    "price": "From A$89.95",
+    "tier": "",
+    "image": "/assets/mousepads/aus-artisan-fx-raiden-xl/01.jpg",
+    "alt": "Artisan FX Raiden mousepad in coffee brown",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Artisan FX Raiden — Coffee Brown",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/aus-artisan-fx-raiden-xl/01.jpg",
+      "/assets/mousepads/aus-artisan-fx-raiden-xl/02.jpg",
+      "/assets/mousepads/aus-artisan-fx-raiden-xl/03.jpg"
+    ],
+    "desc": "One of the fastest cloth pads in the Artisan line: a smooth, low-friction glide made for quick tracking. L, XL and XXL, three hardnesses.",
+    "specs": [
+      {
+        "name": "Artisan FX Raiden — Coffee Brown — L 420×330mm",
+        "price": "89.95",
+        "label": "L 420×330mm",
+        "priceText": "A$89.95"
+      },
+      {
+        "name": "Artisan FX Raiden — Coffee Brown — XL 490×420mm",
+        "price": "99.95",
+        "label": "XL 490×420mm",
+        "priceText": "A$99.95"
+      },
+      {
+        "name": "Artisan FX Raiden — Coffee Brown — XXL 500×490mm",
+        "price": "109.95",
+        "label": "XXL 500×490mm",
+        "priceText": "A$109.95"
+      }
+    ]
+  },
+  {
+    "id": "aus-lethal-gaming-gear-saturn-pro",
+    "category": "mousepad",
+    "name": "Lethal Gaming Gear Saturn PRO — Black",
+    "search": "lethal gaming gear lgg saturn pro black mousepad pad control",
+    "price": "From A$99.95",
+    "tier": "",
+    "image": "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro/02.jpg",
+    "alt": "Lethal Gaming Gear Saturn PRO mousepad in black",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Lethal Gaming Gear Saturn PRO — Black",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro/02.jpg",
+      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro/01.jpg",
+      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro/03.jpg"
+    ],
+    "desc": "Lethal's control-first pad: a dense, smooth cloth with a firm stop. XL and XL Square here, in Xsoft, Soft or Firm.",
+    "specs": [
+      {
+        "name": "Lethal Gaming Gear Saturn PRO — Black — XL 490×420mm",
+        "price": "99.95",
+        "label": "XL 490×420mm",
+        "priceText": "A$99.95"
+      },
+      {
+        "name": "Lethal Gaming Gear Saturn PRO — Black — XL SQ 500×500mm",
+        "price": "109.95",
+        "label": "XL SQ 500×500mm",
+        "priceText": "A$109.95"
+      }
+    ]
+  },
+  {
+    "id": "aus-artisan-fx-key-83-black",
+    "category": "mousepad",
+    "name": "Artisan FX KEY-83 (Rokkaku) — Black",
+    "search": "artisan fx key 83 rokkaku key83 black mousepad pad control ninja fx",
+    "price": "From A$99.95",
+    "tier": "",
+    "image": "/assets/mousepads/aus-artisan-fx-key-83-black/01.jpg",
+    "alt": "Artisan FX KEY-83 Rokkaku mousepad in black",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Artisan FX KEY-83 (Rokkaku) — Black",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/aus-artisan-fx-key-83-black/01.jpg",
+      "/assets/mousepads/aus-artisan-fx-key-83-black/02.jpg",
+      "/assets/mousepads/aus-artisan-fx-key-83-black/03.jpg"
+    ],
+    "desc": "Artisan's newer control pad: a soft, dense weave with a locked-in stop, aimed at low-to-mid sensitivity players. L, XL and XXL.",
+    "specs": [
+      {
+        "name": "Artisan FX KEY-83 (Rokkaku) — Black — L 420×330mm",
+        "price": "99.95",
+        "label": "L 420×330mm",
+        "priceText": "A$99.95"
+      },
+      {
+        "name": "Artisan FX KEY-83 (Rokkaku) — Black — XL 490×420mm",
+        "price": "109.95",
+        "label": "XL 490×420mm",
+        "priceText": "A$109.95"
+      },
+      {
+        "name": "Artisan FX KEY-83 (Rokkaku) — Black — XXL 500×490mm",
+        "price": "119.95",
+        "label": "XXL 500×490mm",
+        "priceText": "A$119.95"
+      }
+    ]
+  },
+  {
+    "id": "aus-artisan-fx-hien-black",
+    "category": "mousepad",
+    "name": "Artisan FX Hien — Black",
+    "search": "artisan fx hien black hien xl mousepad pad speed ninja fx",
+    "price": "From A$89.95",
+    "tier": "",
+    "image": "/assets/mousepads/aus-artisan-fx-hien-black-xl/01.jpg",
+    "alt": "Artisan FX Hien mousepad in black",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Artisan FX Hien — Black",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/aus-artisan-fx-hien-black-xl/01.jpg",
+      "/assets/mousepads/aus-artisan-fx-hien-black-xl/02.jpg",
+      "/assets/mousepads/aus-artisan-fx-hien-black-xl/03.jpg"
+    ],
+    "desc": "Artisan's textured speed pad: a quick start and glide, with enough surface feedback to stay controllable. L, XL and XXL.",
+    "specs": [
+      {
+        "name": "Artisan FX Hien — Black — L 420×330mm",
+        "price": "89.95",
+        "label": "L 420×330mm",
+        "priceText": "A$89.95"
+      },
+      {
+        "name": "Artisan FX Hien — Black — XL 490×420mm",
+        "price": "99.95",
+        "label": "XL 490×420mm",
+        "priceText": "A$99.95"
+      },
+      {
+        "name": "Artisan FX Hien — Black — XXL 500×490mm",
+        "price": "109.95",
+        "label": "XXL 500×490mm",
+        "priceText": "A$109.95"
+      }
+    ]
+  },
+  {
+    "id": "aus-artisan-fx-hien-wine-red",
+    "category": "mousepad",
+    "name": "Artisan FX Hien — Wine Red",
+    "search": "artisan fx hien wine red hien xl mousepad pad speed ninja fx",
+    "price": "From A$89.95",
+    "tier": "",
+    "image": "/assets/mousepads/aus-artisan-fx-hien-wine-red-xl/01.jpg",
+    "alt": "Artisan FX Hien mousepad in wine red",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Artisan FX Hien — Wine Red",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/aus-artisan-fx-hien-wine-red-xl/01.jpg",
+      "/assets/mousepads/aus-artisan-fx-hien-wine-red-xl/02.jpg",
+      "/assets/mousepads/aus-artisan-fx-hien-wine-red-xl/03.jpg"
+    ],
+    "desc": "The Hien speed surface in wine red: quick off the line, with the same textured feedback. L, XL and XXL, three hardnesses.",
+    "specs": [
+      {
+        "name": "Artisan FX Hien — Wine Red — L 420×330mm",
+        "price": "89.95",
+        "label": "L 420×330mm",
+        "priceText": "A$89.95"
+      },
+      {
+        "name": "Artisan FX Hien — Wine Red — XL 490×420mm",
+        "price": "99.95",
+        "label": "XL 490×420mm",
+        "priceText": "A$99.95"
+      },
+      {
+        "name": "Artisan FX Hien — Wine Red — XXL 500×490mm",
+        "price": "109.95",
+        "label": "XXL 500×490mm",
+        "priceText": "A$109.95"
+      }
+    ]
+  },
+  {
+    "id": "aus-lethal-gaming-gear-saturn-pro-red",
+    "category": "mousepad",
+    "name": "Lethal Gaming Gear Saturn PRO — Red",
+    "search": "lethal gaming gear lgg saturn pro red mousepad pad control",
+    "price": "From A$99.95",
+    "tier": "",
+    "image": "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro-red/02.jpg",
+    "alt": "Lethal Gaming Gear Saturn PRO mousepad in red",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Lethal Gaming Gear Saturn PRO — Red",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro-red/02.jpg",
+      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro-red/01.jpg",
+      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro-red/03.jpg"
+    ],
+    "desc": "Lethal's control-first pad in red: dense, smooth cloth with a firm stop. XL, XL Square and a 1000×500mm XXL desk mat.",
+    "specs": [
+      {
+        "name": "Lethal Gaming Gear Saturn PRO — Red — XL 490×420mm",
+        "price": "99.95",
+        "label": "XL 490×420mm",
+        "priceText": "A$99.95"
+      },
+      {
+        "name": "Lethal Gaming Gear Saturn PRO — Red — XL SQ 500×500mm",
+        "price": "109.95",
+        "label": "XL SQ 500×500mm",
+        "priceText": "A$109.95"
+      },
+      {
+        "name": "Lethal Gaming Gear Saturn PRO — Red — XXL 1000×500mm",
+        "price": "169.95",
+        "label": "XXL 1000×500mm",
+        "priceText": "A$169.95"
+      }
+    ]
+  },
+  {
+    "id": "aus-artisan-fx-type-99-black",
+    "category": "mousepad",
+    "name": "Artisan FX TYPE-99 — Black",
+    "search": "artisan fx type 99 type-99 black 99 style mousepad pad control ninja fx",
+    "price": "From A$89.95",
+    "tier": "",
+    "image": "/assets/mousepads/aus-artisan-fx-type-99-black/01.jpg",
+    "alt": "Artisan FX TYPE-99 mousepad in black",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Artisan FX TYPE-99 — Black",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/aus-artisan-fx-type-99-black/01.jpg",
+      "/assets/mousepads/aus-artisan-fx-type-99-black/02.jpg"
+    ],
+    "desc": "A control-first surface with a slow, locked-in glide — the 99-style pad for players who want maximum stopping power. L, XL and XXL.",
+    "specs": [
+      {
+        "name": "Artisan FX TYPE-99 — Black — L 420×330mm",
+        "price": "89.95",
+        "label": "L 420×330mm",
+        "priceText": "A$89.95"
+      },
+      {
+        "name": "Artisan FX TYPE-99 — Black — XL 490×420mm",
+        "price": "99.95",
+        "label": "XL 490×420mm",
+        "priceText": "A$99.95"
+      },
+      {
+        "name": "Artisan FX TYPE-99 — Black — XXL 500×490mm",
+        "price": "109.95",
+        "label": "XXL 500×490mm",
+        "priceText": "A$109.95"
+      }
+    ]
+  },
+  {
+    "id": "aus-artisan-fx-hayate-otsu-v2-ninja-black",
+    "category": "mousepad",
+    "name": "Artisan FX Hayate Otsu V2 — Ninja Black",
+    "search": "artisan fx hayate otsu v2 ninja black hayateotsu mousepad pad hybrid ninja fx",
+    "price": "From A$99.95",
+    "tier": "",
+    "image": "/assets/mousepads/aus-artisan-fx-hayate-otsu-v2-ninja-black/01.jpg",
+    "alt": "Artisan FX Hayate Otsu V2 mousepad in Ninja Black",
+    "detailUrl": "",
+    "actionLabel": "Get a quote",
+    "quoteName": "Artisan FX Hayate Otsu V2 — Ninja Black",
+    "quotePrice": "",
+    "images": [
+      "/assets/mousepads/aus-artisan-fx-hayate-otsu-v2-ninja-black/01.jpg",
+      "/assets/mousepads/aus-artisan-fx-hayate-otsu-v2-ninja-black/02.jpg",
+      "/assets/mousepads/aus-artisan-fx-hayate-otsu-v2-ninja-black/03.jpg"
+    ],
+    "desc": "The hybrid all-rounder of the Artisan line: a quick start with a smooth, controlled glide. L, XL and XXL, three hardnesses.",
+    "specs": [
+      {
+        "name": "Artisan FX Hayate Otsu V2 — Ninja Black — L 420×330mm",
+        "price": "99.95",
+        "label": "L 420×330mm",
+        "priceText": "A$99.95"
+      },
+      {
+        "name": "Artisan FX Hayate Otsu V2 — Ninja Black — XL 490×420mm",
+        "price": "109.95",
+        "label": "XL 490×420mm",
+        "priceText": "A$109.95"
+      },
+      {
+        "name": "Artisan FX Hayate Otsu V2 — Ninja Black — XXL 500×490mm",
+        "price": "119.95",
+        "label": "XXL 500×490mm",
+        "priceText": "A$119.95"
+      }
+    ]
+  },
+  {
     "id": "itx-pink-white-dream-build",
     "category": "itx",
     "name": "Pink & White ITX Dream Build",
