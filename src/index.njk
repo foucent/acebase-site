@@ -8,8 +8,6 @@ layout: layouts/base.njk
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" class="text-zinc-400 shrink-0"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="gear-search" type="search" name="q" autocomplete="off" class="w-full h-full bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400" placeholder="Search the shelf" aria-label="Search the shelf">
     </form>
-
-    {% include "partials/filter-pills.njk" %}
   </div>
 
   <p class="mt-4 text-xs text-zinc-400"><span id="gear-count">{{ gear.length }}</span> products</p>

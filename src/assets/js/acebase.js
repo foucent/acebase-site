@@ -69,46 +69,29 @@
       line + "\n\nPlease reply with the price and how I get it.";
   }
 
-  /* ---------- shelf: search + category filter ---------- */
+  /* ---------- shelf: search ---------- */
 
   var grid = document.getElementById("gear-grid");
-  var pills = document.getElementById("gear-pills");
   var searchForm = document.getElementById("gear-search-form");
   var searchInput = document.getElementById("gear-search");
   var countEl = document.getElementById("gear-count");
   var emptyEl = document.getElementById("gear-empty");
 
-  if (grid && pills) {
+  if (grid) {
     var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-gear-id]"));
-    var buttons = Array.prototype.slice.call(pills.querySelectorAll(".filter-btn[data-category]"));
-    var category = "all";
     var terms = [];
 
     function apply() {
       var shown = 0;
       cards.forEach(function (card) {
-        var inCategory = category === "all" || card.getAttribute("data-category") === category;
         var hay = (card.getAttribute("data-search") || "").toLowerCase();
         var matches = terms.every(function (term) { return hay.indexOf(term) !== -1; });
-        var show = inCategory && matches;
-        card.hidden = !show;
-        if (show) shown += 1;
+        card.hidden = !matches;
+        if (matches) shown += 1;
       });
       if (countEl) countEl.textContent = String(shown);
       if (emptyEl) emptyEl.hidden = shown !== 0;
-      buttons.forEach(function (button) {
-        var on = button.getAttribute("data-category") === category;
-        button.classList.toggle("is-active", on);
-        button.setAttribute("aria-pressed", on ? "true" : "false");
-      });
     }
-
-    buttons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        category = button.getAttribute("data-category") || "all";
-        apply();
-      });
-    });
 
     if (searchForm) {
       searchForm.addEventListener("submit", function (event) {

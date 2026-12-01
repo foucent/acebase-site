@@ -18,11 +18,7 @@ eleventyComputed:
     </p>
   </header>
 
-  <div class="mt-6">
-    {% include "partials/filter-pills.njk" %}
-  </div>
-
-  <div class="masonry-grid mt-5" id="gear-grid">
+  <div class="masonry-grid mt-6" id="gear-grid">
     {% for item in gear %}
       {% if item.category == category.slug %}
         {% set card = item %}
