@@ -8,6 +8,14 @@
   <meta property="og:title" content="{{ title or site.title }}" />
   <meta property="og:description" content="{{ description or site.description }}" />
   <meta property="og:type" content="website" />
+  <!-- Google tag (gtag.js) — GA4 measurement id G-N7QW2VCWYG -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N7QW2VCWYG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N7QW2VCWYG');
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
