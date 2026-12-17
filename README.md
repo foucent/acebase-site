@@ -42,7 +42,7 @@ from the extracted data.
 ## Run it
 
 ```bat
-cd /d C:\1Work\acebase-lookbook
+cd /d C:\1Work\acebase.cc
 npm install
 npm run build        :: writes _site/
 npm start            :: Eleventy dev server on http://localhost:8082/

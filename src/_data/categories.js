@@ -5,18 +5,8 @@ export default [
     "count": 8
   },
   {
-    "slug": "wallpapers",
-    "label": "Wallpapers",
-    "count": 1
-  },
-  {
-    "slug": "mousepad",
-    "label": "Mousepads",
-    "count": 11
-  },
-  {
-    "slug": "mouse",
-    "label": "Mice",
-    "count": 10
+    "slug": "gear",
+    "label": "Gear",
+    "count": 21
   }
 ];

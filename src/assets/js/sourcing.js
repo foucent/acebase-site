@@ -33,9 +33,9 @@
          part of the answer, so its button says "Get channel coupons"
          (2026-11-11, user: 「将 top-ups的 Get link or channel 改成类似于
          获取渠道和优惠券」, then 「Get channel & coupons 改成获取渠道优惠券」). */
-      if (btn.closest('[data-category="mousepad"]')) {
+      if (btn.closest('[data-category="gear"]')) {
         return (
-          "Hello, I'd like to ask about this mousepad line:\n\n" +
+          "Hello, I'd like to ask about this gear item:\n\n" +
           line +
           "\n\nPlease tell me the price and how I can order it."
         );

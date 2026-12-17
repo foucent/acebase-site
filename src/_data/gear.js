@@ -3,7 +3,7 @@
 const gear = [
   {
     "id": "uno-sgm-mousepad-line",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Uno-SGM Mousepad Line (SE)",
     "search": "uno sgm mousepad line lotos lotus clove focus anemone",
     "price": "Price on request",
@@ -34,7 +34,7 @@ const gear = [
   },
   {
     "id": "aus-artisan-fx-zero",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Artisan FX Zero — Black",
     "search": "artisan fx zero black zero xl mousepad pad control ninja fx",
     "price": "From $59.00",
@@ -74,7 +74,7 @@ const gear = [
   },
   {
     "id": "aus-artisan-fx-zero-daidai-orange",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Artisan FX Zero — Daidai Orange",
     "search": "artisan fx zero daidai orange zero xl mousepad pad control ninja fx",
     "price": "From $59.00",
@@ -114,7 +114,7 @@ const gear = [
   },
   {
     "id": "aus-artisan-fx-raiden",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Artisan FX Raiden — Coffee Brown",
     "search": "artisan fx raiden coffee brown raiden xl mousepad pad speed ninja fx",
     "price": "From $59.00",
@@ -154,7 +154,7 @@ const gear = [
   },
   {
     "id": "aus-lethal-gaming-gear-saturn-pro",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Lethal Gaming Gear Saturn PRO — Black",
     "search": "lethal gaming gear lgg saturn pro black mousepad pad control",
     "price": "From $66.00",
@@ -188,7 +188,7 @@ const gear = [
   },
   {
     "id": "aus-artisan-fx-key-83-black",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Artisan FX KEY-83 (Rokkaku) — Black",
     "search": "artisan fx key 83 rokkaku key83 black mousepad pad control ninja fx",
     "price": "From $66.00",
@@ -228,7 +228,7 @@ const gear = [
   },
   {
     "id": "aus-artisan-fx-hien-black",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Artisan FX Hien — Black",
     "search": "artisan fx hien black hien xl mousepad pad speed ninja fx",
     "price": "From $59.00",
@@ -268,7 +268,7 @@ const gear = [
   },
   {
     "id": "aus-artisan-fx-hien-wine-red",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Artisan FX Hien — Wine Red",
     "search": "artisan fx hien wine red hien xl mousepad pad speed ninja fx",
     "price": "From $59.00",
@@ -308,7 +308,7 @@ const gear = [
   },
   {
     "id": "aus-lethal-gaming-gear-saturn-pro-red",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Lethal Gaming Gear Saturn PRO — Red",
     "search": "lethal gaming gear lgg saturn pro red mousepad pad control",
     "price": "From $66.00",
@@ -348,7 +348,7 @@ const gear = [
   },
   {
     "id": "aus-artisan-fx-type-99-black",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Artisan FX TYPE-99 — Black",
     "search": "artisan fx type 99 type-99 black 99 style mousepad pad control ninja fx",
     "price": "From $59.00",
@@ -387,7 +387,7 @@ const gear = [
   },
   {
     "id": "aus-artisan-fx-hayate-otsu-v2-ninja-black",
-    "category": "mousepad",
+    "category": "gear",
     "name": "Artisan FX Hayate Otsu V2 — Ninja Black",
     "search": "artisan fx hayate otsu v2 ninja black hayateotsu mousepad pad hybrid ninja fx",
     "price": "From $66.00",
@@ -424,65 +424,6 @@ const gear = [
         "priceText": "$79.00"
       }
     ]
-  },
-  {
-    "id": "delta-force-wallpapers",
-    "category": "wallpapers",
-    "name": "Delta Force Wallpaper Pack",
-    "search": "delta force wallpapers wallpaper pack",
-    "price": "Free",
-    "tier": "42 wallpapers · free",
-    "image": "/assets/wallpapers/delta-force/01.jpg",
-    "alt": "Delta Force fan-art wallpaper pack",
-    "detailUrl": "",
-    "actionLabel": "Download pack",
-    "quoteName": "Delta Force Wallpaper Pack",
-    "quotePrice": "",
-    "images": [
-      "/assets/wallpapers/delta-force/01.jpg",
-      "/assets/wallpapers/delta-force/02.jpg",
-      "/assets/wallpapers/delta-force/03.jpg",
-      "/assets/wallpapers/delta-force/04.jpg",
-      "/assets/wallpapers/delta-force/05.jpg",
-      "/assets/wallpapers/delta-force/06.jpg",
-      "/assets/wallpapers/delta-force/07.jpg",
-      "/assets/wallpapers/delta-force/08.jpg",
-      "/assets/wallpapers/delta-force/09.jpg",
-      "/assets/wallpapers/delta-force/10.jpg",
-      "/assets/wallpapers/delta-force/11.jpg",
-      "/assets/wallpapers/delta-force/12.jpg",
-      "/assets/wallpapers/delta-force/13.jpg",
-      "/assets/wallpapers/delta-force/14.jpg",
-      "/assets/wallpapers/delta-force/15.jpg",
-      "/assets/wallpapers/delta-force/16.jpg",
-      "/assets/wallpapers/delta-force/17.jpg",
-      "/assets/wallpapers/delta-force/18.jpg",
-      "/assets/wallpapers/delta-force/19.jpg",
-      "/assets/wallpapers/delta-force/20.jpg",
-      "/assets/wallpapers/delta-force/21.jpg",
-      "/assets/wallpapers/delta-force/22.jpg",
-      "/assets/wallpapers/delta-force/23.jpg",
-      "/assets/wallpapers/delta-force/24.jpg",
-      "/assets/wallpapers/delta-force/25.jpg",
-      "/assets/wallpapers/delta-force/26.jpg",
-      "/assets/wallpapers/delta-force/27.jpg",
-      "/assets/wallpapers/delta-force/28.jpg",
-      "/assets/wallpapers/delta-force/29.jpg",
-      "/assets/wallpapers/delta-force/30.jpg",
-      "/assets/wallpapers/delta-force/31.jpg",
-      "/assets/wallpapers/delta-force/32.jpg",
-      "/assets/wallpapers/delta-force/33.jpg",
-      "/assets/wallpapers/delta-force/34.jpg",
-      "/assets/wallpapers/delta-force/35.jpg",
-      "/assets/wallpapers/delta-force/36.jpg",
-      "/assets/wallpapers/delta-force/37.jpg",
-      "/assets/wallpapers/delta-force/38.jpg",
-      "/assets/wallpapers/delta-force/39.jpg",
-      "/assets/wallpapers/delta-force/40.jpg",
-      "/assets/wallpapers/delta-force/41.jpg",
-      "/assets/wallpapers/delta-force/42.jpg"
-    ],
-    "downloadUrl": "/assets/wallpapers/delta-force-wallpapers.zip"
   },
   {
     "id": "pubg-mobile",
@@ -932,7 +873,7 @@ const gear = [
   },
   {
     "id": "aus-lamzu-maya-x-8k",
-    "category": "mouse",
+    "category": "gear",
     "name": "Lamzu Maya X 8K",
     "search": "lamzu maya x 8k mayax wireless gaming mouse symmetrical medium large 8k dongle",
     "price": "From $112.00",
@@ -978,7 +919,7 @@ const gear = [
   },
   {
     "id": "aus-finalmouse-ulx-frostlord",
-    "category": "mouse",
+    "category": "gear",
     "name": "Finalmouse ULX Frostlord",
     "search": "finalmouse ulx frostlord ultralightx wireless gaming mouse limited carbon fibre 8k",
     "price": "From $198.00",
@@ -1018,7 +959,7 @@ const gear = [
   },
   {
     "id": "aus-scyrox-v8",
-    "category": "mouse",
+    "category": "gear",
     "name": "Scyrox V8",
     "search": "scyrox v8 wireless gaming mouse symmetrical omron optical medium standard",
     "price": "From $79.00",
@@ -1052,7 +993,7 @@ const gear = [
   },
   {
     "id": "aus-endgame-gear-op1-8k-v2",
-    "category": "mouse",
+    "category": "gear",
     "name": "Endgame Gear OP1 8K v2",
     "search": "endgame gear op1 8k v2 wired gaming mouse paw3950 8000hz kailh",
     "price": "From $99.00",
@@ -1092,7 +1033,7 @@ const gear = [
   },
   {
     "id": "aus-wlmouse-beast-x-pro",
-    "category": "mouse",
+    "category": "gear",
     "name": "WLmouse Beast X Pro",
     "search": "wlmouse beast x pro magnesium wireless gaming mouse 3950 solid sides",
     "price": "From $159.00",
@@ -1168,7 +1109,7 @@ const gear = [
   },
   {
     "id": "aus-ninjutso-snappyfire-8k",
-    "category": "mouse",
+    "category": "gear",
     "name": "Ninjutso SnappyFire 8K Receiver Dongle",
     "search": "ninjutso snappyfire 8k receiver dongle sora v2",
     "price": "$26.00",
@@ -1186,7 +1127,7 @@ const gear = [
   },
   {
     "id": "aus-pulsar-x2-crazylight",
-    "category": "mouse",
+    "category": "gear",
     "name": "Pulsar X2 CrazyLight",
     "search": "pulsar x2 crazylight wireless gaming mouse mini ultralight forest",
     "price": "$119.00",
@@ -1206,7 +1147,7 @@ const gear = [
   },
   {
     "id": "aus-wlmouse-beast-x-mini-pro",
-    "category": "mouse",
+    "category": "gear",
     "name": "WLmouse Beast X Mini Pro",
     "search": "wlmouse beast x mini pro magnesium wireless gaming mouse 3950 solid sides",
     "price": "From $159.00",
@@ -1294,7 +1235,7 @@ const gear = [
   },
   {
     "id": "aus-logitech-g-pro-x2-superstrike",
-    "category": "mouse",
+    "category": "gear",
     "name": "Logitech G Pro X2 Superstrike Lightspeed",
     "search": "logitech g pro x2 superstrike lightspeed wireless gaming mouse gpx2 hero 2",
     "price": "$198.00",
@@ -1314,7 +1255,7 @@ const gear = [
   },
   {
     "id": "aus-finalmouse-slx-achilles",
-    "category": "mouse",
+    "category": "gear",
     "name": "Finalmouse SLX Achilles (pre-order)",
     "search": "finalmouse slx achilles starlight x wireless gaming mouse pre-order",
     "price": "From $198.00",
@@ -1357,7 +1298,7 @@ function centsFrom(price) {
   return isNaN(n) ? null : Math.round(n * 100);
 }
 for (const item of gear) {
-  if (item.category !== "mousepad" && item.category !== "mouse") continue;
+  if (item.category !== "gear") continue;
   if (item.specs && item.specs.length) {
     item.specs.forEach(function (spec) {
       var cents = centsFrom(spec.price);

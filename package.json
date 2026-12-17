@@ -1,5 +1,5 @@
 {
-  "name": "acebase-lookbook",
+  "name": "acebase.cc",
   "version": "1.0.0",
   "description": "AceBase rebuilt on the lookbook frame \u2014 Eleventy + Tailwind masonry catalogue, category filters and live-chat quotes.",
   "main": "index.js",

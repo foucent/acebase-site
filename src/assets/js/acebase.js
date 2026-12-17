@@ -53,12 +53,8 @@
     var line = spec
       ? spec.name + " — " + spec.priceText + " each"
       : item.quoteName + (item.quotePrice ? " — " + money(item.quotePrice) + " each" : "");
-    if (item.category === "mousepad") {
-      return "Hello, I'd like to ask about this mousepad line:\n\n" + line +
-        "\n\nPlease tell me the price and how I can order it.";
-    }
-    if (item.category === "mouse") {
-      return "Hello, I'd like to ask about this mouse:\n\n" + line +
+    if (item.category === "gear") {
+      return "Hello, I'd like to ask about this gear item:\n\n" + line +
         "\n\nPlease tell me the price and how I can order it.";
     }
     if (item.category === "topup") {
@@ -160,7 +156,7 @@
     };
     var active = null;
     var labels = {
-      mouse: "Mice", keyboard: "Keyboards", mousepad: "Mousepads",
+      gear: "Gear", keyboard: "Keyboards",
       monitor: "Monitors", headset: "Headsets", chair: "Chairs",
       topup: "Top-ups", giftcards: "Gift-cards",
       wallpapers: "Wallpapers"
@@ -258,7 +254,7 @@
       if (item.downloadUrl) {
         el.note.textContent = "A free pack of Delta Force fan-art wallpapers. Download the ZIP and use it on any screen.";
         el.quote.innerHTML = '<span>Download the pack</span><span aria-hidden="true">&darr;</span>';
-      } else if (item.category === "mousepad" && item.desc) {
+      } else if (item.category === "gear" && item.desc) {
         if (item.paragraphs && item.paragraphs.length) {
           el.note.innerHTML = item.paragraphs.map(function (p) {
             return '<span class="block mt-2">' + p + "</span>";
@@ -266,10 +262,7 @@
         } else {
           el.note.textContent = item.desc;
         }
-        el.quote.innerHTML = '<span>Ask about this line</span><span aria-hidden="true">&rarr;</span>';
-      } else if (item.category === "mouse" && item.desc) {
-        el.note.textContent = item.desc;
-        el.quote.innerHTML = '<span>Ask about this mouse</span><span aria-hidden="true">&rarr;</span>';
+        el.quote.innerHTML = '<span>Ask about this item</span><span aria-hidden="true">&rarr;</span>';
       } else {
         el.note.textContent = "We check the channel and the price, then confirm the total in chat before you pay.";
         el.quote.innerHTML = '<span>Get this price in chat</span><span aria-hidden="true">&rarr;</span>';
