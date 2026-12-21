@@ -1,16 +1,22 @@
 ---
 layout: layouts/base.njk
 ---
+<section class="ab-hero ab-home-hero">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <h1 class="font-serif-brand text-4xl sm:text-5xl font-bold text-zinc-900 leading-[1.08]">AceBase — Hardware, Software &amp; Gaming Price Reference</h1>
+    <p class="ab-home-slogan mt-5 max-w-3xl">{{ site.slogan }}</p>
+  </div>
+</section>
+
 <section id="gear" class="ab-sb max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 pb-20">
-  <h1 class="sr-only">AceBase — top-ups, codes, mousepads and mice</h1>
   <div class="mt-0 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
     <form id="gear-search-form" class="flex items-center gap-2.5 bg-white border border-[#e4e4e7] rounded-xl px-4 h-11 w-full lg:max-w-xs focus-within:border-zinc-900 transition-colors" role="search">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" class="text-zinc-400 shrink-0"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="gear-search" type="search" name="q" autocomplete="off" class="w-full h-full bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400" placeholder="Search the shelf" aria-label="Search the shelf">
+      <input id="gear-search" type="search" name="q" autocomplete="off" class="w-full h-full bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400" placeholder="Search by model, game or category" aria-label="Search the price reference index">
     </form>
   </div>
 
-  <p class="mt-4 text-xs text-zinc-400"><span id="gear-count">{{ gear.length }}</span> products</p>
+  <p class="mt-4 text-xs text-zinc-400"><span id="gear-count">{{ gear.length }}</span> reference listings</p>
 
   <div class="masonry-grid mt-4" id="gear-grid">
     {% for item in gear %}
@@ -19,5 +25,5 @@ layout: layouts/base.njk
     {% endfor %}
   </div>
 
-  <p id="gear-empty" class="hidden py-16 text-center text-sm text-zinc-500">Nothing on the shelf matches that search yet — paste a link above and we will source it.</p>
+  <p id="gear-empty" class="hidden py-16 text-center text-sm text-zinc-500">Nothing matches that search yet — try another model, game or category.</p>
 </section>

@@ -1,8 +1,8 @@
-/* AceBase — shelf search/filter and product quick view.
+/* AceBase — shelf search/filter, spec selection and product quick view.
  *
- * Card quote buttons are handled by sourcing.js (class .ab-request). This file
- * covers the interactions the lookbook frame adds: the masonry filter, the
- * search field, and the quick-view modal.
+ * Card proxy buttons are handled by sourcing.js (class .ab-request). This file
+ * covers the interactions the lookbook frame adds: the masonry search, the
+ * spec rows, and the quick-view modal. No cart and no online checkout.
  */
 (function () {
   "use strict";
@@ -13,6 +13,13 @@
     gear = dataEl ? JSON.parse(dataEl.textContent) : [];
   } catch (e) {
     gear = [];
+  }
+  var siteMeta = {};
+  try {
+    var siteEl = document.getElementById("site-meta");
+    siteMeta = siteEl ? JSON.parse(siteEl.textContent) : {};
+  } catch (e) {
+    siteMeta = {};
   }
   var byId = new Map(gear.map(function (item) { return [item.id, item]; }));
 
@@ -39,30 +46,16 @@
       return;
     }
     window.$crisp = window.$crisp || [];
-    window.$crisp.push(["set", "message:text", message]);
+    window.$crisp.push(["set", "message:text", [message]]);
     window.$crisp.push(["do", "chat:open"]);
-  }
-
-  function money(price) {
-    var n = parseFloat(price);
-    if (isNaN(n)) return "";
-    return "$" + (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0);
+    window.alert("Live chat is still loading. Your request is ready:\n\n" + message);
   }
 
   function quoteMessage(item, spec) {
-    var line = spec
-      ? spec.name + " — " + spec.priceText + " each"
-      : item.quoteName + (item.quotePrice ? " — " + money(item.quotePrice) + " each" : "");
-    if (item.category === "gear") {
-      return "Hello, I'd like to ask about this gear item:\n\n" + line +
-        "\n\nPlease tell me the price and how I can order it.";
-    }
-    if (item.category === "topup") {
-      return "Hello, I'd like the channel coupons for:\n\n" + line +
-        "\n\nPlease reply in the chat with which channel it is bought on, and any coupons that apply.";
-    }
-    return "Hello, I'd like a quote to buy this for me — from the brand supplier first, otherwise Pinduoduo, JD or Taobao:\n\n" +
-      line + "\n\nPlease reply with the price and how I get it.";
+    var name = spec ? spec.name : (item.quoteName || item.name);
+    var price = spec ? spec.priceText : (item.price || "");
+    return "Hello, I'd like to request proxy purchasing: " + name +
+      (price ? " (Ref. price: " + price + ")" : "") + ".";
   }
 
   /* ---------- shelf: search ---------- */
@@ -106,7 +99,7 @@
     apply();
   }
 
-  /* A spec row on a card chooses the line the quote button sends. */
+  /* A spec row on a card chooses the line the proxy button sends. */
   if (grid) {
     grid.addEventListener("click", function (event) {
       var row = event.target.closest ? event.target.closest(".spec-row") : null;
@@ -127,8 +120,9 @@
       if (button) {
         button.setAttribute("data-name", row.getAttribute("data-spec-name") || "");
         button.setAttribute("data-price", row.getAttribute("data-spec-price") || "");
+        button.setAttribute("data-price-text", priceText);
         var visible = button.querySelector("span");
-        button.setAttribute("aria-label", (visible ? visible.textContent : "Order") + " — " + row.getAttribute("data-spec-name"));
+        button.setAttribute("aria-label", (visible ? visible.textContent : "Request Proxy at This Price") + " — " + row.getAttribute("data-spec-name"));
       }
       card.setAttribute("data-selected-spec", row.getAttribute("data-spec-index") || "0");
     });
@@ -145,9 +139,8 @@
       quote: document.getElementById("gmQuote"),
       note: document.getElementById("gmNote"),
       detail: document.getElementById("gmDetail"),
-      priceRow: document.getElementById("gmPriceRow"),
       price: document.getElementById("gmPrice"),
-      buy: document.getElementById("gmBuy"),
+      updated: document.getElementById("gmUpdated"),
       specsWrap: document.getElementById("gmSpecsWrap"),
       specs: document.getElementById("gmSpecs"),
       prev: document.getElementById("gmPrev"),
@@ -158,7 +151,7 @@
     var labels = {
       gear: "Gear", keyboard: "Keyboards",
       monitor: "Monitors", headset: "Headsets", chair: "Chairs",
-      topup: "Top-ups", giftcards: "Gift-cards",
+      digital: "Digital", giftcards: "Gift-cards",
       wallpapers: "Wallpapers"
     };
     var activeSpec = null;
@@ -237,19 +230,11 @@
       el.image.alt = item.alt;
       el.category.textContent = labels[item.category] || item.category;
       el.title.textContent = item.name;
-      /* A priceCents value (on the item, or on its variants) marks an item that
-         is sold directly, so it shows a price and a "Buy now" button;
-         everything else keeps the chat-quote flow. */
-      var purchasable = typeof item.priceCents === "number" ||
-        !!(item.specs && item.specs.length && typeof item.specs[0].priceCents === "number");
-      if (el.priceRow) {
-        el.priceRow.classList.toggle("hidden", !purchasable);
-        el.priceRow.classList.toggle("flex", purchasable);
+      el.price.textContent = item.price || "Price on request";
+      if (el.updated) {
+        el.updated.textContent = "Updated: " + (item.updated || siteMeta.pricesUpdated || "");
       }
-      if (el.price) el.price.textContent = item.price || "Price on request";
-      if (el.buy) el.buy.classList.toggle("hidden", !purchasable);
-      if (el.buy) el.buy.classList.toggle("inline-flex", purchasable);
-      if (el.quote) el.quote.classList.toggle("is-quiet", purchasable);
+      el.quote.innerHTML = '<span>Request Proxy at This Price</span><span aria-hidden="true">&rarr;</span>';
       buildSpecs(item);
       if (item.downloadUrl) {
         el.note.textContent = "A free pack of Delta Force fan-art wallpapers. Download the ZIP and use it on any screen.";
@@ -262,10 +247,8 @@
         } else {
           el.note.textContent = item.desc;
         }
-        el.quote.innerHTML = '<span>Ask about this item</span><span aria-hidden="true">&rarr;</span>';
       } else {
-        el.note.textContent = "We check the channel and the price, then confirm the total in chat before you pay.";
-        el.quote.innerHTML = '<span>Get this price in chat</span><span aria-hidden="true">&rarr;</span>';
+        el.note.textContent = "Reference price only. Contact us in chat to confirm availability and the final total.";
       }
       if (item.detailUrl) {
         el.detail.href = item.detailUrl;
@@ -325,25 +308,6 @@
     if (el.prev) el.prev.addEventListener("click", function () { stepImage(-1); });
     if (el.next) el.next.addEventListener("click", function () { stepImage(1); });
     el.image.addEventListener("click", function () { stepImage(1); });
-
-    /* "Buy now" hands the item to paypal-checkout.js, which owns the checkout
-       modal. The quick view closes first so the two dialogs never stack. */
-    if (el.buy) {
-      el.buy.addEventListener("click", function () {
-        if (!active) return;
-        var specIndex = 0;
-        if (active.specs && active.specs.length) {
-          specIndex = activeSpec ? active.specs.indexOf(activeSpec) : 0;
-          if (specIndex < 0) specIndex = 0;
-          if (typeof active.specs[specIndex].priceCents !== "number") return;
-        } else if (typeof active.priceCents !== "number") {
-          return;
-        }
-        var id = active.id;
-        closeGear();
-        document.dispatchEvent(new CustomEvent("ab:buy", { detail: { id: id, specIndex: specIndex } }));
-      });
-    }
 
     el.quote.addEventListener("click", function () {
       if (!active) return;

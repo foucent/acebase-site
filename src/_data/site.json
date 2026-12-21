@@ -1,8 +1,12 @@
 {
   "brand": "AceBase",
-  "badge": "Top-ups, codes & tech",
-  "title": "AceBase — top-ups, codes, mousepads and mice",
-  "description": "Game top-ups, CDKeys, mousepads and gaming mice — sourced, checked and confirmed in chat before you pay.",
-  "footer": "Game top-ups, CDKeys, mousepads and mice — sourced and delivered.",
+  "domain": "AceBase.cc",
+  "badge": "Hardware · Software · Gaming Price Reference",
+  "title": "AceBase — Hardware, Software & Gaming Price Reference for Geeks",
+  "description": "A curated price tracker for esports gear, software, and gaming deals. AceBase is a price reference index with no online checkout — request proxy purchasing via chat and confirm the final quote before settling by bank transfer.",
+  "slogan": "A curated price tracker for esports gear, software, and gaming deals. This site serves as a price reference index with no online checkout. If you'd like proxy purchasing at the listed reference price, contact us to confirm the final quote—settled directly via bank transfer.",
+  "shortSlogan": "Hardware, software & gaming price reference for geeks.",
+  "footer": "Price reference index for hardware, software and gaming deals. No online checkout — proxy purchasing is confirmed in chat and settled offline.",
+  "pricesUpdated": "2026-12-21",
   "year": 2026
 }

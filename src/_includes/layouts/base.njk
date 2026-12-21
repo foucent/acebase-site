@@ -30,23 +30,23 @@
         <button type="button" id="navDrawerBtn" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu" class="lg:hidden -ml-2 w-10 h-10 shrink-0 rounded-full text-zinc-900 hover:bg-zinc-100 flex items-center justify-center transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-        <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <a href="/" class="flex items-center gap-2.5 group min-w-0">
           <span class="font-serif-brand text-xl sm:text-2xl font-bold tracking-tight text-zinc-900">{{ site.brand }}</span>
-          <span class="hidden xl:inline-block text-[11px] font-semibold uppercase tracking-wider text-zinc-600 bg-zinc-100 border border-zinc-200/80 px-2.5 py-0.5 rounded-full">{{ site.badge }}</span>
+          <span class="hidden xl:inline-block text-[11px] font-semibold tracking-wide text-zinc-600 bg-zinc-100 border border-zinc-200/80 px-2.5 py-0.5 rounded-full truncate">{{ site.badge }}</span>
         </a>
       </div>
 
       <nav aria-label="Sections" class="hidden lg:flex items-center gap-2">
         <a href="/" class="nav-link{% if page.url == '/' %} is-active{% endif %}">Home</a>
         {% for cat in categories %}
-        <a href="/category/{{ cat.slug }}/" class="nav-link{% if page.url == '/category/' + cat.slug + '/' %} is-active{% endif %}">{{ cat.label }}</a>
+        <a href="/{{ cat.slug }}/" class="nav-link{% if page.url == '/' + cat.slug + '/' %} is-active{% endif %}">{{ cat.label }}</a>
         {% endfor %}
-        <a href="/first-order/" class="nav-link{% if '/first-order/' in page.url %} is-active{% endif %}">First order</a>
+        <a href="/order/" class="nav-link{% if page.url == '/order/' %} is-active{% endif %}">Order</a>
         <a href="/guides/" class="nav-link{% if '/guides/' in page.url %} is-active{% endif %}">Guides</a>
       </nav>
 
-      <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-zinc-900 text-white text-xs font-semibold px-4 py-2 hover:bg-zinc-700 transition-colors ab-crisp-open" data-crisp-msg="Hello, I'd like some help with an order.">
-        Chat with us
+      <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-zinc-900 text-white text-xs font-semibold px-4 py-2 hover:bg-zinc-700 transition-colors ab-crisp-open" data-crisp-msg="Hello, I'd like help with a proxy purchase.">
+        Request proxy
       </button>
     </div>
   </header>
@@ -63,13 +63,13 @@
       <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Menu links">
         <a href="/" class="ab-drawer__link{% if page.url == '/' %} is-active{% endif %}">Home</a>
         {% for cat in categories %}
-        <a href="/category/{{ cat.slug }}/" class="ab-drawer__link{% if page.url == '/category/' + cat.slug + '/' %} is-active{% endif %}">{{ cat.label }}</a>
+        <a href="/{{ cat.slug }}/" class="ab-drawer__link{% if page.url == '/' + cat.slug + '/' %} is-active{% endif %}">{{ cat.label }}</a>
         {% endfor %}
-        <a href="/first-order/" class="ab-drawer__link{% if '/first-order/' in page.url %} is-active{% endif %}">First order</a>
+        <a href="/order/" class="ab-drawer__link{% if page.url == '/order/' %} is-active{% endif %}">Order</a>
         <a href="/guides/" class="ab-drawer__link{% if '/guides/' in page.url %} is-active{% endif %}">Guides</a>
       </nav>
       <div class="p-4 border-t border-[#e4e4e7]">
-        <button type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 text-white text-sm font-semibold px-4 py-3 hover:bg-zinc-700 transition-colors ab-crisp-open" data-crisp-msg="Hello, I'd like some help with an order.">Chat with us</button>
+        <button type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 text-white text-sm font-semibold px-4 py-3 hover:bg-zinc-700 transition-colors ab-crisp-open" data-crisp-msg="Hello, I'd like help with a proxy purchase.">Request proxy</button>
       </div>
     </aside>
   </div>
@@ -79,15 +79,11 @@
   </main>
 
   <footer class="border-t border-[#e4e4e7] bg-white py-10 px-4 text-center mt-16">
-    <p class="font-serif-brand text-base font-bold text-zinc-900">{{ site.brand }}</p>
-    <p class="text-xs text-zinc-500 mt-1.5">&copy; {{ site.year }} {{ site.brand }}. {{ site.footer }}</p>
-    <p class="text-[11px] text-zinc-400 mt-3">
-      <a href="/first-order/" class="underline">First order</a> ·
-      <a href="/guides/" class="underline">Guides</a>
-    </p>
+    <p class="font-serif-brand text-base font-bold text-zinc-900 mb-1.5">{{ site.brand }}</p>
+    <p class="text-xs text-zinc-500 leading-relaxed">{{ site.shortSlogan }} &copy; {{ site.year }} {{ site.domain }}</p>
   </footer>
 
-  {% if page.url == "/" or "/category/" in page.url %}
+  {% if page.url == "/" or page.url == "/digital/" or page.url == "/gear/" %}
   <div id="gearModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6">
     <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#e4e4e7] grid grid-cols-1 md:grid-cols-12 max-h-[92vh] md:h-[86vh] md:max-h-[760px]">
       <button type="button" id="closeGearBtn" aria-label="Close" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-zinc-900/75 hover:bg-zinc-900 text-white flex items-center justify-center transition-colors">
@@ -106,116 +102,40 @@
       <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto bg-white min-h-0">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="gmCategory" class="inline-block text-xs font-semibold tracking-wide bg-zinc-900 text-white px-3 py-1 rounded-full">Top-ups</span>
+            <span id="gmCategory" class="inline-block text-xs font-semibold tracking-wide bg-zinc-900 text-white px-3 py-1 rounded-full">Digital</span>
           </div>
           <h2 id="gmTitle" class="font-serif-brand text-2xl sm:text-[26px] font-bold text-zinc-900 leading-snug mt-4">Product</h2>
-          <p id="gmNote" class="text-sm text-zinc-600 leading-relaxed mt-3.5">We check the channel and the price, then confirm the total in chat before you pay.</p>
+          <p id="gmNote" class="text-sm text-zinc-600 leading-relaxed mt-3.5">Reference price only. Contact us in chat to confirm availability and the final total.</p>
           <div id="gmSpecsWrap" class="mt-4 hidden">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-2">Specs &amp; prices</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-2">Specs &amp; reference prices</p>
             <div id="gmSpecs" class="max-h-44 overflow-y-auto rounded-xl border border-[#e4e4e7] divide-y divide-[#f4f4f5]"></div>
           </div>
         </div>
         <div class="mt-7 pt-5 border-t border-[#e4e4e7] space-y-3">
-          <div id="gmPriceRow" class="hidden items-baseline justify-between gap-4">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Price</span>
-            <span id="gmPrice" class="text-lg font-bold text-zinc-900">$0.00</span>
+          <div id="gmPriceRow" class="flex items-start justify-between gap-4">
+            <div>
+              <span class="price-ref-label">Ref. Price</span>
+              <span id="gmUpdated" class="price-updated">Updated: {{ site.pricesUpdated }}</span>
+            </div>
+            <span id="gmPrice" class="text-lg font-bold text-zinc-900 text-right">Price on request</span>
           </div>
-          <button id="gmBuy" type="button" class="hidden w-full items-center justify-center gap-2 bg-[#ffc439] hover:bg-[#f2ba36] text-[#111] font-semibold text-sm py-3.5 px-5 rounded-xl transition-all shadow-sm">
-            <span>Buy now with PayPal</span><span aria-hidden="true">&rarr;</span>
-          </button>
           <button id="gmQuote" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm py-3.5 px-5 rounded-xl transition-all shadow-sm">
-            <span>Get this price in chat</span><span aria-hidden="true">&rarr;</span>
+            <span>Request Proxy at This Price</span><span aria-hidden="true">&rarr;</span>
           </button>
           <a id="gmDetail" href="#" class="hidden w-full text-center text-xs font-semibold text-zinc-700 underline underline-offset-2">Open the detail page</a>
         </div>
       </div>
     </div>
   </div>
-
-  <div id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6">
-    <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#e4e4e7] p-6 sm:p-7 max-h-[92vh] overflow-y-auto">
-      <button type="button" id="closePayBtn" aria-label="Close checkout" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-zinc-900/75 hover:bg-zinc-900 text-white flex items-center justify-center transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-      </button>
-      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">Checkout</p>
-      <h2 id="payTitle" class="font-serif-brand text-2xl font-bold text-zinc-900 mt-1 leading-snug pe-8">Product</h2>
-      <p id="payMode" class="hidden mt-2 inline-block w-fit text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2.5 py-0.5">Sandbox test — no real charge</p>
-      <div class="flex items-baseline justify-between mt-3 pb-3 border-b border-[#e4e4e7]">
-        <span class="text-xs font-semibold text-zinc-500">Total</span>
-        <span id="payPrice" class="text-xl font-bold text-zinc-900">$0.00</span>
-      </div>
-
-      <form id="payShipForm" class="mt-4 space-y-2.5" novalidate>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Shipping details</p>
-        <input name="name" type="text" aria-label="Full name" placeholder="Full name" autocomplete="name"
-               class="ab-field w-full h-9 rounded-lg border border-[#e4e4e7] px-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900" />
-        <div class="grid grid-cols-2 gap-2.5">
-          <input name="phone" type="tel" aria-label="Phone number" placeholder="Phone" autocomplete="tel"
-                 class="ab-field w-full h-9 rounded-lg border border-[#e4e4e7] px-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900" />
-          <input name="email" type="email" aria-label="Email" placeholder="Email" autocomplete="email"
-                 class="ab-field w-full h-9 rounded-lg border border-[#e4e4e7] px-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900" />
-        </div>
-        <input name="line1" type="text" aria-label="Street address" placeholder="Street address" autocomplete="address-line1"
-               class="ab-field w-full h-9 rounded-lg border border-[#e4e4e7] px-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900" />
-        <input name="line2" type="text" aria-label="Apartment, suite or unit, optional" placeholder="Apartment, suite (optional)" autocomplete="address-line2"
-               class="ab-field w-full h-9 rounded-lg border border-[#e4e4e7] px-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900" />
-        <div class="grid grid-cols-2 gap-2.5">
-          <input name="city" type="text" aria-label="City" placeholder="City" autocomplete="address-level2"
-                 class="ab-field w-full h-9 rounded-lg border border-[#e4e4e7] px-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900" />
-          <input name="state" type="text" aria-label="State or province" placeholder="State / province" autocomplete="address-level1"
-                 class="ab-field w-full h-9 rounded-lg border border-[#e4e4e7] px-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900" />
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <input name="postal" type="text" aria-label="Postal code" placeholder="Postal code" autocomplete="postal-code"
-                 class="ab-field w-full h-9 rounded-lg border border-[#e4e4e7] px-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-900" />
-          <select name="country" aria-label="Country" autocomplete="country"
-                  class="ab-field w-full h-9 rounded-lg border border-[#e4e4e7] px-1.5 text-sm text-zinc-900 outline-none focus:border-zinc-900 bg-white">
-            <option value="US">United States</option>
-            <option value="CN">China</option>
-            <option value="HK">Hong Kong</option>
-            <option value="TW">Taiwan</option>
-            <option value="SG">Singapore</option>
-            <option value="MY">Malaysia</option>
-            <option value="JP">Japan</option>
-            <option value="KR">South Korea</option>
-            <option value="CA">Canada</option>
-            <option value="GB">United Kingdom</option>
-            <option value="AU">Australia</option>
-            <option value="NZ">New Zealand</option>
-            <option value="DE">Germany</option>
-            <option value="FR">France</option>
-            <option value="NL">Netherlands</option>
-            <option value="ES">Spain</option>
-            <option value="IT">Italy</option>
-            <option value="SE">Sweden</option>
-            <option value="AE">United Arab Emirates</option>
-            <option value="IN">India</option>
-            <option value="BR">Brazil</option>
-            <option value="MX">Mexico</option>
-            <option value="PH">Philippines</option>
-            <option value="TH">Thailand</option>
-            <option value="VN">Vietnam</option>
-            <option value="ID">Indonesia</option>
-          </select>
-        </div>
-        <p id="payFormError" class="hidden text-xs leading-relaxed text-red-700" role="alert"></p>
-      </form>
-
-      <div id="payButtons" class="mt-4 min-h-[96px]"></div>
-      <p id="payStatus" class="hidden mt-4 text-sm leading-relaxed text-zinc-600" role="status" aria-live="polite"></p>
-      <p class="mt-4 text-[11px] leading-relaxed text-zinc-400">Payment is processed by PayPal. Card details never touch this site. The item ships from China; tracking is emailed to the address above.</p>
-    </div>
-  </div>
   {% endif %}
 
-  {% if page.url == "/" or "/category/" in page.url %}
+  <script type="application/json" id="site-meta">{{ site | dump | safe }}</script>
+  {% if page.url == "/" or page.url == "/digital/" or page.url == "/gear/" %}
   <script type="application/json" id="gear-data">{{ gear | dump | safe }}</script>
-  <script type="application/json" id="paypal-config">{{ paypal | dump | safe }}</script>
   {% endif %}
   <script src="/assets/js/crisp.js"></script>
   <script src="/assets/js/sourcing.js"></script>
   <script src="/assets/js/menu.js" defer></script>
   <script src="/assets/js/acebase.js" defer></script>
-  <script src="/assets/js/paypal-checkout.js" defer></script>
 </body>
 </html>

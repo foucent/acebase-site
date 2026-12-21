@@ -1,5 +1,5 @@
 // Generated — acebase catalogue with the SGM mousepad line, the AUS mousepad and mouse lines and the wallpaper pack.
-// Mousepads and mice are sold directly (PayPal); their variants get a derived priceCents below.
+// Reference price index only — no cart, no online checkout and no payment gateway.
 const gear = [
   {
     "id": "uno-sgm-mousepad-line",
@@ -11,7 +11,7 @@ const gear = [
     "image": "/assets/mousepads/sgm-lineup.jpg",
     "alt": "Uno-SGM SE mousepad line: Lotus, Clove, Focus and Anemone",
     "detailUrl": "/mousepad/uno-sgm-mousepad-line/",
-    "actionLabel": "Ask about this line",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Uno-SGM Mousepad Line (SE)",
     "quotePrice": "",
     "images": [
@@ -42,7 +42,7 @@ const gear = [
     "image": "/assets/mousepads/aus-artisan-fx-zero-xl/01.jpg",
     "alt": "Artisan FX Zero mousepad in black",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Artisan FX Zero — Black",
     "quotePrice": "",
     "images": [
@@ -82,7 +82,7 @@ const gear = [
     "image": "/assets/mousepads/aus-artisan-fx-zero-daidai-orange-xl/01.jpg",
     "alt": "Artisan FX Zero mousepad in Daidai orange",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Artisan FX Zero — Daidai Orange",
     "quotePrice": "",
     "images": [
@@ -122,7 +122,7 @@ const gear = [
     "image": "/assets/mousepads/aus-artisan-fx-raiden-xl/01.jpg",
     "alt": "Artisan FX Raiden mousepad in coffee brown",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Artisan FX Raiden — Coffee Brown",
     "quotePrice": "",
     "images": [
@@ -162,7 +162,7 @@ const gear = [
     "image": "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro/02.jpg",
     "alt": "Lethal Gaming Gear Saturn PRO mousepad in black",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Lethal Gaming Gear Saturn PRO — Black",
     "quotePrice": "",
     "images": [
@@ -196,7 +196,7 @@ const gear = [
     "image": "/assets/mousepads/aus-artisan-fx-key-83-black/01.jpg",
     "alt": "Artisan FX KEY-83 Rokkaku mousepad in black",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Artisan FX KEY-83 (Rokkaku) — Black",
     "quotePrice": "",
     "images": [
@@ -236,7 +236,7 @@ const gear = [
     "image": "/assets/mousepads/aus-artisan-fx-hien-black-xl/01.jpg",
     "alt": "Artisan FX Hien mousepad in black",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Artisan FX Hien — Black",
     "quotePrice": "",
     "images": [
@@ -276,7 +276,7 @@ const gear = [
     "image": "/assets/mousepads/aus-artisan-fx-hien-wine-red-xl/01.jpg",
     "alt": "Artisan FX Hien mousepad in wine red",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Artisan FX Hien — Wine Red",
     "quotePrice": "",
     "images": [
@@ -316,7 +316,7 @@ const gear = [
     "image": "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro-red/02.jpg",
     "alt": "Lethal Gaming Gear Saturn PRO mousepad in red",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Lethal Gaming Gear Saturn PRO — Red",
     "quotePrice": "",
     "images": [
@@ -356,7 +356,7 @@ const gear = [
     "image": "/assets/mousepads/aus-artisan-fx-type-99-black/01.jpg",
     "alt": "Artisan FX TYPE-99 mousepad in black",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Artisan FX TYPE-99 — Black",
     "quotePrice": "",
     "images": [
@@ -395,7 +395,7 @@ const gear = [
     "image": "/assets/mousepads/aus-artisan-fx-hayate-otsu-v2-ninja-black/01.jpg",
     "alt": "Artisan FX Hayate Otsu V2 mousepad in Ninja Black",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Artisan FX Hayate Otsu V2 — Ninja Black",
     "quotePrice": "",
     "images": [
@@ -427,7 +427,7 @@ const gear = [
   },
   {
     "id": "pubg-mobile",
-    "category": "topup",
+    "category": "digital",
     "name": "PUBG Mobile UC",
     "search": "pubg mobile uc topup top-up",
     "price": "From $0.80",
@@ -435,7 +435,7 @@ const gear = [
     "image": "/assets/digital/pubg-mobile-square.png",
     "alt": "PUBG Mobile UC wordmark",
     "detailUrl": "/top-ups/pubg-mobile/",
-    "actionLabel": "Get channel coupons",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "PUBG Mobile UC — 60 UC",
     "quotePrice": "0.80",
     "specs": [
@@ -503,7 +503,7 @@ const gear = [
   },
   {
     "id": "pubg-gcoin",
-    "category": "topup",
+    "category": "digital",
     "name": "PUBG G-COIN",
     "search": "pubg g-coin topup top-up",
     "price": "From $0.86",
@@ -511,7 +511,7 @@ const gear = [
     "image": "/assets/digital/pubg-gcoin-square.png",
     "alt": "PUBG G-COIN wordmark",
     "detailUrl": "",
-    "actionLabel": "Get channel coupons",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "PUBG G-COIN — 100 G-COIN",
     "quotePrice": "0.86",
     "specs": [
@@ -555,7 +555,7 @@ const gear = [
   },
   {
     "id": "arena-breakout",
-    "category": "topup",
+    "category": "digital",
     "name": "Arena Breakout",
     "search": "arena breakout topup top-up",
     "price": "From $0.75",
@@ -563,7 +563,7 @@ const gear = [
     "image": "/assets/digital/arena-breakout-square.png",
     "alt": "Arena Breakout wordmark",
     "detailUrl": "",
-    "actionLabel": "Get channel coupons",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Arena Breakout — 60 + 6 Bonds",
     "quotePrice": "0.75",
     "specs": [
@@ -613,7 +613,7 @@ const gear = [
   },
   {
     "id": "delta-force",
-    "category": "topup",
+    "category": "digital",
     "name": "Delta Force",
     "search": "delta force topup top-up",
     "price": "From $0.40",
@@ -621,7 +621,7 @@ const gear = [
     "image": "/assets/digital/delta-force-square.png",
     "alt": "Delta Force wordmark",
     "detailUrl": "",
-    "actionLabel": "Get channel coupons",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Delta Force — 30 Coins",
     "quotePrice": "0.40",
     "specs": [
@@ -683,7 +683,7 @@ const gear = [
   },
   {
     "id": "valorant",
-    "category": "topup",
+    "category": "digital",
     "name": "VALORANT",
     "search": "valorant topup top-up",
     "price": "From $3.15",
@@ -691,7 +691,7 @@ const gear = [
     "image": "/assets/digital/valorant-square.png",
     "alt": "VALORANT wordmark",
     "detailUrl": "",
-    "actionLabel": "Get channel coupons",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "VALORANT — 475 VP",
     "quotePrice": "3.15",
     "specs": [
@@ -735,7 +735,7 @@ const gear = [
   },
   {
     "id": "cs2",
-    "category": "topup",
+    "category": "digital",
     "name": "CS2 Skins & Credits",
     "search": "cs2 skins & credits topup top-up",
     "price": "From $2.29",
@@ -743,7 +743,7 @@ const gear = [
     "image": "/assets/digital/cs2-square.png",
     "alt": "CS2 Skins & Credits wordmark",
     "detailUrl": "",
-    "actionLabel": "Get channel coupons",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "CS2 Skins & Credits — CS2 Case Key",
     "quotePrice": "2.29",
     "specs": [
@@ -775,7 +775,7 @@ const gear = [
   },
   {
     "id": "apex-legends",
-    "category": "topup",
+    "category": "digital",
     "name": "Apex Legends Coins",
     "search": "apex legends coins cdkeys cdkey",
     "price": "From $11.12",
@@ -783,7 +783,7 @@ const gear = [
     "image": "/assets/digital/apex-legends-square.png",
     "alt": "Apex Legends Coins wordmark",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Apex Legends Coins — 1000 Coins",
     "quotePrice": "11.12",
     "specs": [
@@ -821,7 +821,7 @@ const gear = [
   },
   {
     "id": "pubg-gcoins",
-    "category": "topup",
+    "category": "digital",
     "name": "PUBG G-COIN CDK",
     "search": "pubg g-coin cdk cdkeys cdkey",
     "price": "From $0.91",
@@ -829,7 +829,7 @@ const gear = [
     "image": "/assets/digital/pubg-gcoins-square.png",
     "alt": "PUBG G-COIN CDK wordmark",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "PUBG G-COIN CDK — 100 coin",
     "quotePrice": "0.91",
     "specs": [
@@ -881,7 +881,7 @@ const gear = [
     "image": "/assets/mice/aus-lamzu-maya-x-8k/01.jpg",
     "alt": "Lamzu Maya X 8K wireless gaming mouse",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Lamzu Maya X 8K",
     "quotePrice": "",
     "images": [
@@ -927,7 +927,7 @@ const gear = [
     "image": "/assets/mice/aus-finalmouse-ulx-frostlord/01.jpg",
     "alt": "Finalmouse ULX Frostlord wireless gaming mouse",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Finalmouse ULX Frostlord",
     "quotePrice": "",
     "images": [
@@ -967,7 +967,7 @@ const gear = [
     "image": "/assets/mice/aus-scyrox-v8/01.jpg",
     "alt": "Scyrox V8 wireless gaming mouse in black",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Scyrox V8",
     "quotePrice": "",
     "images": [
@@ -1001,7 +1001,7 @@ const gear = [
     "image": "/assets/mice/aus-endgame-gear-op1-8k-v2/01.jpg",
     "alt": "Endgame Gear OP1 8K v2 wired gaming mouse in black",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Endgame Gear OP1 8K v2",
     "quotePrice": "",
     "images": [
@@ -1041,7 +1041,7 @@ const gear = [
     "image": "/assets/mice/aus-wlmouse-beast-x-pro/01.jpg",
     "alt": "WLmouse Beast X Pro magnesium wireless gaming mouse",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "WLmouse Beast X Pro",
     "quotePrice": "",
     "images": [
@@ -1117,7 +1117,7 @@ const gear = [
     "image": "/assets/mice/aus-ninjutso-snappyfire-8k/01.jpg",
     "alt": "Ninjutso SnappyFire 8K receiver dongle",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Ninjutso SnappyFire 8K Receiver Dongle",
     "quotePrice": "",
     "images": [
@@ -1135,7 +1135,7 @@ const gear = [
     "image": "/assets/mice/aus-pulsar-x2-crazylight/01.jpg",
     "alt": "Pulsar X2 CrazyLight wireless gaming mouse in forest green",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Pulsar X2 CrazyLight",
     "quotePrice": "",
     "images": [
@@ -1155,7 +1155,7 @@ const gear = [
     "image": "/assets/mice/aus-wlmouse-beast-x-mini-pro/01.jpg",
     "alt": "WLmouse Beast X Mini Pro magnesium wireless gaming mouse",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "WLmouse Beast X Mini Pro",
     "quotePrice": "",
     "images": [
@@ -1243,7 +1243,7 @@ const gear = [
     "image": "/assets/mice/aus-logitech-g-pro-x2-superstrike/01.jpg",
     "alt": "Logitech G Pro X2 Superstrike Lightspeed wireless gaming mouse in white",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Logitech G Pro X2 Superstrike Lightspeed",
     "quotePrice": "",
     "images": [
@@ -1263,7 +1263,7 @@ const gear = [
     "image": "/assets/mice/aus-finalmouse-slx-achilles/01.jpg",
     "alt": "Finalmouse SLX Achilles wireless gaming mouse",
     "detailUrl": "",
-    "actionLabel": "Get a quote",
+    "actionLabel": "Request Proxy at This Price",
     "quoteName": "Finalmouse SLX Achilles (pre-order)",
     "quotePrice": "",
     "images": [
@@ -1288,26 +1288,5 @@ const gear = [
     ]
   }
 ];
-
-/* Physical goods are sold directly, so each mousepad/mouse variant gets an
-   integer-cents price for the Buy now button and the PayPal checkout. It is
-   derived from the display price so the two can never disagree; an item with
-   no `$` price (the SGM line is "Price on request") stays on the quote flow. */
-function centsFrom(price) {
-  var n = parseFloat(String(price).replace(/[^0-9.]/g, ""));
-  return isNaN(n) ? null : Math.round(n * 100);
-}
-for (const item of gear) {
-  if (item.category !== "gear") continue;
-  if (item.specs && item.specs.length) {
-    item.specs.forEach(function (spec) {
-      var cents = centsFrom(spec.price);
-      if (cents !== null) spec.priceCents = cents;
-    });
-  } else if (typeof item.price === "string" && item.price.trim().charAt(0) === "$") {
-    var cents = centsFrom(item.price);
-    if (cents !== null) item.priceCents = cents;
-  }
-}
 
 export default gear;

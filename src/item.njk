@@ -6,19 +6,28 @@ pagination:
   alias: item
 permalink: "{{ item.detailUrl }}"
 eleventyComputed:
-  title: "{{ item.name }} — AceBase"
-  description: "{{ item.summary }}"
+  title: "{{ item.name }} — Reference Price | AceBase"
+  description: "{{ item.summary }} Reference price and specifications; no online checkout. Contact us in chat to confirm a proxy purchase."
 ---
+{% set firstSpec = item.specs[0] if item.specs and item.specs.length else null %}
+{% set displayPrice = firstSpec.priceText if firstSpec else item.price %}
+{% set itemPrice = firstSpec.price if firstSpec else (item.quotePrice or item.price) %}
+{% set itemName = item.quoteName or item.name %}
 <article class="max-w-[1100px] mx-auto px-4 sm:px-6 pt-8 pb-16">
   <p class="text-xs font-semibold text-zinc-500">
-    <a href="/category/{{ item.category }}/" class="underline underline-offset-2 hover:text-zinc-900">&larr; {{ labels[item.category] }}</a>
+    <a href="/{{ item.category }}/" class="underline underline-offset-2 hover:text-zinc-900">&larr; {{ labels[item.category] }}</a>
   </p>
 
   <header class="mt-5 max-w-2xl">
-    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">{{ labels[item.category] }}</p>
+    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">{{ labels[item.category] }} · Price Reference</p>
     <h1 class="font-serif-brand text-3xl sm:text-4xl font-bold text-zinc-900 mt-1">{{ item.name }}</h1>
     <p class="text-xs font-medium text-zinc-400 mt-2">{{ item.tier }}</p>
     <p class="text-sm text-zinc-600 leading-relaxed mt-4">{{ item.summary }}</p>
+    <div class="mt-4 flex items-baseline gap-2 flex-wrap">
+      <span class="price-ref-label">Ref. Price</span>
+      <span class="text-lg font-bold text-zinc-900">{{ displayPrice }}</span>
+      <span class="price-updated">Updated: {{ item.updated or site.pricesUpdated }}</span>
+    </div>
   </header>
 
   <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -38,8 +47,11 @@ eleventyComputed:
   <div class="mt-10 ab-sb" data-category="{{ item.category }}">
     <button type="button"
             class="ab-request inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-semibold px-5 py-3 rounded-xl transition-colors"
-            data-name="{{ item.quoteName }}">
-      Ask about this line <span aria-hidden="true">&rarr;</span>
+            data-name="{{ itemName }}"
+            data-price="{{ itemPrice }}"
+            data-price-text="{{ displayPrice }}">
+      Request Proxy at This Price <span aria-hidden="true">&rarr;</span>
     </button>
+    <p class="mt-3 text-xs text-zinc-500 leading-relaxed max-w-xl">No online checkout. The button opens chat with this item and reference price prefilled; final availability and total are confirmed before offline bank-transfer settlement.</p>
   </div>
 </article>

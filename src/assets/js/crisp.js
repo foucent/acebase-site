@@ -1,26 +1,132 @@
 /**
- * Crisp live chat bootstrap — copied from acebase.cc (2026-11-01, 用户：
- * 「将购物车的结账方式以及咨询也从 8003 复制过来」).
+ * Crisp live chat bootstrap.
  *
- * Same website ID as acebase, so both sites land in one inbox. Only the
- * close button's accessible name is English here, because this site's
- * interface is; the button itself draws an × and never shows text.
- *
- * Exposes window.abOpenCrisp(prefill) for the rest of the site (sourcing.js
- * uses it to hand a Request Sourcing click over), and turns any
- * <a|button class="ab-crisp-open" data-crisp-msg="..."> into a chat opener.
+ * Exposes window.abOpenCrisp(prefill) for the rest of the site, turns any
+ * <a|button class="ab-crisp-open" data-crisp-msg="..."> into a chat opener,
+ * and shows an accessible fallback panel with the prepared message when the
+ * Crisp SDK has not loaded or cannot be reached.
  */
 (function () {
   window.$crisp = window.$crisp || [];
   window.CRISP_WEBSITE_ID = "7e271486-98c1-4394-a6be-b323024b43cb";
 
+  var fallbackTimer = null;
+  var sdkFailed = false;
+  var chatOpenedOnce = false;
+
+  function isCrispReady() {
+    return !!(window.$crisp && typeof window.$crisp.is === "function");
+  }
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        resolve();
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function hideFallback() {
+    var panel = document.getElementById("ab-crisp-fallback");
+    if (panel) panel.remove();
+  }
+
+  function showFallback(message) {
+    if (!document.body) return;
+    var existing = document.getElementById("ab-crisp-fallback");
+    if (existing) existing.remove();
+
+    var wrap = document.createElement("div");
+    wrap.id = "ab-crisp-fallback";
+    wrap.className = "ab-chat-fallback";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-labelledby", "ab-chat-fallback-title");
+    wrap.innerHTML =
+      '<div class="ab-chat-fallback__panel">' +
+        '<button type="button" class="ab-chat-fallback__close" data-chat-fallback-close aria-label="Close">&times;</button>' +
+        '<p class="ab-chat-fallback__eyebrow">Proxy request</p>' +
+        '<h2 id="ab-chat-fallback-title" class="ab-chat-fallback__title">Chat is taking a moment to load</h2>' +
+        '<p class="ab-chat-fallback__text">Live chat is not available right now. Your request is ready below — copy it and try again in a moment, or retry opening chat.</p>' +
+        '<pre class="ab-chat-fallback__message" tabindex="0">' + esc(message || "Hello, I'd like help with a proxy purchase.") + "</pre>" +
+        '<div class="ab-chat-fallback__actions">' +
+          '<button type="button" class="ab-chat-fallback__primary" data-chat-fallback-retry>Try chat again</button>' +
+          '<button type="button" class="ab-chat-fallback__secondary" data-chat-fallback-copy>Copy message</button>' +
+        "</div>" +
+        '<p class="ab-chat-fallback__status" role="status" aria-live="polite"></p>' +
+      "</div>";
+    document.body.appendChild(wrap);
+
+    var status = wrap.querySelector(".ab-chat-fallback__status");
+    var copyBtn = wrap.querySelector("[data-chat-fallback-copy]");
+    var retryBtn = wrap.querySelector("[data-chat-fallback-retry]");
+    var closeBtn = wrap.querySelector("[data-chat-fallback-close]");
+
+    function close() {
+      wrap.remove();
+      document.removeEventListener("keydown", onKey);
+    }
+
+    function onKey(e) {
+      if (e.key === "Escape") close();
+    }
+
+    document.addEventListener("keydown", onKey);
+    closeBtn.addEventListener("click", close);
+    wrap.addEventListener("click", function (e) {
+      if (e.target === wrap) close();
+    });
+    copyBtn.addEventListener("click", function () {
+      copyText(message || "").then(function () {
+        status.textContent = "Message copied.";
+      }).catch(function () {
+        status.textContent = "Could not copy automatically — select the text above and copy it.";
+      });
+    });
+    retryBtn.addEventListener("click", function () {
+      close();
+      openCrisp(message || "");
+    });
+    retryBtn.focus();
+  }
+
   function openCrisp(prefill) {
-    window.$crisp = window.$crisp || [];
     var msg = (prefill || "").trim();
+    window.$crisp = window.$crisp || [];
     if (msg) {
-      window.$crisp.push(["set", "message:text", msg]);
+      window.$crisp.push(["set", "message:text", [msg]]);
     }
     window.$crisp.push(["do", "chat:open"]);
+
+    if (isCrispReady() && !sdkFailed) {
+      hideFallback();
+      return;
+    }
+
+    clearTimeout(fallbackTimer);
+    fallbackTimer = setTimeout(function () {
+      if (!chatOpenedOnce && (!isCrispReady() || sdkFailed)) showFallback(msg);
+    }, 1800);
   }
 
   window.abOpenCrisp = openCrisp;
@@ -68,6 +174,8 @@
   }
 
   window.$crisp.push(["on", "chat:opened", function () {
+    chatOpenedOnce = true;
+    hideFallback();
     setCloseVisible(true);
   }]);
   window.$crisp.push(["on", "chat:closed", function () {
@@ -80,5 +188,8 @@
   s.id = "ab-crisp-sdk";
   s.src = "https://client.crisp.chat/l.js";
   s.async = true;
+  s.onerror = function () {
+    sdkFailed = true;
+  };
   document.head.appendChild(s);
 })();

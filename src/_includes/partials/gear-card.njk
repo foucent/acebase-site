@@ -1,6 +1,8 @@
-{% set isDigital = card.category in ["topup", "giftcards", "wallpapers", "gear"] %}
-{% set primary = card.specs[0] if card.specs else null %}
-{% set buyable = card.category == "gear" and ((card.specs and card.specs.length and card.specs[0].priceCents) or card.priceCents) %}
+{% set isDigital = card.category in ["digital", "giftcards", "wallpapers", "gear"] %}
+{% set primary = card.specs[0] if card.specs and card.specs.length else null %}
+{% set displayPrice = primary.priceText if primary else card.price %}
+{% set itemName = primary.name if primary else (card.quoteName or card.name) %}
+{% set itemPrice = primary.price if primary else (card.quotePrice or card.price) %}
 <article id="{{ card.id }}" class="masonry-item bg-white rounded-2xl border border-[#e4e4e7] overflow-hidden shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col"
          data-gear-id="{{ card.id }}"
          data-category="{{ card.category }}"
@@ -50,30 +52,29 @@
     </div>
     {% endif %}
 
-    <div class="mt-auto pt-3 border-t border-zinc-100 flex items-center justify-between gap-2">
-      <span class="text-sm font-bold text-zinc-900" data-card-price>{% if primary %}{{ primary.priceText }}{% else %}{{ card.price }}{% endif %}</span>
-      {% if buyable %}
-      <button type="button"
-              class="ab-buy inline-flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
-              aria-label="Buy {{ card.name }} with PayPal"
-              data-buy-id="{{ card.id }}">
-        <span>Buy now</span>
-        <span aria-hidden="true">&rarr;</span>
-      </button>
-      {% elif card.downloadUrl %}
+    <div class="mt-auto pt-3 border-t border-zinc-100 flex flex-col gap-2.5">
+      <div class="flex items-baseline justify-between gap-2 flex-wrap">
+        <div class="min-w-0">
+          <span class="price-ref-label">Ref. Price</span>
+          <span class="text-sm font-bold text-zinc-900" data-card-price>{{ displayPrice }}</span>
+        </div>
+        <span class="price-updated">Updated: {{ card.updated or site.pricesUpdated }}</span>
+      </div>
+      {% if card.downloadUrl %}
       <a href="{{ card.downloadUrl }}" download
-         class="inline-flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
+         class="w-full inline-flex items-center justify-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition-colors text-center"
          aria-label="{{ card.actionLabel }} — {{ card.quoteName }}">
         <span>{{ card.actionLabel }}</span>
         <span aria-hidden="true">&darr;</span>
       </a>
       {% else %}
       <button type="button"
-              class="ab-request inline-flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
-              aria-label="{{ card.actionLabel }} — {% if primary %}{{ primary.name }}{% else %}{{ card.quoteName }}{% endif %}"
-              data-name="{% if primary %}{{ primary.name }}{% else %}{{ card.quoteName }}{% endif %}"
-              {% if primary %}data-price="{{ primary.price }}"{% elif card.quotePrice %}data-price="{{ card.quotePrice }}"{% endif %}>
-        <span>{{ card.actionLabel }}</span>
+              class="ab-request w-full inline-flex items-center justify-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition-colors text-center leading-tight"
+              aria-label="Request proxy at this price — {{ itemName }}"
+              data-name="{{ itemName }}"
+              data-price="{{ itemPrice }}"
+              data-price-text="{{ displayPrice }}">
+        <span>Request Proxy at This Price</span>
         <span aria-hidden="true">&rarr;</span>
       </button>
       {% endif %}

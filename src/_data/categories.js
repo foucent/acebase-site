@@ -1,7 +1,7 @@
 export default [
   {
-    "slug": "topup",
-    "label": "Top-ups",
+    "slug": "digital",
+    "label": "Digital",
     "count": 8
   },
   {

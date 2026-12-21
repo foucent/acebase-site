@@ -24,6 +24,105 @@ body {
   border-bottom: 1px solid #ece9e1;
 }
 
+.ab-home-hero .ab-home-slogan {
+  color: #52525b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ---------- reference price labels ---------- */
+
+.price-ref-label {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid #e4e4e7;
+  background: #f4f4f5;
+  color: #52525b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.price-updated {
+  color: #a1a1aa;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* ---------- proxy & settlement notice ---------- */
+
+.ab-proxy-notice { margin-top: 40px; }
+
+.ab-proxy-notice__box {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.ab-proxy-notice__eyebrow {
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ab-proxy-notice__title {
+  margin: 6px 0 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #18181b;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ab-proxy-notice__intro {
+  margin: 10px 0 0;
+  color: #52525b;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ab-proxy-notice__rules {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding-left: 1.25rem;
+  color: #52525b;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ab-proxy-notice__rules strong { color: #27272a; }
+
+.ab-proxy-notice__more {
+  margin: 16px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ab-proxy-notice__more a {
+  color: #18181b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .ab-proxy-notice__box { padding: 18px; }
+}
+
 /* ---------- masonry ---------- */
 
 .masonry-grid {
@@ -258,22 +357,131 @@ body {
 
 .ab-crisp-close.is-visible { display: flex; }
 
-/* Quick view: an item sold directly keeps the PayPal button as the primary
-   action, so the chat quote drops to a quiet outline beside it. */
-#gmQuote.is-quiet {
-  background: #ffffff;
-  color: #18181b;
-  border: 1px solid #e4e4e7;
-  box-shadow: none;
+/* Proxy request button feedback */
+.ab-request--sent {
+  opacity: 0.82;
+  transform: scale(0.985);
 }
-#gmQuote.is-quiet:hover {
+
+/* Safe fallback panel when Crisp has not loaded yet */
+.ab-chat-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 10000060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(9, 9, 11, 0.58);
+}
+
+.ab-chat-fallback__panel {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 24px;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+}
+
+.ab-chat-fallback__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f4f5;
+  color: #3f3f46;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ab-chat-fallback__close:hover { background: #e4e4e7; }
+
+.ab-chat-fallback__eyebrow {
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ab-chat-fallback__title {
+  margin: 6px 0 0;
+  padding-right: 28px;
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #18181b;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ab-chat-fallback__text {
+  margin: 10px 0 0;
+  color: #52525b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ab-chat-fallback__message {
+  max-height: 180px;
+  margin: 14px 0 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
   background: #fafafa;
+  color: #27272a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ab-chat-fallback__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ab-chat-fallback__primary,
+.ab-chat-fallback__secondary {
+  flex: 1 1 150px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ab-chat-fallback__primary {
+  border: 1px solid #18181b;
+  background: #18181b;
+  color: #ffffff;
+}
+
+.ab-chat-fallback__primary:hover { background: #3f3f46; }
+
+.ab-chat-fallback__secondary {
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
   color: #18181b;
 }
 
-/* Checkout form: the field border turns red only after a PayPal click was
-   rejected for a missing value. */
-.ab-field.is-invalid {
-  border-color: #dc2626;
-  background: #fef2f2;
+.ab-chat-fallback__secondary:hover { background: #f4f4f5; }
+
+.ab-chat-fallback__status {
+  min-height: 18px;
+  margin: 10px 0 0;
+  color: #52525b;
+  font-size: 12px;
 }
