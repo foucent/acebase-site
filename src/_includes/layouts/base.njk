@@ -37,7 +37,7 @@
       </div>
 
       <nav aria-label="Sections" class="hidden lg:flex items-center gap-2">
-        <a href="/" class="nav-link{% if page.url == '/' %} is-active{% endif %}">All</a>
+        <a href="/" class="nav-link{% if page.url == '/' %} is-active{% endif %}">Home</a>
         {% for cat in categories %}
         <a href="/{{ cat.slug }}/" class="nav-link{% if page.url == '/' + cat.slug + '/' %} is-active{% endif %}">{{ cat.label }}</a>
         {% endfor %}
@@ -79,7 +79,7 @@
         </div>
       </div>
       <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Menu links">
-        <a href="/" class="ab-drawer__link{% if page.url == '/' %} is-active{% endif %}">All</a>
+        <a href="/" class="ab-drawer__link{% if page.url == '/' %} is-active{% endif %}">Home</a>
         {% for cat in categories %}
         <a href="/{{ cat.slug }}/" class="ab-drawer__link{% if page.url == '/' + cat.slug + '/' %} is-active{% endif %}">{{ cat.label }}</a>
         {% endfor %}
