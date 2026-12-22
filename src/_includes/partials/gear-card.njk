@@ -8,7 +8,7 @@
          data-category="{{ card.category }}"
          data-search="{{ card.search | lower }}"
          {% if card.specs %}data-selected-spec="0"{% endif %}
-         {% if card.images %}data-rotate-images='{{ card.images | dump | safe }}'{% endif %}>
+         {% if card.images %}data-rotate-images='{{ (card.coverImages or card.images) | dump | safe }}'{% endif %}>
   <div class="ab-gb-cover relative overflow-hidden bg-zinc-100 cursor-zoom-in group"
        style="aspect-ratio: {{ '1 / 1' if isDigital else '4 / 3' }};"
        data-open-gear="{{ card.id }}" role="button" tabindex="0"

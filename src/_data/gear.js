@@ -1213,6 +1213,187 @@ const gear = [
       }
     ]
   }
+,
+  {
+    "id": "kb-katina-tkl-spinel-purple",
+    "category": "gear",
+    "name": "Katina TKL — Spinel Purple (GMK)",
+    "search": "katina tkl spinel purple gmk keyboard mechanical tenkeyless custom keyboard",
+    "price": "Price on request",
+    "tier": "",
+    "image": "/assets/keyboards/kb-katina-tkl-spinel-purple/01.jpg",
+    "alt": "Katina TKL custom keyboard in Spinel Purple with GMK keycaps",
+    "detailUrl": "",
+    "actionLabel": "Inquire",
+    "quoteName": "Katina TKL — Spinel Purple (GMK)",
+    "quotePrice": "",
+    "images": [
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/01.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/02.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/03.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/04.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/05.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/06.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/07.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/08.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/09.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/10.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/11.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/12.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/13.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/14.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/15.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/16.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/17.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/18.jpg"
+    ],
+    "coverImages": [
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/01.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/17.jpg",
+      "/assets/keyboards/kb-katina-tkl-spinel-purple/03.jpg"
+    ],
+    "desc": "Katina TKL in Spinel Purple, a tenkeyless custom keyboard paired with GMK keycaps. The set shows the full board, close-ups of the case, rear weight and USB-C port, and the purple finish under different lighting.",
+    "summary": "A Katina TKL in Spinel Purple with a GMK keycap set — an 18-photo set covering the board from every angle."
+  },
+  {
+    "id": "kb-pikaku-tofu65",
+    "category": "gear",
+    "name": "PIKAKU & TOFU65 — No-Foam Keyboards",
+    "search": "pikaku tofu65 no foam keyboard mechanical custom keyboard white yellow",
+    "price": "Price on request",
+    "tier": "",
+    "image": "/assets/keyboards/kb-pikaku-tofu65/01.jpg",
+    "alt": "PIKAKU and TOFU65 no-foam keyboards in white, grey and yellow",
+    "detailUrl": "",
+    "actionLabel": "Inquire",
+    "quoteName": "PIKAKU & TOFU65 — No-Foam Keyboards",
+    "quotePrice": "",
+    "images": [
+      "/assets/keyboards/kb-pikaku-tofu65/01.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/02.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/03.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/04.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/05.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/06.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/07.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/08.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/09.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/10.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/11.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/12.jpg"
+    ],
+    "coverImages": [
+      "/assets/keyboards/kb-pikaku-tofu65/02.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/01.jpg",
+      "/assets/keyboards/kb-pikaku-tofu65/09.jpg"
+    ],
+    "desc": "PIKAKU and TOFU65 no-foam builds photographed together and individually: a white and grey PIKAKU board, and a TOFU65 with bright yellow keycaps. The set covers front and rear views, keycap close-ups and the PIKAKU packaging.",
+    "summary": "PIKAKU and TOFU65 side by side — two no-foam compact builds shown in white/grey and bright yellow."
+  },
+  {
+    "id": "kb-gks-tech-80-tkl",
+    "category": "gear",
+    "name": "GKS Tech-80 TKL",
+    "search": "gks tech 80 tkl tech80 geek keystroke system keyboard mechanical tenkeyless custom",
+    "price": "Price on request",
+    "tier": "",
+    "image": "/assets/keyboards/kb-gks-tech-80-tkl/01.jpg",
+    "alt": "GKS Tech-80 TKL mechanical keyboard with multicolour retro keycaps",
+    "detailUrl": "",
+    "actionLabel": "Inquire",
+    "quoteName": "GKS Tech-80 TKL",
+    "quotePrice": "",
+    "images": [
+      "/assets/keyboards/kb-gks-tech-80-tkl/01.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/02.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/03.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/04.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/05.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/06.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/07.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/08.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/09.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/10.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/11.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/12.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/13.jpg"
+    ],
+    "coverImages": [
+      "/assets/keyboards/kb-gks-tech-80-tkl/01.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/10.jpg",
+      "/assets/keyboards/kb-gks-tech-80-tkl/05.jpg"
+    ],
+    "desc": "GKS Tech-80 TKL, a tribute-to-classics tenkeyless keyboard with a multicolour retro keycap set. Photos include the board on a desk, keycap and badge close-ups, the engraved GKS weight, the braided cable and the branded carry case.",
+    "summary": "The GKS Tech-80 TKL with a multicolour retro keycap set, shown with its weight, cable and carry case."
+  },
+  {
+    "id": "kb-eave65",
+    "category": "gear",
+    "name": "eave65 — Rose Pink",
+    "search": "eave65 keyboard mechanical custom keyboard rose pink red switches",
+    "price": "Price on request",
+    "tier": "",
+    "image": "/assets/keyboards/kb-eave65/01.jpg",
+    "alt": "eave65 mechanical keyboard with rose-pink keycaps and a clear case",
+    "detailUrl": "",
+    "actionLabel": "Inquire",
+    "quoteName": "eave65 — Rose Pink",
+    "quotePrice": "",
+    "images": [
+      "/assets/keyboards/kb-eave65/01.jpg",
+      "/assets/keyboards/kb-eave65/02.jpg",
+      "/assets/keyboards/kb-eave65/03.jpg",
+      "/assets/keyboards/kb-eave65/04.jpg"
+    ],
+    "coverImages": [
+      "/assets/keyboards/kb-eave65/01.jpg",
+      "/assets/keyboards/kb-eave65/02.jpg",
+      "/assets/keyboards/kb-eave65/04.jpg"
+    ],
+    "desc": "A compact eave65 build with rose-pink keycaps, red switches and a clear case, photographed on its box and with the keycaps pulled to show the switch plate.",
+    "summary": "An eave65 build in rose-pink keycaps with red switches and a clear case."
+  },
+  {
+    "id": "kb-jiayu-75-rainbow-nation",
+    "category": "gear",
+    "name": "Jiayu 75 — Rainbow Nation",
+    "search": "jiayu 75 rainbow nation beige sucai v2 tutor lxxy keyboard mechanical custom keyboard",
+    "price": "Price on request",
+    "tier": "",
+    "image": "/assets/keyboards/kb-jiayu-75-rainbow-nation/01.jpg",
+    "alt": "Jiayu 75 custom keyboard in white with Beige Rainbow Nation keycaps",
+    "detailUrl": "",
+    "actionLabel": "Inquire",
+    "quoteName": "Jiayu 75 — Rainbow Nation",
+    "quotePrice": "",
+    "images": [
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/01.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/02.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/03.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/04.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/05.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/06.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/07.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/08.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/09.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/10.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/11.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/12.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/13.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/14.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/15.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/16.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/17.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/18.jpg"
+    ],
+    "coverImages": [
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/04.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/13.jpg",
+      "/assets/keyboards/kb-jiayu-75-rainbow-nation/01.jpg"
+    ],
+    "desc": "Jiayu 75 in white with a Beige Rainbow Nation pastel keycap set. The set includes front and top views, keycap close-ups, the box, the Tutor LXXY underside and the board with the switches exposed.",
+    "summary": "A white Jiayu 75 with a Beige Rainbow Nation pastel keycap set, shown with its switches exposed."
+  }
 ];
 
 export default gear;
