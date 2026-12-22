@@ -110,7 +110,7 @@
           return;
         }
         results.innerHTML = matches.map(function (item) {
-          var category = item.category === "digital" ? "Digital" : "Gear";
+          var category = ({ services: "Services", gear: "Gear", resources: "Resources" })[item.category] || "Gear";
           var img = item.image ? '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async">' : "";
           return (
             '<a class="ab-site-search-item" href="/?item=' + encodeURIComponent(item.id) + '">' +
@@ -200,9 +200,8 @@
     };
     var active = null;
     var labels = {
-      gear: "Gear", keyboard: "Keyboards",
-      monitor: "Monitors", headset: "Headsets", chair: "Chairs",
-      digital: "Digital", giftcards: "Gift-cards",
+      keyboard: "Keyboards", monitor: "Monitors", headset: "Headsets", chair: "Chairs",
+      services: "Services", gear: "Gear", resources: "Resources", giftcards: "Gift-cards",
       wallpapers: "Wallpapers"
     };
     var activeSpec = null;
@@ -287,7 +286,7 @@
       }
       el.quote.innerHTML = '<span>Request Proxy at This Price</span><span aria-hidden="true">&rarr;</span>';
       buildSpecs(item);
-      if (el.specs) el.specs.classList.toggle("ab-specs-expanded", item.category === "digital");
+      if (el.specs) el.specs.classList.toggle("ab-specs-expanded", item.category === "services");
       if (item.downloadUrl) {
         el.note.textContent = "A free pack of Delta Force fan-art wallpapers. Download the ZIP and use it on any screen.";
         el.quote.innerHTML = '<span>Download the pack</span><span aria-hidden="true">&darr;</span>';

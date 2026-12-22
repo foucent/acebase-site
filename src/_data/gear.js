@@ -427,7 +427,7 @@ const gear = [
   },
   {
     "id": "pubg-mobile",
-    "category": "digital",
+    "category": "services",
     "name": "PUBG Mobile UC",
     "search": "pubg mobile uc topup top-up",
     "price": "From $0.80",
@@ -503,7 +503,7 @@ const gear = [
   },
   {
     "id": "pubg-gcoin",
-    "category": "digital",
+    "category": "services",
     "name": "PUBG G-COIN",
     "search": "pubg g-coin topup top-up",
     "price": "From $0.86",
@@ -555,7 +555,7 @@ const gear = [
   },
   {
     "id": "arena-breakout",
-    "category": "digital",
+    "category": "services",
     "name": "Arena Breakout",
     "search": "arena breakout topup top-up",
     "price": "From $0.75",
@@ -613,7 +613,7 @@ const gear = [
   },
   {
     "id": "delta-force",
-    "category": "digital",
+    "category": "services",
     "name": "Delta Force",
     "search": "delta force topup top-up",
     "price": "From $0.40",
@@ -683,7 +683,7 @@ const gear = [
   },
   {
     "id": "valorant",
-    "category": "digital",
+    "category": "services",
     "name": "VALORANT",
     "search": "valorant topup top-up",
     "price": "From $3.15",
@@ -735,7 +735,7 @@ const gear = [
   },
   {
     "id": "cs2",
-    "category": "digital",
+    "category": "services",
     "name": "CS2 Skins & Credits",
     "search": "cs2 skins & credits topup top-up",
     "price": "From $2.29",
@@ -775,7 +775,7 @@ const gear = [
   },
   {
     "id": "apex-legends",
-    "category": "digital",
+    "category": "services",
     "name": "Apex Legends Coins",
     "search": "apex legends coins cdkeys cdkey",
     "price": "From $11.12",
@@ -821,7 +821,7 @@ const gear = [
   },
   {
     "id": "pubg-gcoins",
-    "category": "digital",
+    "category": "services",
     "name": "PUBG G-COIN CDK",
     "search": "pubg g-coin cdk cdkeys cdkey",
     "price": "From $0.91",
