@@ -236,6 +236,7 @@
       }
       el.quote.innerHTML = '<span>Request Proxy at This Price</span><span aria-hidden="true">&rarr;</span>';
       buildSpecs(item);
+      if (el.specs) el.specs.classList.toggle("ab-specs-expanded", item.category === "digital");
       if (item.downloadUrl) {
         el.note.textContent = "A free pack of Delta Force fan-art wallpapers. Download the ZIP and use it on any screen.";
         el.quote.innerHTML = '<span>Download the pack</span><span aria-hidden="true">&darr;</span>';

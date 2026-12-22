@@ -715,3 +715,10 @@ body {
   .ab-gb-category .ab-gb-title { font-size: 12px !important; }
   .ab-gb-category .ab-gb-footer [data-card-price] { font-size: 14px !important; }
 }
+
+/* Digital quick-view: show every spec row expanded, with the modal itself scrolling. */
+#gmSpecs.ab-specs-expanded {
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+
