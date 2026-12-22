@@ -58,7 +58,7 @@
       "Item: " + name
     ];
     if (data.category) lines.push("Category: " + data.category);
-    if (data.price) lines.push("Reference price: " + data.price);
+    if (data.price) lines.push("Price: " + data.price);
     if (data.link) lines.push("Link: " + data.link);
     lines.push(
       "",

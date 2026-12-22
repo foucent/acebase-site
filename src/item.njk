@@ -7,7 +7,7 @@ pagination:
 permalink: "{{ item.detailUrl }}"
 eleventyComputed:
   title: "{{ item.name }} — Reference Price | AceBase"
-  description: "{{ item.summary }} Reference price and specifications; no online checkout. Contact us in chat to confirm a proxy purchase."
+  description: "{{ item.summary }} Reference price and specifications; no online checkout. Contact us in online chat to confirm a purchase."
 ---
 {% set firstSpec = item.specs[0] if item.specs and item.specs.length else null %}
 {% set displayPrice = firstSpec.priceText if firstSpec else item.price %}
@@ -24,7 +24,7 @@ eleventyComputed:
     <p class="text-xs font-medium text-zinc-400 mt-2">{{ item.tier }}</p>
     <p class="text-sm text-zinc-600 leading-relaxed mt-4">{{ item.summary }}</p>
     <div class="mt-4 flex items-baseline gap-2 flex-wrap">
-      <span class="price-ref-label">Ref. Price</span>
+      <span class="price-ref-label">Price</span>
       <span class="text-lg font-bold text-zinc-900">{{ displayPrice }}</span>
       <span class="price-updated">Updated: {{ item.updated or site.pricesUpdated }}</span>
     </div>

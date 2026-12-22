@@ -20,7 +20,7 @@
     var price = priceText(btn);
     var action = btn.getAttribute("data-intent") === "buy" ? "buy" : "inquire about";
     return "Hello, I'd like to " + action + ": " + name +
-      (price ? " (Ref. price: " + price + ")" : "") + ".";
+      (price ? " (Price: " + price + ")" : "") + ".";
   }
 
   function openChat(msg) {

@@ -55,7 +55,7 @@
     var name = spec ? spec.name : (item.quoteName || item.name);
     var price = item.category === "gear" ? "" : (spec ? spec.priceText : (item.price || ""));
     return "Hello, I'd like to inquire about: " + name +
-      (price ? " (Ref. price: " + price + ")" : "") + ".";
+      (price ? " (Price: " + price + ")" : "") + ".";
   }
 
   /* ---------- site-wide product search ---------- */

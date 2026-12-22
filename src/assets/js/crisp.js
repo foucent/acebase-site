@@ -65,10 +65,10 @@
     wrap.innerHTML =
       '<div class="ab-chat-fallback__panel">' +
         '<button type="button" class="ab-chat-fallback__close" data-chat-fallback-close aria-label="Close">&times;</button>' +
-        '<p class="ab-chat-fallback__eyebrow">Proxy request</p>' +
+        '<p class="ab-chat-fallback__eyebrow">Online Chat</p>' +
         '<h2 id="ab-chat-fallback-title" class="ab-chat-fallback__title">Chat is taking a moment to load</h2>' +
         '<p class="ab-chat-fallback__text">Live chat is not available right now. Your request is ready below — copy it and try again in a moment, or retry opening chat.</p>' +
-        '<pre class="ab-chat-fallback__message" tabindex="0">' + esc(message || "Hello, I'd like help with a proxy purchase.") + "</pre>" +
+        '<pre class="ab-chat-fallback__message" tabindex="0">' + esc(message || "Hello, I'd like to chat about an item.") + "</pre>" +
         '<div class="ab-chat-fallback__actions">' +
           '<button type="button" class="ab-chat-fallback__primary" data-chat-fallback-retry>Try chat again</button>' +
           '<button type="button" class="ab-chat-fallback__secondary" data-chat-fallback-copy>Copy message</button>' +

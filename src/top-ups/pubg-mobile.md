@@ -54,10 +54,10 @@ permalink: "/top-ups/pubg-mobile/"
       <h2 class="ab-section__title">Packages</h2>
     </div>
     <p>Prices are in US dollars and are reference quotes for comparison only. Pressing Inquire opens our live chat with the package and reference price prefilled; a person then confirms availability and the final total. There is no online payment gateway — settlement is arranged offline by bank transfer.</p>
-    <p class="text-xs text-zinc-400"><strong>Ref. Price</strong> · Updated: 2026-12-21</p>
+    <p class="text-xs text-zinc-400"><strong>Price</strong> · Updated: 2026-12-21</p>
     <table>
       <thead>
-        <tr><th>Package</th><th style="text-align:right">Ref. Price</th><th style="text-align:right">Inquire</th></tr>
+        <tr><th>Package</th><th style="text-align:right">Price</th><th style="text-align:right">Inquire</th></tr>
       </thead>
       <tbody>
         <tr><td>60 UC</td><td style="text-align:right">$0.80</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 60 UC" data-name="PUBG Mobile UC — 60 UC" data-price="0.80">Inquire</button></p></td></tr>
