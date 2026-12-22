@@ -53,7 +53,7 @@
 
   function quoteMessage(item, spec) {
     var name = spec ? spec.name : (item.quoteName || item.name);
-    var price = spec ? spec.priceText : (item.price || "");
+    var price = item.category === "gear" ? "" : (spec ? spec.priceText : (item.price || ""));
     return "Hello, I'd like to inquire about: " + name +
       (price ? " (Ref. price: " + price + ")" : "") + ".";
   }
@@ -190,6 +190,7 @@
       email: document.getElementById("gmEmail"),
       note: document.getElementById("gmNote"),
       detail: document.getElementById("gmDetail"),
+      priceRow: document.getElementById("gmPriceRow"),
       price: document.getElementById("gmPrice"),
       updated: document.getElementById("gmUpdated"),
       specsWrap: document.getElementById("gmSpecsWrap"),
@@ -261,11 +262,12 @@
       var start = card ? parseInt(card.getAttribute("data-selected-spec") || "0", 10) : 0;
       if (isNaN(start) || start < 0 || start >= item.specs.length) start = 0;
 
+      var hidePrice = item.category === "gear";
       item.specs.forEach(function (spec, i) {
         var row = document.createElement("button");
         row.type = "button";
         row.className = "spec-row w-full flex items-baseline justify-between gap-2 px-3 py-2 text-left text-xs text-zinc-600 hover:bg-zinc-50";
-        row.innerHTML = '<span>' + spec.label + '</span><span class="font-semibold text-zinc-900">' + spec.priceText + "</span>";
+        row.innerHTML = '<span>' + spec.label + '</span>' + (hidePrice ? "" : '<span class="font-semibold text-zinc-900">' + spec.priceText + "</span>");
         row.addEventListener("click", function () { selectSpec(spec, row); });
         el.specs.appendChild(row);
         if (i === start) selectSpec(spec, row);
@@ -281,6 +283,7 @@
       el.category.textContent = labels[item.category] || item.category;
       el.title.textContent = item.name;
       el.price.textContent = item.price || "Price on request";
+      if (el.priceRow) el.priceRow.style.display = item.category === "gear" ? "none" : "";
       if (el.updated) {
         el.updated.textContent = "Updated: " + (item.updated || siteMeta.pricesUpdated || "");
       }
@@ -380,7 +383,7 @@
         if (!active) return;
         if (active.downloadUrl) return;
         var name = activeSpec ? activeSpec.name : (active.quoteName || active.name);
-        var price = activeSpec ? activeSpec.priceText : (active.price || "Price on request");
+        var price = active.category === "gear" ? "" : (activeSpec ? activeSpec.priceText : (active.price || "Price on request"));
         var category = labels[active.category] || active.category;
         var link = window.location.origin + window.location.pathname + "?item=" + encodeURIComponent(active.id);
         closeGear();

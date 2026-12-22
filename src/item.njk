@@ -58,7 +58,8 @@ eleventyComputed:
               data-name="{{ itemName }}"
               data-price="{{ itemPrice }}"
               data-price-text="{{ displayPrice }}"
-              data-category="{{ labels[item.category] }}">
+              data-category="{{ labels[item.category] }}"
+              {% if item.category == "gear" %}data-hide-price="1"{% endif %}>
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
         Email Inquiry
       </button>

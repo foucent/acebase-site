@@ -159,7 +159,7 @@
     var link = btn.getAttribute("data-link") || (anchor && base.indexOf("?item=") === -1 ? base + "#" + anchor : base);
     openPanel({
       name: btn.getAttribute("data-name") || "",
-      price: btn.getAttribute("data-price-text") || "",
+      price: btn.getAttribute("data-hide-price") === "1" ? "" : (btn.getAttribute("data-price-text") || ""),
       category: btn.getAttribute("data-category") || "",
       link: link
     }, false);

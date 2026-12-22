@@ -80,7 +80,8 @@
               data-category="{{ labels[card.category] }}"
               data-name="{{ itemName }}"
               data-price="{{ itemPrice }}"
-              data-price-text="{{ displayPrice }}">
+              data-price-text="{{ displayPrice }}"
+              {% if card.category == "gear" %}data-hide-price="1"{% endif %}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
         <span>Inquire</span>
       </button>
