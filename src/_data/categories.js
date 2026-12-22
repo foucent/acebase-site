@@ -8,10 +8,5 @@ export default [
     "slug": "gear",
     "label": "Gear",
     "count": 19
-  },
-  {
-    "slug": "resources",
-    "label": "Resources",
-    "count": 0
   }
 ];

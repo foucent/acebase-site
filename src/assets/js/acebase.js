@@ -110,7 +110,7 @@
           return;
         }
         results.innerHTML = matches.map(function (item) {
-          var category = ({ services: "Services", gear: "Gear", resources: "Resources" })[item.category] || "Gear";
+          var category = ({ services: "Services", gear: "Gear" })[item.category] || "Gear";
           var img = item.image ? '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async">' : "";
           return (
             '<a class="ab-site-search-item" href="/?item=' + encodeURIComponent(item.id) + '">' +
@@ -202,7 +202,7 @@
     var active = null;
     var labels = {
       keyboard: "Keyboards", monitor: "Monitors", headset: "Headsets", chair: "Chairs",
-      services: "Services", gear: "Gear", resources: "Resources", giftcards: "Gift-cards",
+      services: "Services", gear: "Gear", giftcards: "Gift-cards",
       wallpapers: "Wallpapers"
     };
     var activeSpec = null;

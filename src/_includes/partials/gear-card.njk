@@ -1,4 +1,4 @@
-{% set isDigital = card.category in ["services", "resources", "giftcards", "wallpapers", "gear"] %}
+{% set isDigital = card.category in ["services", "giftcards", "wallpapers", "gear"] %}
 {% set primary = card.specs[0] if card.specs and card.specs.length else null %}
 {% set displayPrice = primary.priceText if primary else card.price %}
 {% set itemName = primary.name if primary else (card.quoteName or card.name) %}
