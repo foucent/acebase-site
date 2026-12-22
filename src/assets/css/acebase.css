@@ -722,3 +722,31 @@ body {
   overflow-y: visible !important;
 }
 
+/* Detail-page link sits beside the card title so cards without one keep the same height. */
+.ab-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ab-card-title-row > h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ab-card-detail-link {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #71717a;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.ab-card-detail-link:hover { color: #18181b; }
+
