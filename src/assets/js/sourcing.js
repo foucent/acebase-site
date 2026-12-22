@@ -18,7 +18,8 @@
     var name = (btn.getAttribute("data-name") || "").trim();
     if (!name) return "";
     var price = priceText(btn);
-    return "Hello, I'd like to inquire about: " + name +
+    var action = btn.getAttribute("data-intent") === "buy" ? "buy" : "inquire about";
+    return "Hello, I'd like to " + action + ": " + name +
       (price ? " (Ref. price: " + price + ")" : "") + ".";
   }
 

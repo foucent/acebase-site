@@ -968,3 +968,6 @@ body {
   .ab-gb-gear .ab-gb-specs .spec-row { padding: 3px 6px !important; font-size: 8.5px !important; }
 }
 
+/* Gear cards stay display-only on every page. */
+.ab-gb-category .ab-gb-card--gear .ab-gb-footer > div:first-child { display: none !important; }
+
