@@ -557,24 +557,24 @@ body {
   width: 100%;
   margin: 0 0 clamp(22px, 2.4vw, 34px);
   padding: 0 !important;
-  overflow: visible !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  overflow: hidden !important;
+  border: 1px solid #e4e4e7 !important;
+  border-radius: 16px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
   transform: none !important;
   break-inside: avoid;
-  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.28s ease !important;
 }
 
 .ab-gb-category .masonry-item.ab-gb-card:hover {
-  border: 0 !important;
-  box-shadow: none !important;
+  border-color: #e4e4e7 !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1) !important;
   transform: translateY(-2px) !important;
 }
 
 .ab-gb-category .ab-gb-cover {
-  border-radius: 14px !important;
+  border-radius: 0 !important;
   overflow: hidden;
   background: #f1f1ef;
 }
@@ -596,13 +596,13 @@ body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 10px 2px 0 !important;
+  padding: 14px 14px 16px !important;
 }
 
 .ab-gb-category .ab-gb-title {
   margin: 0 !important;
   color: #18181b !important;
-  font-size: 13px !important;
+  font-size: 14px !important;
   font-weight: 600 !important;
   line-height: 1.45 !important;
 }
@@ -621,7 +621,7 @@ body {
 .ab-gb-category .ab-gb-specs {
   margin-top: 8px !important;
   padding-top: 6px !important;
-  border-top: 1px solid #ececec !important;
+  border-top: 1px solid #f4f4f5 !important;
 }
 
 .ab-gb-category .ab-gb-specs .spec-row {
@@ -645,9 +645,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px !important;
-  margin-top: 10px !important;
-  padding-top: 10px !important;
-  border-top: 0 !important;
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  border-top: 1px solid #f4f4f5 !important;
 }
 
 .ab-gb-category .ab-gb-footer > div:first-child {
@@ -673,28 +673,28 @@ body {
 .ab-gb-category .ab-gb-footer .price-updated { font-size: 9.5px !important; }
 
 .ab-gb-category .ab-gb-btn {
-  align-self: flex-start;
+  align-self: stretch;
   justify-content: center;
-  width: auto !important;
+  width: 100% !important;
   max-width: 100%;
-  padding: 7px 11px !important;
-  border: 1px solid #e4e4e7 !important;
-  border-radius: 999px !important;
-  background: #ffffff !important;
-  color: #18181b !important;
-  font-size: 9px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.08em !important;
-  line-height: 1.2 !important;
+  padding: 10px 14px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: #18181b !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  line-height: 1.33 !important;
   text-align: center;
-  text-transform: uppercase;
+  text-transform: none !important;
   box-shadow: none !important;
-  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease !important;
+  transition: background-color 0.18s ease !important;
 }
 
 .ab-gb-category .ab-gb-btn:hover {
-  border-color: #18181b !important;
-  background: #18181b !important;
+  border-color: transparent !important;
+  background: #3f3f46 !important;
   color: #ffffff !important;
 }
 
@@ -711,8 +711,8 @@ body {
 @media (max-width: 860px) {
   .ab-gb-toolbar { margin-bottom: 16px; }
   .ab-gb-search { height: 42px; }
-  .ab-gb-category .ab-gb-cover { border-radius: 12px !important; }
-  .ab-gb-category .ab-gb-title { font-size: 12px !important; }
+  .ab-gb-category .ab-gb-cover { border-radius: 0 !important; }
+  .ab-gb-category .ab-gb-title { font-size: 13px !important; }
   .ab-gb-category .ab-gb-footer [data-card-price] { font-size: 14px !important; }
 }
 
