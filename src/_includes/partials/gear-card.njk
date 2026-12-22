@@ -3,34 +3,34 @@
 {% set displayPrice = primary.priceText if primary else card.price %}
 {% set itemName = primary.name if primary else (card.quoteName or card.name) %}
 {% set itemPrice = primary.price if primary else (card.quotePrice or card.price) %}
-<article id="{{ card.id }}" class="masonry-item bg-white rounded-2xl border border-[#e4e4e7] overflow-hidden shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col"
+<article id="{{ card.id }}" class="masonry-item ab-gb-card bg-white rounded-2xl border border-[#e4e4e7] overflow-hidden shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col"
          data-gear-id="{{ card.id }}"
          data-category="{{ card.category }}"
          data-search="{{ card.search | lower }}"
          {% if card.specs %}data-selected-spec="0"{% endif %}
          {% if card.images %}data-rotate-images='{{ card.images | dump | safe }}'{% endif %}>
-  <div class="relative overflow-hidden bg-zinc-100 cursor-zoom-in group"
+  <div class="ab-gb-cover relative overflow-hidden bg-zinc-100 cursor-zoom-in group"
        style="aspect-ratio: {{ '1 / 1' if isDigital else '4 / 3' }};"
        data-open-gear="{{ card.id }}" role="button" tabindex="0"
        aria-label="Open {{ card.name }}">
-    <span class="absolute top-3 left-3 z-10 bg-zinc-900/80 backdrop-blur-xs text-white text-[11px] font-semibold px-3 py-1 rounded-full tracking-wide">{{ labels[card.category] }}</span>
+    <span class="ab-gb-badge absolute top-3 left-3 z-10 bg-zinc-900/80 backdrop-blur-xs text-white text-[11px] font-semibold px-3 py-1 rounded-full tracking-wide">{{ labels[card.category] }}</span>
     <img src="{{ card.image }}" alt="{{ card.alt }}" loading="lazy" decoding="async"
          class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
     <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-200"></div>
   </div>
 
-  <div class="p-4 flex flex-col flex-1">
-    <h3 class="text-[15px] font-semibold text-zinc-900 leading-snug cursor-pointer hover:text-zinc-600 transition-colors"
+  <div class="ab-gb-body p-4 flex flex-col flex-1">
+    <h3 class="ab-gb-title text-[15px] font-semibold text-zinc-900 leading-snug cursor-pointer hover:text-zinc-600 transition-colors"
         data-open-gear="{{ card.id }}">{{ card.name }}</h3>
     {% if card.tier and not card.specs %}<p class="text-[11px] font-medium text-zinc-400 mt-1">{{ card.tier }}</p>{% endif %}
     {% if card.summary %}
-    <p class="mt-2 text-xs text-zinc-500 leading-relaxed">{{ card.summary }}</p>
+    <p class="ab-gb-summary mt-2 text-xs text-zinc-500 leading-relaxed">{{ card.summary }}</p>
     {% elif card.category == "gear" and card.desc %}
-    <p class="mt-2 text-xs text-zinc-500 leading-relaxed">{{ card.desc }}</p>
+    <p class="ab-gb-summary mt-2 text-xs text-zinc-500 leading-relaxed">{{ card.desc }}</p>
     {% endif %}
 
     {% if card.specs %}
-    <div class="mt-2 border-t border-zinc-100 pt-2">
+    <div class="ab-gb-specs mt-2 border-t border-zinc-100 pt-2">
       {% for spec in card.specs %}
         {% if loop.index <= 4 %}
         <button type="button"
@@ -52,7 +52,7 @@
     </div>
     {% endif %}
 
-    <div class="mt-auto pt-3 border-t border-zinc-100 flex flex-col gap-2.5">
+    <div class="ab-gb-footer mt-auto pt-3 border-t border-zinc-100 flex flex-col gap-2.5">
       <div class="flex items-baseline justify-between gap-2 flex-wrap">
         <div class="min-w-0">
           <span class="price-ref-label">Ref. Price</span>
@@ -62,14 +62,14 @@
       </div>
       {% if card.downloadUrl %}
       <a href="{{ card.downloadUrl }}" download
-         class="w-full inline-flex items-center justify-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition-colors text-center"
+         class="ab-gb-btn w-full inline-flex items-center justify-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition-colors text-center"
          aria-label="{{ card.actionLabel }} — {{ card.quoteName }}">
         <span>{{ card.actionLabel }}</span>
         <span aria-hidden="true">&darr;</span>
       </a>
       {% else %}
       <button type="button"
-              class="ab-request w-full inline-flex items-center justify-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition-colors text-center leading-tight"
+              class="ab-request ab-gb-btn w-full inline-flex items-center justify-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition-colors text-center leading-tight"
               aria-label="Request proxy at this price — {{ itemName }}"
               data-name="{{ itemName }}"
               data-price="{{ itemPrice }}"
@@ -80,7 +80,7 @@
       {% endif %}
     </div>
     {% if card.detailUrl %}
-    <a href="{{ card.detailUrl }}" class="mt-2 text-[11px] font-semibold text-zinc-500 underline underline-offset-2 hover:text-zinc-900">{{ card.detailLabel or "Open the detail page" }}</a>
+    <a href="{{ card.detailUrl }}" class="ab-gb-detail mt-2 text-[11px] font-semibold text-zinc-500 underline underline-offset-2 hover:text-zinc-900">{{ card.detailLabel or "Open the detail page" }}</a>
     {% endif %}
   </div>
 </article>
