@@ -58,46 +58,97 @@
       (price ? " (Ref. price: " + price + ")" : "") + ".";
   }
 
-  /* ---------- shelf: search ---------- */
+  /* ---------- site-wide product search ---------- */
 
   var grid = document.getElementById("gear-grid");
-  var searchForm = document.getElementById("gear-search-form");
-  var searchInput = document.getElementById("gear-search");
-  var countEl = document.getElementById("gear-count");
-  var emptyEl = document.getElementById("gear-empty");
 
-  if (grid) {
-    var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-gear-id]"));
-    var terms = [];
-
-    function apply() {
-      var shown = 0;
-      cards.forEach(function (card) {
-        var hay = (card.getAttribute("data-search") || "").toLowerCase();
-        var matches = terms.every(function (term) { return hay.indexOf(term) !== -1; });
-        card.hidden = !matches;
-        if (matches) shown += 1;
-      });
-      if (countEl) countEl.textContent = String(shown);
-      if (emptyEl) emptyEl.hidden = shown !== 0;
-    }
-
-    if (searchForm) {
-      searchForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        terms = (searchInput && searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean)) || [];
-        apply();
-      });
-    }
-    if (searchInput) {
-      searchInput.addEventListener("input", function () {
-        terms = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        apply();
-      });
-    }
-
-    apply();
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
   }
+
+  function searchHaystack(item) {
+    var parts = [item.name, item.search, item.desc, item.summary, item.category];
+    (item.specs || []).forEach(function (spec) {
+      parts.push(spec.name, spec.label, spec.priceText);
+    });
+    return parts.join(" ").toLowerCase();
+  }
+
+  function searchPrice(item) {
+    if (item.specs && item.specs.length) return item.specs[0].priceText;
+    return item.price || "Price on request";
+  }
+
+  (function bindSiteSearch() {
+    var forms = Array.prototype.slice.call(document.querySelectorAll(".ab-site-search-form"));
+    if (!forms.length) return;
+
+    forms.forEach(function (form) {
+      var wrap = form.closest(".ab-site-search-wrap");
+      var input = form.querySelector(".ab-site-search-input");
+      var results = wrap ? wrap.querySelector(".ab-site-search-results") : null;
+      if (!input || !results) return;
+
+      function renderResults() {
+        var query = input.value.trim().toLowerCase();
+        if (!query) {
+          results.hidden = true;
+          results.innerHTML = "";
+          return;
+        }
+        var terms = query.split(/\s+/).filter(Boolean);
+        var matches = gear.filter(function (item) {
+          var hay = searchHaystack(item);
+          return terms.every(function (term) { return hay.indexOf(term) !== -1; });
+        }).slice(0, 12);
+
+        if (!matches.length) {
+          results.innerHTML = '<p class="ab-site-search-empty">No matching products.</p>';
+          results.hidden = false;
+          return;
+        }
+        results.innerHTML = matches.map(function (item) {
+          var category = item.category === "digital" ? "Digital" : "Gear";
+          var img = item.image ? '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async">' : "";
+          return (
+            '<a class="ab-site-search-item" href="/?item=' + encodeURIComponent(item.id) + '">' +
+              img +
+              '<span class="ab-site-search-info">' +
+                '<span class="ab-site-search-name">' + escapeHtml(item.name) + '</span>' +
+                '<span class="ab-site-search-meta">' + category + " · " + escapeHtml(searchPrice(item)) + '</span>' +
+              '</span>' +
+            '</a>'
+          );
+        }).join("");
+        results.hidden = false;
+      }
+
+      input.addEventListener("input", renderResults);
+      input.addEventListener("focus", function () {
+        if (input.value.trim()) renderResults();
+      });
+      input.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          input.value = "";
+          results.hidden = true;
+          input.blur();
+        }
+      });
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var first = results.querySelector("a.ab-site-search-item");
+        if (first) window.location.href = first.getAttribute("href");
+      });
+    });
+
+    document.addEventListener("click", function (event) {
+      Array.prototype.forEach.call(document.querySelectorAll(".ab-site-search-results"), function (results) {
+        if (!results.parentElement.contains(event.target)) results.hidden = true;
+      });
+    });
+  })();
 
   /* A spec row on a card chooses the line the proxy button sends. */
   if (grid) {

@@ -10,15 +10,6 @@ eleventyComputed:
   description: "{{ category.label }} reference prices for hardware, software and gaming deals — a curated price index with no online checkout. Confirm a proxy purchase in chat and settle by bank transfer."
 ---
 <section class="{% if category.slug == 'gear' or category.slug == 'digital' %}ab-gb-category {% endif %}max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
-  {% if category.slug == "gear" or category.slug == "digital" %}
-  <div class="ab-gb-toolbar">
-    <form id="gear-search-form" class="ab-gb-search" role="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
-      <input id="gear-search" type="search" name="q" autocomplete="off" placeholder="Search {{ category.label | lower }}" aria-label="Search {{ category.label | lower }}">
-    </form>
-  </div>
-  {% endif %}
-
   <div class="masonry-grid{% if category.slug == 'gear' or category.slug == 'digital' %} ab-gb-grid{% endif %} mt-0" id="gear-grid">
     {% for item in gear %}
       {% if item.category == category.slug %}

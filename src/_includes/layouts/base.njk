@@ -45,9 +45,18 @@
         <a href="/guides/" class="nav-link{% if '/guides/' in page.url %} is-active{% endif %}">Guides</a>
       </nav>
 
-      <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-zinc-900 text-white text-xs font-semibold px-4 py-2 hover:bg-zinc-700 transition-colors ab-crisp-open" data-crisp-msg="Hello, I'd like help with a proxy purchase.">
-        Request proxy
-      </button>
+      <div class="hidden md:flex items-center gap-2">
+        <div class="ab-site-search-wrap">
+          <form class="ab-site-search-form" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+            <input class="ab-site-search-input" type="search" autocomplete="off" placeholder="Search products" aria-label="Search all AceBase products">
+          </form>
+          <div class="ab-site-search-results" hidden></div>
+        </div>
+        <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-zinc-900 text-white text-xs font-semibold px-4 py-2 hover:bg-zinc-700 transition-colors ab-crisp-open" data-crisp-msg="Hello, I'd like help with a proxy purchase.">
+          Request proxy
+        </button>
+      </div>
     </div>
   </header>
 
@@ -59,6 +68,15 @@
         <button type="button" id="navDrawerClose" aria-label="Close menu" class="w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 flex items-center justify-center transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
+      </div>
+      <div class="p-3 border-b border-[#e4e4e7]">
+        <div class="ab-site-search-wrap">
+          <form class="ab-site-search-form" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+            <input class="ab-site-search-input" type="search" autocomplete="off" placeholder="Search products" aria-label="Search all AceBase products">
+          </form>
+          <div class="ab-site-search-results" hidden></div>
+        </div>
       </div>
       <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Menu links">
         <a href="/" class="ab-drawer__link{% if page.url == '/' %} is-active{% endif %}">Home</a>
@@ -130,9 +148,7 @@
   {% endif %}
 
   <script type="application/json" id="site-meta">{{ site | dump | safe }}</script>
-  {% if page.url == "/" or page.url == "/digital/" or page.url == "/gear/" %}
   <script type="application/json" id="gear-data">{{ gear | dump | safe }}</script>
-  {% endif %}
   <script src="/assets/js/crisp.js"></script>
   <script src="/assets/js/sourcing.js"></script>
   <script src="/assets/js/menu.js" defer></script>
