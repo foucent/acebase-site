@@ -45,13 +45,24 @@ eleventyComputed:
   </div>
 
   <div class="mt-10 ab-sb" data-category="{{ item.category }}">
-    <button type="button"
-            class="ab-request inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-semibold px-5 py-3 rounded-xl transition-colors"
-            data-name="{{ itemName }}"
-            data-price="{{ itemPrice }}"
-            data-price-text="{{ displayPrice }}">
-      Inquire <span aria-hidden="true">&rarr;</span>
-    </button>
-    <p class="mt-3 text-xs text-zinc-500 leading-relaxed max-w-xl">No online checkout. The button opens chat with this item and reference price prefilled; final availability and total are confirmed before offline bank-transfer settlement.</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="button"
+              class="ab-request inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-semibold px-5 py-3 rounded-xl transition-colors"
+              data-name="{{ itemName }}"
+              data-price="{{ itemPrice }}"
+              data-price-text="{{ displayPrice }}">
+        Online Chat <span aria-hidden="true">&rarr;</span>
+      </button>
+      <button type="button"
+              class="ab-mail-inquire inline-flex items-center gap-2 border border-[#e4e4e7] bg-white hover:bg-zinc-50 text-zinc-900 text-sm font-semibold px-5 py-3 rounded-xl transition-colors"
+              data-name="{{ itemName }}"
+              data-price="{{ itemPrice }}"
+              data-price-text="{{ displayPrice }}"
+              data-category="{{ labels[item.category] }}">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+        Email Inquiry
+      </button>
+    </div>
+    <p class="mt-3 text-xs text-zinc-500 leading-relaxed max-w-xl">No online checkout. Contact us by Crisp chat or email with this item and reference price prefilled; final availability and total are confirmed before offline bank-transfer settlement.</p>
   </div>
 </article>

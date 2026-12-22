@@ -167,12 +167,12 @@
       var priceEl = card.querySelector("[data-card-price]");
       if (priceEl) priceEl.textContent = priceText;
 
-      var button = card.querySelector(".ab-request");
+      var button = card.querySelector(".ab-mail-inquire");
       if (button) {
         button.setAttribute("data-name", row.getAttribute("data-spec-name") || "");
         button.setAttribute("data-price", row.getAttribute("data-spec-price") || "");
         button.setAttribute("data-price-text", priceText);
-        button.setAttribute("aria-label", "Inquire about " + (row.getAttribute("data-spec-name") || "this item"));
+        button.setAttribute("aria-label", "Inquire by email about " + (row.getAttribute("data-spec-name") || "this item"));
       }
       card.setAttribute("data-selected-spec", row.getAttribute("data-spec-index") || "0");
     });
@@ -187,6 +187,7 @@
       category: document.getElementById("gmCategory"),
       title: document.getElementById("gmTitle"),
       quote: document.getElementById("gmQuote"),
+      email: document.getElementById("gmEmail"),
       note: document.getElementById("gmNote"),
       detail: document.getElementById("gmDetail"),
       price: document.getElementById("gmPrice"),
@@ -283,9 +284,10 @@
       if (el.updated) {
         el.updated.textContent = "Updated: " + (item.updated || siteMeta.pricesUpdated || "");
       }
-      el.quote.innerHTML = '<span>Inquire</span><span aria-hidden="true">&rarr;</span>';
+      el.quote.innerHTML = '<span>Online Chat</span><span aria-hidden="true">&rarr;</span>';
       buildSpecs(item);
       if (el.specs) el.specs.classList.toggle("ab-specs-expanded", item.category === "services");
+      if (el.email) el.email.classList.toggle("hidden", !!item.downloadUrl);
       if (item.downloadUrl) {
         el.note.textContent = "A free pack of Delta Force fan-art wallpapers. Download the ZIP and use it on any screen.";
         el.quote.innerHTML = '<span>Download the pack</span><span aria-hidden="true">&darr;</span>';
@@ -372,6 +374,21 @@
       }
       chat(quoteMessage(active, activeSpec));
     });
+
+    if (el.email) {
+      el.email.addEventListener("click", function () {
+        if (!active) return;
+        if (active.downloadUrl) return;
+        var name = activeSpec ? activeSpec.name : (active.quoteName || active.name);
+        var price = activeSpec ? activeSpec.priceText : (active.price || "Price on request");
+        var category = labels[active.category] || active.category;
+        var link = window.location.origin + window.location.pathname + "?item=" + encodeURIComponent(active.id);
+        closeGear();
+        if (typeof window.abOpenMailInquiry === "function") {
+          window.abOpenMailInquiry({ name: name, price: price, category: category, link: link }, true);
+        }
+      });
+    }
 
     var initial = new URLSearchParams(window.location.search).get("item");
     if (initial && byId.has(initial)) openGear(initial);

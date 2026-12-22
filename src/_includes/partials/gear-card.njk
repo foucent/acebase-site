@@ -74,13 +74,15 @@
       </a>
       {% else %}
       <button type="button"
-              class="ab-request ab-gb-btn w-full inline-flex items-center justify-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition-colors text-center leading-tight"
-              aria-label="Inquire about {{ itemName }}"
+              class="ab-mail-inquire ab-gb-btn w-full inline-flex items-center justify-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition-colors text-center leading-tight"
+              aria-label="Inquire by email about {{ itemName }}"
+              data-id="{{ card.id }}"
+              data-category="{{ labels[card.category] }}"
               data-name="{{ itemName }}"
               data-price="{{ itemPrice }}"
               data-price-text="{{ displayPrice }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
         <span>Inquire</span>
-        <span aria-hidden="true">&rarr;</span>
       </button>
       {% endif %}
     </div>

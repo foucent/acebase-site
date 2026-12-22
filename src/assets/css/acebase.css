@@ -562,7 +562,7 @@ body {
   .ab-gb-category .ab-gb-footer .price-ref-label { padding: 2px 4px; font-size: 8px; }
   .ab-gb-category .ab-gb-footer [data-card-price] { font-size: 13px !important; }
   .ab-gb-category .ab-gb-footer .price-updated { font-size: 8.5px !important; }
-  .ab-gb-category .ab-gb-btn { padding: 8px 8px !important; border-radius: 7px !important; font-size: 10.5px !important; }
+  .ab-gb-category .ab-gb-btn { padding: 6px 9px !important; border-radius: 999px !important; font-size: 8.5px !important; }
   .ab-gb-category .ab-card-detail-link { margin-top: 0; font-size: 8.5px; }
 }
 
@@ -688,28 +688,40 @@ body {
 .ab-gb-category .ab-gb-footer .price-updated { font-size: 9.5px !important; }
 
 .ab-gb-category .ab-gb-btn {
-  align-self: stretch;
+  align-self: flex-start;
   justify-content: center;
-  width: 100% !important;
+  gap: 6px !important;
+  width: auto !important;
   max-width: 100%;
-  padding: 10px 14px !important;
-  border: 0 !important;
-  border-radius: 8px !important;
-  background: #18181b !important;
-  color: #ffffff !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  letter-spacing: normal !important;
-  line-height: 1.33 !important;
+  padding: 6px 10px !important;
+  border: 1px solid #e4e4e7 !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #18181b !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1.2 !important;
   text-align: center;
-  text-transform: none !important;
+  text-transform: uppercase !important;
   box-shadow: none !important;
-  transition: background-color 0.18s ease !important;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease !important;
+}
+
+.ab-gb-category .ab-gb-btn svg {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .ab-gb-category .ab-gb-btn:hover {
-  border-color: transparent !important;
-  background: #3f3f46 !important;
+  border-color: #18181b !important;
+  background: #18181b !important;
   color: #ffffff !important;
 }
 
