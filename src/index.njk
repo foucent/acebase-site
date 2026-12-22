@@ -1,17 +1,11 @@
 ---
 layout: layouts/base.njk
 ---
-<section class="ab-hero ab-home-hero">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
-    <h1 class="font-serif-brand text-4xl sm:text-5xl font-bold text-zinc-900 leading-[1.08]">AceBase — Hardware, Software &amp; Gaming Price Reference</h1>
-    <p class="ab-home-slogan mt-5 max-w-3xl">{{ site.slogan }}</p>
-  </div>
-</section>
-
-<section id="gear" class="ab-sb max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 pb-20">
+<section id="gear" class="ab-gb-category ab-sb max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-20">
+  <h1 class="sr-only">AceBase — All Hardware, Software &amp; Gaming Price References</h1>
   <p class="mt-0 text-xs text-zinc-400"><span id="gear-count">{{ gear.length }}</span> reference listings</p>
 
-  <div class="masonry-grid mt-4" id="gear-grid">
+  <div class="masonry-grid ab-gb-grid mt-4" id="gear-grid">
     {% for item in gear %}
       {% set card = item %}
       {% include "partials/gear-card.njk" %}
