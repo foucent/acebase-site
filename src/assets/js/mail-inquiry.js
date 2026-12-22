@@ -100,7 +100,8 @@
     modal.classList.remove("hidden");
     modal.classList.add("flex");
     document.body.style.overflow = "hidden";
-    if (trigger !== false) triggerMailto();
+    if (statusEl) statusEl.textContent = "Review the email below, then click Open Mail App or copy it.";
+    if (trigger === true) triggerMailto();
   }
 
   function closePanel() {
@@ -161,6 +162,6 @@
       price: btn.getAttribute("data-price-text") || "",
       category: btn.getAttribute("data-category") || "",
       link: link
-    }, true);
+    }, false);
   });
 })();

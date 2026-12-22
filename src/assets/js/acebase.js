@@ -385,7 +385,7 @@
         var link = window.location.origin + window.location.pathname + "?item=" + encodeURIComponent(active.id);
         closeGear();
         if (typeof window.abOpenMailInquiry === "function") {
-          window.abOpenMailInquiry({ name: name, price: price, category: category, link: link }, true);
+          window.abOpenMailInquiry({ name: name, price: price, category: category, link: link }, false);
         }
       });
     }
