@@ -54,7 +54,7 @@
   function quoteMessage(item, spec) {
     var name = spec ? spec.name : (item.quoteName || item.name);
     var price = spec ? spec.priceText : (item.price || "");
-    return "Hello, I'd like to request proxy purchasing: " + name +
+    return "Hello, I'd like to inquire about: " + name +
       (price ? " (Ref. price: " + price + ")" : "") + ".";
   }
 
@@ -172,8 +172,7 @@
         button.setAttribute("data-name", row.getAttribute("data-spec-name") || "");
         button.setAttribute("data-price", row.getAttribute("data-spec-price") || "");
         button.setAttribute("data-price-text", priceText);
-        var visible = button.querySelector("span");
-        button.setAttribute("aria-label", (visible ? visible.textContent : "Request Proxy at This Price") + " — " + row.getAttribute("data-spec-name"));
+        button.setAttribute("aria-label", "Inquire about " + (row.getAttribute("data-spec-name") || "this item"));
       }
       card.setAttribute("data-selected-spec", row.getAttribute("data-spec-index") || "0");
     });
@@ -284,7 +283,7 @@
       if (el.updated) {
         el.updated.textContent = "Updated: " + (item.updated || siteMeta.pricesUpdated || "");
       }
-      el.quote.innerHTML = '<span>Request Proxy at This Price</span><span aria-hidden="true">&rarr;</span>';
+      el.quote.innerHTML = '<span>Inquire</span><span aria-hidden="true">&rarr;</span>';
       buildSpecs(item);
       if (el.specs) el.specs.classList.toggle("ab-specs-expanded", item.category === "services");
       if (item.downloadUrl) {

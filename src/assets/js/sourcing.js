@@ -1,4 +1,4 @@
-/* Request Proxy at This Price — opens live chat with the item name and the
+/* Inquire — opens live chat with the item name and the
    currently selected reference price prefilled. No cart and no online
    checkout: availability and the final total are confirmed by a person in
    chat, then settled offline by bank transfer. crisp.js loads before this
@@ -18,7 +18,7 @@
     var name = (btn.getAttribute("data-name") || "").trim();
     if (!name) return "";
     var price = priceText(btn);
-    return "Hello, I'd like to request proxy purchasing: " + name +
+    return "Hello, I'd like to inquire about: " + name +
       (price ? " (Ref. price: " + price + ")" : "") + ".";
   }
 
