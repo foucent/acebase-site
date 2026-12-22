@@ -7,7 +7,7 @@ export default [
   {
     "slug": "gear",
     "label": "Gear",
-    "count": 21
+    "count": 19
   },
   {
     "slug": "resources",

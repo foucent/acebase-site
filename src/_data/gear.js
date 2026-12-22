@@ -153,40 +153,6 @@ const gear = [
     ]
   },
   {
-    "id": "aus-lethal-gaming-gear-saturn-pro",
-    "category": "gear",
-    "name": "Lethal Gaming Gear Saturn PRO — Black",
-    "search": "lethal gaming gear lgg saturn pro black mousepad pad control",
-    "price": "From $66.00",
-    "tier": "",
-    "image": "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro/02.jpg",
-    "alt": "Lethal Gaming Gear Saturn PRO mousepad in black",
-    "detailUrl": "",
-    "actionLabel": "Inquire",
-    "quoteName": "Lethal Gaming Gear Saturn PRO — Black",
-    "quotePrice": "",
-    "images": [
-      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro/02.jpg",
-      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro/01.jpg",
-      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro/03.jpg"
-    ],
-    "desc": "Lethal's control-first pad: a dense, smooth cloth with a firm stop. XL and XL Square here, in Xsoft, Soft or Firm.",
-    "specs": [
-      {
-        "name": "Lethal Gaming Gear Saturn PRO — Black — XL 490×420mm",
-        "price": "66.00",
-        "label": "XL 490×420mm",
-        "priceText": "$66.00"
-      },
-      {
-        "name": "Lethal Gaming Gear Saturn PRO — Black — XL SQ 500×500mm",
-        "price": "73.00",
-        "label": "XL SQ 500×500mm",
-        "priceText": "$73.00"
-      }
-    ]
-  },
-  {
     "id": "aus-artisan-fx-key-83-black",
     "category": "gear",
     "name": "Artisan FX KEY-83 (Rokkaku) — Black",
@@ -303,46 +269,6 @@ const gear = [
         "price": "73.00",
         "label": "XXL 500×490mm",
         "priceText": "$73.00"
-      }
-    ]
-  },
-  {
-    "id": "aus-lethal-gaming-gear-saturn-pro-red",
-    "category": "gear",
-    "name": "Lethal Gaming Gear Saturn PRO — Red",
-    "search": "lethal gaming gear lgg saturn pro red mousepad pad control",
-    "price": "From $66.00",
-    "tier": "",
-    "image": "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro-red/02.jpg",
-    "alt": "Lethal Gaming Gear Saturn PRO mousepad in red",
-    "detailUrl": "",
-    "actionLabel": "Inquire",
-    "quoteName": "Lethal Gaming Gear Saturn PRO — Red",
-    "quotePrice": "",
-    "images": [
-      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro-red/02.jpg",
-      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro-red/01.jpg",
-      "/assets/mousepads/aus-lethal-gaming-gear-saturn-pro-red/03.jpg"
-    ],
-    "desc": "Lethal's control-first pad in red: dense, smooth cloth with a firm stop. XL, XL Square and a 1000×500mm XXL desk mat.",
-    "specs": [
-      {
-        "name": "Lethal Gaming Gear Saturn PRO — Red — XL 490×420mm",
-        "price": "66.00",
-        "label": "XL 490×420mm",
-        "priceText": "$66.00"
-      },
-      {
-        "name": "Lethal Gaming Gear Saturn PRO — Red — XL SQ 500×500mm",
-        "price": "73.00",
-        "label": "XL SQ 500×500mm",
-        "priceText": "$73.00"
-      },
-      {
-        "name": "Lethal Gaming Gear Saturn PRO — Red — XXL 1000×500mm",
-        "price": "112.00",
-        "label": "XXL 1000×500mm",
-        "priceText": "$112.00"
       }
     ]
   },
