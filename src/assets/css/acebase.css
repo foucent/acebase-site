@@ -903,3 +903,56 @@ body {
 @media (max-width: 1100px) {
   .ab-site-search-wrap { width: 180px; }
 }
+
+/* Gear page: GentBook-style cards without prices. */
+.ab-gb-gear .ab-gb-footer > div:first-child { display: none !important; }
+
+.ab-gb-gear .ab-gb-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 8px !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+.ab-gb-gear .ab-gb-specs .spec-row {
+  display: inline-flex;
+  flex: 0 1 auto;
+  width: auto !important;
+  max-width: 100%;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 4px 8px !important;
+  border: 1px solid #ececec;
+  border-radius: 999px;
+  background: #fafafa !important;
+  color: #52525b !important;
+  font-size: 9.5px !important;
+  line-height: 1.2 !important;
+}
+
+.ab-gb-gear .ab-gb-specs .spec-row.is-selected {
+  border-color: #18181b;
+  background: #18181b !important;
+  color: #ffffff !important;
+}
+
+.ab-gb-gear .ab-gb-specs .spec-row > span { min-width: 0; }
+
+.ab-gb-gear .ab-gb-specs .spec-row__price { display: none !important; }
+
+.ab-gb-gear .ab-gb-specs > button:not(.spec-row) {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: 2px !important;
+  padding: 2px 0 0 !important;
+  text-align: left;
+}
+
+@media (max-width: 480px) {
+  .ab-gb-gear .ab-gb-specs { gap: 4px; }
+  .ab-gb-gear .ab-gb-specs .spec-row { padding: 3px 6px !important; font-size: 8.5px !important; }
+}
+
