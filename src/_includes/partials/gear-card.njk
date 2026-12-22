@@ -34,7 +34,7 @@
     <p class="ab-gb-summary mt-2 text-xs text-zinc-500 leading-relaxed">{{ card.desc }}</p>
     {% endif %}
 
-    {% if card.specs %}
+    {% if card.specs and card.category != "gear" %}
     <div class="ab-gb-specs mt-2 border-t border-zinc-100 pt-2">
       {% for spec in card.specs %}
         {% if loop.index <= 3 %}
