@@ -1,7 +1,7 @@
 export default [
   {
-    "slug": "services",
-    "label": "Services",
+    "slug": "digital",
+    "label": "Digital",
     "count": 8
   },
   {

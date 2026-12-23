@@ -1,12 +1,8 @@
 {
   "brand": "AceBase",
   "domain": "AceBase.cc",
-  "badge": "Hardware · Software · Gaming Price Reference",
-  "title": "AceBase — Hardware, Software & Gaming Price Reference for Geeks",
-  "description": "A curated price tracker for esports gear, software, and gaming deals. AceBase is a price reference index with no online checkout — start an online chat to confirm the final quote before settling by bank transfer.",
-  "slogan": "A curated price tracker for esports gear, software, and gaming deals. This site serves as a price reference index with no online checkout. If you'd like to purchase at the listed reference price, contact us online to confirm the final quote—settled directly via bank transfer.",
-  "shortSlogan": "Hardware, software & gaming price reference for geeks.",
-  "footer": "Price reference index for hardware, software and gaming deals. No online checkout — every order is confirmed online and settled offline.",
+  "title": "AceBase — Digital & Gear",
+  "description": "Digital services, gear references and guides.",
   "contactEmail": "support@acebase.cc",
   "pricesUpdated": "2026-12-21",
   "year": 2026

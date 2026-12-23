@@ -17,7 +17,7 @@
   function buildMessage(btn) {
     var name = (btn.getAttribute("data-name") || "").trim();
     if (!name) return "";
-    var price = priceText(btn);
+    var price = btn.getAttribute("data-hide-price") === "1" ? "" : priceText(btn);
     var action = btn.getAttribute("data-intent") === "buy" ? "buy" : "inquire about";
     return "Hello, I'd like to " + action + ": " + name +
       (price ? " (Price: " + price + ")" : "") + ".";

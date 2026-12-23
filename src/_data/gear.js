@@ -30,7 +30,15 @@ const gear = [
       "Anemone SE — effectively a faster Lotus: quicker to start, one of the few fast-start, slow-glide neutral-slightly-fast pads. The weave gives visible texture and fine highlights under the mouse, with the Y axis a touch slower than X; the texture feels like it helps both the stop and the start. Not for small mouse feet — the glide changes versus large feet — and recommended for mid-to-high sensitivity wrist players who are bored of ordinary pads."
     ],
     "summary": "Four SE pads from the Uno-SGM line — Lotus, Clove, Focus and Anemone — ranked here from fastest to most controlled, with the full review on its own page.",
-    "detailLabel": "Read the full review"
+    "detailLabel": "Read the full review",
+    "code": "G15",
+    "tags": [
+      "Mousepad",
+      "Lotus",
+      "Clove",
+      "Focus",
+      "Anemone"
+    ]
   },
   {
     "id": "aus-artisan-fx-zero",
@@ -70,6 +78,13 @@ const gear = [
         "label": "XXL 500×490mm",
         "priceText": "$73.00"
       }
+    ],
+    "code": "G51",
+    "tags": [
+      "Mousepad",
+      "Control",
+      "Cloth",
+      "Black"
     ]
   },
   {
@@ -110,6 +125,13 @@ const gear = [
         "label": "XXL 500×490mm",
         "priceText": "$73.00"
       }
+    ],
+    "code": "G64",
+    "tags": [
+      "Mousepad",
+      "Control",
+      "Cloth",
+      "Daidai Orange"
     ]
   },
   {
@@ -150,6 +172,13 @@ const gear = [
         "label": "XXL 500×490mm",
         "priceText": "$73.00"
       }
+    ],
+    "code": "G78",
+    "tags": [
+      "Mousepad",
+      "Speed",
+      "Cloth",
+      "Coffee Brown"
     ]
   },
   {
@@ -190,6 +219,13 @@ const gear = [
         "label": "XXL 500×490mm",
         "priceText": "$79.00"
       }
+    ],
+    "code": "G67",
+    "tags": [
+      "Mousepad",
+      "Control",
+      "Rokkaku",
+      "Black"
     ]
   },
   {
@@ -230,6 +266,13 @@ const gear = [
         "label": "XXL 500×490mm",
         "priceText": "$73.00"
       }
+    ],
+    "code": "G36",
+    "tags": [
+      "Mousepad",
+      "Speed",
+      "Textured",
+      "Black"
     ]
   },
   {
@@ -270,6 +313,13 @@ const gear = [
         "label": "XXL 500×490mm",
         "priceText": "$73.00"
       }
+    ],
+    "code": "G04",
+    "tags": [
+      "Mousepad",
+      "Speed",
+      "Textured",
+      "Wine Red"
     ]
   },
   {
@@ -309,6 +359,13 @@ const gear = [
         "label": "XXL 500×490mm",
         "priceText": "$73.00"
       }
+    ],
+    "code": "G41",
+    "tags": [
+      "Mousepad",
+      "Control",
+      "99-Style",
+      "Black"
     ]
   },
   {
@@ -349,11 +406,18 @@ const gear = [
         "label": "XXL 500×490mm",
         "priceText": "$79.00"
       }
+    ],
+    "code": "G88",
+    "tags": [
+      "Mousepad",
+      "Hybrid",
+      "Balanced",
+      "Ninja Black"
     ]
   },
   {
     "id": "pubg-mobile",
-    "category": "services",
+    "category": "digital",
     "name": "PUBG Mobile UC",
     "search": "pubg mobile uc topup top-up",
     "price": "From $0.80",
@@ -429,7 +493,7 @@ const gear = [
   },
   {
     "id": "pubg-gcoin",
-    "category": "services",
+    "category": "digital",
     "name": "PUBG G-COIN",
     "search": "pubg g-coin topup top-up",
     "price": "From $0.86",
@@ -481,7 +545,7 @@ const gear = [
   },
   {
     "id": "arena-breakout",
-    "category": "services",
+    "category": "digital",
     "name": "Arena Breakout",
     "search": "arena breakout topup top-up",
     "price": "From $0.75",
@@ -539,7 +603,7 @@ const gear = [
   },
   {
     "id": "delta-force",
-    "category": "services",
+    "category": "digital",
     "name": "Delta Force",
     "search": "delta force topup top-up",
     "price": "From $0.40",
@@ -609,7 +673,7 @@ const gear = [
   },
   {
     "id": "valorant",
-    "category": "services",
+    "category": "digital",
     "name": "VALORANT",
     "search": "valorant topup top-up",
     "price": "From $3.15",
@@ -661,7 +725,7 @@ const gear = [
   },
   {
     "id": "cs2",
-    "category": "services",
+    "category": "digital",
     "name": "CS2 Skins & Credits",
     "search": "cs2 skins & credits topup top-up",
     "price": "From $2.29",
@@ -701,7 +765,7 @@ const gear = [
   },
   {
     "id": "apex-legends",
-    "category": "services",
+    "category": "digital",
     "name": "Apex Legends Coins",
     "search": "apex legends coins cdkeys cdkey",
     "price": "From $11.12",
@@ -747,7 +811,7 @@ const gear = [
   },
   {
     "id": "pubg-gcoins",
-    "category": "services",
+    "category": "digital",
     "name": "PUBG G-COIN CDK",
     "search": "pubg g-coin cdk cdkeys cdkey",
     "price": "From $0.91",
@@ -841,6 +905,13 @@ const gear = [
         "label": "Light Pink",
         "priceText": "$112.00"
       }
+    ],
+    "code": "G95",
+    "tags": [
+      "Wireless Mouse",
+      "Symmetric",
+      "8K Polling",
+      "Medium-Large"
     ]
   },
   {
@@ -881,6 +952,13 @@ const gear = [
         "label": "Classic",
         "priceText": "$198.00"
       }
+    ],
+    "code": "G22",
+    "tags": [
+      "Wireless Mouse",
+      "Ultralight",
+      "Carbon-Fibre",
+      "Limited"
     ]
   },
   {
@@ -915,6 +993,13 @@ const gear = [
         "label": "White",
         "priceText": "$79.00"
       }
+    ],
+    "code": "G01",
+    "tags": [
+      "Wireless Mouse",
+      "Symmetric",
+      "Omron Optical",
+      "4K/8K"
     ]
   },
   {
@@ -955,6 +1040,13 @@ const gear = [
         "label": "Dark Frost",
         "priceText": "$99.00"
       }
+    ],
+    "code": "G72",
+    "tags": [
+      "Wired Mouse",
+      "8K Polling",
+      "PAW3950",
+      "Lightweight"
     ]
   },
   {
@@ -1031,6 +1123,13 @@ const gear = [
         "label": "Pink and Blue (Solid sides)",
         "priceText": "$179.00"
       }
+    ],
+    "code": "G91",
+    "tags": [
+      "Wireless Mouse",
+      "Magnesium",
+      "~39 g",
+      "PAW3950"
     ]
   },
   {
@@ -1049,7 +1148,14 @@ const gear = [
     "images": [
       "/assets/mice/aus-ninjutso-snappyfire-8k/01.jpg"
     ],
-    "desc": "The 8K receiver dongle for the Ninjutso Sora V2, with a USB-A to USB-C cable in the box. Not compatible with the Vaxee × Ninjutso Sora 4K."
+    "desc": "The 8K receiver dongle for the Ninjutso Sora V2, with a USB-A to USB-C cable in the box. Not compatible with the Vaxee × Ninjutso Sora 4K.",
+    "code": "G27",
+    "tags": [
+      "8K Dongle",
+      "Accessory",
+      "USB-C",
+      "Sora V2"
+    ]
   },
   {
     "id": "aus-pulsar-x2-crazylight",
@@ -1069,7 +1175,14 @@ const gear = [
       "/assets/mice/aus-pulsar-x2-crazylight/02.jpg",
       "/assets/mice/aus-pulsar-x2-crazylight/03.jpg"
     ],
-    "desc": "Pulsar's ~35 g mini symmetric mouse: XS-1 sensor (32,000 DPI), 8K polling, 100-million-click optical switches, dot skates and the 8K dongle included."
+    "desc": "Pulsar's ~35 g mini symmetric mouse: XS-1 sensor (32,000 DPI), 8K polling, 100-million-click optical switches, dot skates and the 8K dongle included.",
+    "code": "G11",
+    "tags": [
+      "Wireless Mouse",
+      "~35 g",
+      "Mini Symmetric",
+      "8K Polling"
+    ]
   },
   {
     "id": "aus-wlmouse-beast-x-mini-pro",
@@ -1157,6 +1270,13 @@ const gear = [
         "label": "Red and Black (Solid sides)",
         "priceText": "$165.00"
       }
+    ],
+    "code": "G30",
+    "tags": [
+      "Wireless Mouse",
+      "Magnesium",
+      "~34 g",
+      "PAW3950"
     ]
   },
   {
@@ -1177,7 +1297,14 @@ const gear = [
       "/assets/mice/aus-logitech-g-pro-x2-superstrike/02.jpg",
       "/assets/mice/aus-logitech-g-pro-x2-superstrike/03.jpg"
     ],
-    "desc": "Logitech's SUPERSTRIKE haptic inductive trigger system, HERO 2 sensor up to 44,000 DPI, LIGHTSPEED wireless and 60–90 hours of battery in the G Pro shape."
+    "desc": "Logitech's SUPERSTRIKE haptic inductive trigger system, HERO 2 sensor up to 44,000 DPI, LIGHTSPEED wireless and 60–90 hours of battery in the G Pro shape.",
+    "code": "G40",
+    "tags": [
+      "Wireless Mouse",
+      "Lightspeed",
+      "HERO 2",
+      "Haptic Clicks"
+    ]
   },
   {
     "id": "aus-finalmouse-slx-achilles",
@@ -1211,9 +1338,15 @@ const gear = [
         "label": "Son of Thetis",
         "priceText": "$198.00"
       }
+    ],
+    "code": "G39",
+    "tags": [
+      "Pre-order",
+      "Wireless Mouse",
+      "Carbon-Fibre",
+      "Rapid Trigger"
     ]
-  }
-,
+  },
   {
     "id": "kb-katina-tkl-spinel-purple",
     "category": "gear",
@@ -1253,7 +1386,14 @@ const gear = [
       "/assets/keyboards/kb-katina-tkl-spinel-purple/03.jpg"
     ],
     "desc": "Katina TKL in Spinel Purple, a tenkeyless custom keyboard paired with GMK keycaps. The set shows the full board, close-ups of the case, rear weight and USB-C port, and the purple finish under different lighting.",
-    "summary": "A Katina TKL in Spinel Purple with a GMK keycap set — an 18-photo set covering the board from every angle."
+    "summary": "A Katina TKL in Spinel Purple with a GMK keycap set — an 18-photo set covering the board from every angle.",
+    "code": "G65",
+    "tags": [
+      "Mechanical Keyboard",
+      "TKL",
+      "GMK",
+      "Spinel Purple"
+    ]
   },
   {
     "id": "kb-pikaku-tofu65",
@@ -1288,7 +1428,14 @@ const gear = [
       "/assets/keyboards/kb-pikaku-tofu65/09.jpg"
     ],
     "desc": "PIKAKU and TOFU65 no-foam builds photographed together and individually: a white and grey PIKAKU board, and a TOFU65 with bright yellow keycaps. The set covers front and rear views, keycap close-ups and the PIKAKU packaging.",
-    "summary": "PIKAKU and TOFU65 side by side — two no-foam compact builds shown in white/grey and bright yellow."
+    "summary": "PIKAKU and TOFU65 side by side — two no-foam compact builds shown in white/grey and bright yellow.",
+    "code": "G85",
+    "tags": [
+      "Mechanical Keyboard",
+      "No-Foam",
+      "Custom Build",
+      "White / Yellow"
+    ]
   },
   {
     "id": "kb-gks-tech-80-tkl",
@@ -1324,7 +1471,14 @@ const gear = [
       "/assets/keyboards/kb-gks-tech-80-tkl/05.jpg"
     ],
     "desc": "GKS Tech-80 TKL, a tribute-to-classics tenkeyless keyboard with a multicolour retro keycap set. Photos include the board on a desk, keycap and badge close-ups, the engraved GKS weight, the braided cable and the branded carry case.",
-    "summary": "The GKS Tech-80 TKL with a multicolour retro keycap set, shown with its weight, cable and carry case."
+    "summary": "The GKS Tech-80 TKL with a multicolour retro keycap set, shown with its weight, cable and carry case.",
+    "code": "G77",
+    "tags": [
+      "Mechanical Keyboard",
+      "TKL",
+      "Retro Keycaps",
+      "GKS"
+    ]
   },
   {
     "id": "kb-eave65",
@@ -1351,7 +1505,14 @@ const gear = [
       "/assets/keyboards/kb-eave65/04.jpg"
     ],
     "desc": "A compact eave65 build with rose-pink keycaps, red switches and a clear case, photographed on its box and with the keycaps pulled to show the switch plate.",
-    "summary": "An eave65 build in rose-pink keycaps with red switches and a clear case."
+    "summary": "An eave65 build in rose-pink keycaps with red switches and a clear case.",
+    "code": "G71",
+    "tags": [
+      "Mechanical Keyboard",
+      "65%",
+      "Rose Pink",
+      "Clear Case"
+    ]
   },
   {
     "id": "kb-jiayu-75-rainbow-nation",
@@ -1392,7 +1553,14 @@ const gear = [
       "/assets/keyboards/kb-jiayu-75-rainbow-nation/01.jpg"
     ],
     "desc": "Jiayu 75 in white with a Beige Rainbow Nation pastel keycap set. The set includes front and top views, keycap close-ups, the box, the Tutor LXXY underside and the board with the switches exposed.",
-    "summary": "A white Jiayu 75 with a Beige Rainbow Nation pastel keycap set, shown with its switches exposed."
+    "summary": "A white Jiayu 75 with a Beige Rainbow Nation pastel keycap set, shown with its switches exposed.",
+    "code": "G83",
+    "tags": [
+      "Mechanical Keyboard",
+      "75%",
+      "Rainbow Nation",
+      "White"
+    ]
   }
 ];
 

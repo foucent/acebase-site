@@ -32,7 +32,6 @@
         </button>
         <a href="/" class="flex items-center gap-2.5 group min-w-0">
           <span class="font-serif-brand text-xl sm:text-2xl font-bold tracking-tight text-zinc-900">{{ site.brand }}</span>
-          <span class="hidden xl:inline-block text-[11px] font-semibold tracking-wide text-zinc-600 bg-zinc-100 border border-zinc-200/80 px-2.5 py-0.5 rounded-full truncate">{{ site.badge }}</span>
         </a>
       </div>
 
@@ -42,7 +41,6 @@
         <a href="/{{ cat.slug }}/" class="nav-link{% if page.url == '/' + cat.slug + '/' %} is-active{% endif %}">{{ cat.label }}</a>
         {% endfor %}
         <a href="/guides/" class="nav-link{% if '/guides/' in page.url %} is-active{% endif %}">Guides</a>
-        <a href="/order/" class="nav-link{% if page.url == '/order/' %} is-active{% endif %}">Order</a>
       </nav>
 
       <div class="hidden md:flex items-center gap-2">
@@ -84,7 +82,6 @@
         <a href="/{{ cat.slug }}/" class="ab-drawer__link{% if page.url == '/' + cat.slug + '/' %} is-active{% endif %}">{{ cat.label }}</a>
         {% endfor %}
         <a href="/guides/" class="ab-drawer__link{% if '/guides/' in page.url %} is-active{% endif %}">Guides</a>
-        <a href="/order/" class="ab-drawer__link{% if page.url == '/order/' %} is-active{% endif %}">Order</a>
       </nav>
       <div class="p-4 border-t border-[#e4e4e7]">
         <button type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 text-white text-sm font-semibold px-4 py-3 hover:bg-zinc-700 transition-colors ab-crisp-open" data-crisp-msg="Hello, I'd like to chat about an item.">Online Chat</button>
@@ -98,11 +95,11 @@
 
   <footer class="border-t border-[#e4e4e7] bg-white py-10 px-4 text-center mt-16">
     <p class="font-serif-brand text-base font-bold text-zinc-900 mb-1.5">{{ site.brand }}</p>
-    <p class="text-xs text-zinc-500 leading-relaxed">{{ site.shortSlogan }} &copy; {{ site.year }} {{ site.domain }}</p>
+    <p class="text-xs text-zinc-500 leading-relaxed">&copy; {{ site.year }} {{ site.domain }}</p>
   </footer>
 
-  {% if page.url == "/" or page.url == "/services/" or page.url == "/gear/" %}
-  <div id="gearModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6">
+  {% if page.url == "/" or page.url == "/digital/" or page.url == "/gear/" %}
+  <div id="gearModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6{% if page.url == '/gear/' %} ab-lightbox{% endif %}">
     <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#e4e4e7] grid grid-cols-1 md:grid-cols-12 max-h-[92vh] md:h-[86vh] md:max-h-[760px]">
       <button type="button" id="closeGearBtn" aria-label="Close" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-zinc-900/75 hover:bg-zinc-900 text-white flex items-center justify-center transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -120,7 +117,7 @@
       <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto bg-white min-h-0">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="gmCategory" class="inline-block text-xs font-semibold tracking-wide bg-zinc-900 text-white px-3 py-1 rounded-full">Services</span>
+            <span id="gmCategory" class="inline-block text-xs font-semibold tracking-wide bg-zinc-900 text-white px-3 py-1 rounded-full">Digital</span>
           </div>
           <h2 id="gmTitle" class="font-serif-brand text-2xl sm:text-[26px] font-bold text-zinc-900 leading-snug mt-4">Product</h2>
           <p id="gmNote" class="text-sm text-zinc-600 leading-relaxed mt-3.5">Reference price only. Contact us by chat or email to confirm availability and the final total.</p>

@@ -110,7 +110,7 @@
           return;
         }
         results.innerHTML = matches.map(function (item) {
-          var category = ({ services: "Services", gear: "Gear" })[item.category] || "Gear";
+          var category = ({ digital: "Digital", gear: "Gear" })[item.category] || "Gear";
           var img = item.image ? '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async">' : "";
           return (
             '<a class="ab-site-search-item" href="/?item=' + encodeURIComponent(item.id) + '">' +
@@ -202,7 +202,7 @@
     var active = null;
     var labels = {
       keyboard: "Keyboards", monitor: "Monitors", headset: "Headsets", chair: "Chairs",
-      services: "Services", gear: "Gear", giftcards: "Gift-cards",
+      digital: "Digital", gear: "Gear", giftcards: "Gift-cards",
       wallpapers: "Wallpapers"
     };
     var activeSpec = null;
@@ -278,6 +278,7 @@
       var item = byId.get(id);
       if (!item) return;
       active = item;
+      modal.classList.toggle("ab-lightbox", item.category === "gear");
       startGallery(item);
       el.image.alt = item.alt;
       el.category.textContent = labels[item.category] || item.category;
@@ -289,7 +290,7 @@
       }
       el.quote.innerHTML = '<span>Online Chat</span><span aria-hidden="true">&rarr;</span>';
       buildSpecs(item);
-      if (el.specs) el.specs.classList.toggle("ab-specs-expanded", item.category === "services");
+      if (el.specs) el.specs.classList.toggle("ab-specs-expanded", item.category === "digital");
       if (el.email) el.email.classList.toggle("hidden", !!item.downloadUrl);
       if (item.downloadUrl) {
         el.note.textContent = "A free pack of Delta Force fan-art wallpapers. Download the ZIP and use it on any screen.";
