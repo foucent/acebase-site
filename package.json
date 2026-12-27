@@ -1,12 +1,14 @@
 {
   "name": "acebase.cc",
   "version": "1.0.0",
-  "description": "AceBase rebuilt on the lookbook frame \u2014 Eleventy + Tailwind masonry catalogue, category filters and live-chat quotes.",
+  "description": "AceBase rebuilt on the lookbook frame — Eleventy + Tailwind masonry catalogue, category filters and live-chat quotes.",
   "main": "index.js",
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve --port=8082",
-    "clean": "rm -rf _site"
+    "clean": "rm -rf _site",
+    "server": "node --env-file-if-exists=server/.env server/index.mjs",
+    "server:dev": "node --env-file-if-exists=server/.env server/index.mjs"
   },
   "keywords": [],
   "author": "",
@@ -14,5 +16,8 @@
   "type": "module",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
   }
 }

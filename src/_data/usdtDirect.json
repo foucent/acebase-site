@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "apiBase": "",
+  "network": "TRON_TRC20",
+  "networkLabel": "TRON (TRC20)",
+  "usdtContract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+  "pollIntervalMs": 5000
+}

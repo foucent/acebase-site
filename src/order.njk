@@ -1,0 +1,88 @@
+---
+layout: layouts/base.njk
+title: "Order Status | AceBase"
+description: "Track an AceBase USDT (TRC20) order, view payment status and reopen the payment page."
+eleventyExcludeFromCollections: true
+permalink: "/order/"
+---
+
+<section class="max-w-[920px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-16">
+  <div id="orderLookup" class="ab-pay-card">
+    <p class="ab-pay-eyebrow">Order lookup</p>
+    <h1 class="font-serif-brand text-3xl sm:text-4xl font-bold text-zinc-900 mt-1 leading-tight">Order status</h1>
+    <p class="mt-2 text-sm text-zinc-500 leading-relaxed">Enter an order number or Payment ID to check the latest USDT (TRC20) payment status. You can leave the payment page and come back to this link at any time.</p>
+    <form id="orderLookupForm" class="mt-5 flex flex-col sm:flex-row gap-2.5" role="search">
+      <input id="orderLookupInput" type="text" autocomplete="off" placeholder="Order number or Payment ID" aria-label="Order number or Payment ID" class="h-11 flex-1 rounded-xl border border-[#e4e4e7] bg-white px-4 text-sm text-zinc-900 outline-none focus:border-zinc-900">
+      <button type="submit" class="ab-pay-btn ab-pay-btn--primary h-11">View order</button>
+    </form>
+  </div>
+
+  <div id="orderError" class="hidden mt-5 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700" role="alert"></div>
+  <p id="orderLoading" class="hidden py-12 text-center text-sm text-zinc-500">Loading order…</p>
+
+  <div id="orderContent" class="hidden mt-6">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">Order details</p>
+        <h2 id="orderHeading" class="font-serif-brand text-2xl sm:text-3xl font-bold text-zinc-900 mt-1 leading-tight">Order</h2>
+      </div>
+      <div id="orderStatus" class="ab-pay-status" data-status="waiting_for_payment">
+        <span class="ab-pay-status__dot" aria-hidden="true"></span>
+        <span id="orderStatusLabel">Waiting for payment</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="ab-pay-card">
+          <dl class="ab-pay-dl">
+            <div><dt>Payment ID</dt><dd id="orderPaymentId">—</dd></div>
+            <div><dt>Order ID</dt><dd id="orderId" class="font-mono text-[11px]">—</dd></div>
+            <div><dt>Product</dt><dd id="orderProduct">—</dd></div>
+            <div><dt>Package</dt><dd id="orderSpec">—</dd></div>
+            <div><dt>Order amount</dt><dd id="orderBaseAmount">—</dd></div>
+            <div class="ab-pay-dl__due"><dt>Amount due</dt><dd><strong id="orderAmountUsdt">—</strong> <span>USDT</span></dd></div>
+            <div><dt>Network</dt><dd>TRON (TRC20)</dd></div>
+            <div><dt>Created</dt><dd id="orderCreated">—</dd></div>
+            <div><dt>Expires</dt><dd id="orderExpires">—</dd></div>
+            <div><dt>Paid</dt><dd id="orderPaid">—</dd></div>
+          </dl>
+          <p id="orderMessage" class="mt-4 text-xs leading-relaxed text-zinc-500"></p>
+        </div>
+
+        <div class="ab-pay-card">
+          <p class="ab-pay-eyebrow">Payment progress</p>
+          <div id="orderSteps" class="ab-pay-steps" aria-label="Payment progress">
+            <div class="ab-pay-step" data-step="waiting_for_payment"><span class="ab-pay-step__dot"></span><span>Waiting for payment</span></div>
+            <div class="ab-pay-step" data-step="payment_detected"><span class="ab-pay-step__dot"></span><span>Payment detected</span></div>
+            <div class="ab-pay-step" data-step="confirming"><span class="ab-pay-step__dot"></span><span>Confirming</span></div>
+            <div class="ab-pay-step" data-step="payment_successful"><span class="ab-pay-step__dot"></span><span>Payment successful</span></div>
+          </div>
+          <div id="orderTxInfo" class="hidden mt-3 rounded-xl border border-[#e4e4e7] bg-[#fafafa] p-3 text-xs text-zinc-600">
+            <p>Transaction: <a id="orderTxLink" href="#" target="_blank" rel="noopener noreferrer" class="font-mono underline underline-offset-2 break-all"></a></p>
+            <p id="orderConfirmations" class="mt-1"></p>
+            <p id="orderReceived" class="mt-1"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-5">
+        <div class="ab-pay-card">
+          <p class="ab-pay-eyebrow">What next?</p>
+          <p id="orderNext" class="mt-1 text-xs leading-relaxed text-zinc-500"></p>
+          <div class="mt-4 grid gap-2.5">
+            <a id="orderPayLink" href="/pay/" class="ab-pay-btn ab-pay-btn--primary hidden">Open payment page</a>
+            <button id="orderCheckBtn" type="button" class="ab-pay-btn">Check Payment</button>
+            <a href="/digital/" class="ab-pay-btn">Back to Digital</a>
+          </div>
+        </div>
+        <div class="ab-pay-card">
+          <p class="ab-pay-eyebrow">Receiving address</p>
+          <p id="orderAddress" class="mt-1 font-mono text-[11px] text-zinc-700 break-all">—</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/js/usdt-order.js" defer></script>

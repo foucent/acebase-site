@@ -1061,3 +1061,287 @@ body {
   align-items: center;
   gap: 6px;
 }
+
+/* ---------- USDT payment button (digital products) ---------- */
+
+.ab-gb-category .ab-usdt-btn {
+  border-color: #18181b !important;
+  background: #18181b !important;
+  color: #ffffff !important;
+}
+
+.ab-gb-category .ab-usdt-btn:hover {
+  border-color: #3f3f46 !important;
+  background: #3f3f46 !important;
+  color: #ffffff !important;
+}
+
+
+/* ---------- Direct USDT (TRC20) checkout pages ---------- */
+
+.ab-pay-card {
+  padding: 20px;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.ab-pay-eyebrow {
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ab-pay-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3f3f46;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ab-pay-status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #a1a1aa;
+}
+
+.ab-pay-status[data-status="waiting_for_payment"] .ab-pay-status__dot { background: #f59e0b; }
+.ab-pay-status[data-status="payment_detected"] .ab-pay-status__dot,
+.ab-pay-status[data-status="confirming"] .ab-pay-status__dot { background: #2563eb; }
+.ab-pay-status[data-status="payment_successful"] { border-color: #86efac; background: #f0fdf4; color: #166534; }
+.ab-pay-status[data-status="payment_successful"] .ab-pay-status__dot { background: #16a34a; }
+.ab-pay-status[data-status="payment_expired"],
+.ab-pay-status[data-status="underpaid"],
+.ab-pay-status[data-status="overpaid"] { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+.ab-pay-status[data-status="payment_expired"] .ab-pay-status__dot,
+.ab-pay-status[data-status="underpaid"] .ab-pay-status__dot,
+.ab-pay-status[data-status="overpaid"] .ab-pay-status__dot { background: #dc2626; }
+
+.ab-pay-dl {
+  display: grid;
+  gap: 9px;
+  margin: 14px 0 0;
+}
+
+.ab-pay-dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f4f4f5;
+}
+
+.ab-pay-dl > div:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.ab-pay-dl dt {
+  flex: 0 0 auto;
+  color: #71717a;
+  font-size: 12px;
+}
+
+.ab-pay-dl dd {
+  margin: 0;
+  min-width: 0;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+.ab-pay-dl__due dd strong {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ab-pay-dl__due dd span {
+  color: #71717a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ab-pay-warning {
+  margin-top: 14px;
+  padding: 11px 12px;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.ab-pay-address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.ab-pay-address code {
+  min-width: 0;
+  color: #18181b;
+  font-size: 11.5px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.ab-pay-countdown {
+  margin: 3px 0 0;
+  color: #18181b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ab-pay-steps {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.ab-pay-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid #f0f0f1;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #a1a1aa;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ab-pay-step__dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border: 2px solid #d4d4d8;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.ab-pay-step.is-done { color: #3f3f46; border-color: #e4e4e7; background: #ffffff; }
+.ab-pay-step.is-done .ab-pay-step__dot { border-color: #18181b; background: #18181b; }
+.ab-pay-step.is-current { color: #18181b; border-color: #18181b; background: #ffffff; font-weight: 600; }
+.ab-pay-step.is-current .ab-pay-step__dot { border-color: #18181b; background: #ffffff; box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08); }
+.ab-pay-step.is-error { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+.ab-pay-step.is-error .ab-pay-step__dot { border-color: #dc2626; background: #dc2626; }
+
+.ab-pay-qr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(240px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 12px auto 0;
+  padding: 10px;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.ab-pay-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ab-pay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #18181b;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.ab-pay-btn:hover:not(:disabled) {
+  border-color: #18181b;
+}
+
+.ab-pay-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ab-pay-btn--primary {
+  border-color: #18181b;
+  background: #18181b;
+  color: #ffffff;
+}
+
+.ab-pay-btn--primary:hover:not(:disabled) {
+  border-color: #3f3f46;
+  background: #3f3f46;
+  color: #ffffff;
+}
+
+.ab-pay-btn--small {
+  min-height: 32px;
+  padding: 6px 11px;
+  font-size: 10px;
+}
+
+@media (max-width: 640px) {
+  .ab-pay-card { padding: 15px; border-radius: 12px; }
+  .ab-pay-address { align-items: stretch; flex-direction: column; }
+  .ab-pay-address .ab-pay-btn { width: 100%; }
+  .ab-pay-dl > div { gap: 10px; }
+}
+
+/* Toast messages (admin actions + direct checkout errors) */
+.admin-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 10000060;
+  max-width: min(380px, calc(100vw - 36px));
+  padding: 12px 15px;
+  border: 1px solid #2a2a2e;
+  border-radius: 12px;
+  background: #18181b;
+  color: #ffffff;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+}

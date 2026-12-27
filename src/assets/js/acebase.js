@@ -21,6 +21,13 @@
   } catch (e) {
     siteMeta = {};
   }
+  var usdtDirectConfig = {};
+  try {
+    var usdtDirectEl = document.getElementById("usdt-direct-config");
+    usdtDirectConfig = usdtDirectEl ? JSON.parse(usdtDirectEl.textContent) : {};
+  } catch (e) {
+    usdtDirectConfig = {};
+  }
   var byId = new Map(gear.map(function (item) { return [item.id, item]; }));
 
   function pick(list) {
@@ -56,6 +63,63 @@
     var price = item.category === "gear" ? "" : (spec ? spec.priceText : (item.price || ""));
     return "Hello, I'd like to inquire about: " + name +
       (price ? " (Price: " + price + ")" : "") + ".";
+  }
+
+  /* ---------- direct USDT (TRC20) orders ---------- */
+
+  function showStoreToast(message) {
+    var toast = document.createElement("div");
+    toast.className = "admin-toast";
+    toast.setAttribute("role", "status");
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(function () { toast.remove(); }, 5200);
+  }
+
+  function directApiBase() {
+    var base = String((usdtDirectConfig && usdtDirectConfig.apiBase) || "").replace(/\/+$/, "");
+    if (base) return base;
+    var host = window.location.hostname || "";
+    var isLocal = host === "localhost" || host === "127.0.0.1" || /^192\.168\./.test(host) || /^10\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+    if (isLocal && window.location.port !== "8787") {
+      return window.location.protocol + "//" + host + ":8787";
+    }
+    return "";
+  }
+
+  async function createDirectOrder(item, spec, btn) {
+    if (!item || !spec) return;
+    if (!usdtDirectConfig || usdtDirectConfig.enabled === false) {
+      showStoreToast("Direct USDT payment is not enabled on this site.");
+      return;
+    }
+    if (btn && btn.disabled) return;
+    var oldHtml = btn ? btn.innerHTML : "";
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Creating order…";
+    }
+    try {
+      var res = await fetch(directApiBase() + "/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId: item.id, specLabel: spec.label || spec.name })
+      });
+      var data = {};
+      try { data = await res.json(); } catch (e) {}
+      if (!res.ok || !data.order || !data.order.id) {
+        throw new Error((data && data.error) || "Could not create the order.");
+      }
+      window.location.href = "/pay/?order=" + encodeURIComponent(data.order.id);
+    } catch (err) {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+      }
+      var msg = err && err.message ? err.message : "please try again.";
+      if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) msg = "Payment server is not reachable. Start the backend with npm run server or try again later.";
+      showStoreToast("USDT checkout unavailable: " + msg);
+    }
   }
 
   /* ---------- site-wide product search ---------- */
@@ -176,6 +240,23 @@
       }
       card.setAttribute("data-selected-spec", row.getAttribute("data-spec-index") || "0");
     });
+
+    grid.addEventListener("click", function (event) {
+      var btn = event.target.closest ? event.target.closest("[data-usdt-direct]") : null;
+      if (!btn) return;
+      event.preventDefault();
+      event.stopPropagation();
+      var item = byId.get(btn.getAttribute("data-id") || "");
+      if (!item) return;
+      var card = btn.closest("[data-gear-id]");
+      var spec = null;
+      if (item.specs && item.specs.length) {
+        var idx = card ? parseInt(card.getAttribute("data-selected-spec") || "0", 10) : 0;
+        if (isNaN(idx) || idx < 0 || idx >= item.specs.length) idx = 0;
+        spec = item.specs[idx];
+      }
+      createDirectOrder(item, spec, btn);
+    });
   }
 
   /* ---------- quick view ---------- */
@@ -187,6 +268,7 @@
       category: document.getElementById("gmCategory"),
       title: document.getElementById("gmTitle"),
       quote: document.getElementById("gmQuote"),
+      usdtDirect: document.getElementById("gmUsdtDirect"),
       email: document.getElementById("gmEmail"),
       note: document.getElementById("gmNote"),
       detail: document.getElementById("gmDetail"),
@@ -278,6 +360,7 @@
       var item = byId.get(id);
       if (!item) return;
       active = item;
+      var canUsdtDirect = item.category === "digital" && !item.downloadUrl && item.specs && item.specs.length && !!(usdtDirectConfig && usdtDirectConfig.enabled);
       modal.classList.toggle("ab-lightbox", item.category === "gear");
       startGallery(item);
       el.image.alt = item.alt;
@@ -289,6 +372,9 @@
         el.updated.textContent = "Updated: " + (item.updated || siteMeta.pricesUpdated || "");
       }
       el.quote.innerHTML = '<span>Online Chat</span><span aria-hidden="true">&rarr;</span>';
+      if (el.usdtDirect) {
+        el.usdtDirect.classList.toggle("hidden", !canUsdtDirect);
+      }
       buildSpecs(item);
       if (el.specs) el.specs.classList.toggle("ab-specs-expanded", item.category === "digital");
       if (el.email) el.email.classList.toggle("hidden", !!item.downloadUrl);
@@ -378,6 +464,13 @@
       }
       chat(quoteMessage(active, activeSpec));
     });
+
+    if (el.usdtDirect) {
+      el.usdtDirect.addEventListener("click", function () {
+        if (!active || active.downloadUrl) return;
+        createDirectOrder(active, activeSpec, el.usdtDirect);
+      });
+    }
 
     if (el.email) {
       el.email.addEventListener("click", function () {

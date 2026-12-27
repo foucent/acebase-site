@@ -7,7 +7,7 @@ pagination:
 permalink: "{{ item.detailUrl }}"
 eleventyComputed:
   title: "{{ item.name }} — Reference Price | AceBase"
-  description: "{{ item.summary }} Reference price and specifications; no online checkout. Contact us in online chat to confirm a purchase."
+  description: "{{ item.summary }} Reference price and specifications. Digital products can be paid directly with USDT (TRC20); contact us in online chat for other items."
 ---
 {% set firstSpec = item.specs[0] if item.specs and item.specs.length else null %}
 {% set displayPrice = firstSpec.priceText if firstSpec else item.price %}
@@ -64,6 +64,6 @@ eleventyComputed:
         Email Inquiry
       </button>
     </div>
-    <p class="mt-3 text-xs text-zinc-500 leading-relaxed max-w-xl">No online checkout. Contact us by Crisp chat or email with this item and reference price prefilled; final availability and total are confirmed before offline bank-transfer settlement.</p>
+    <p class="mt-3 text-xs text-zinc-500 leading-relaxed max-w-xl">Digital products can be paid directly with USDT (TRC20) from the Digital page. For other items, contact us by Crisp chat or email with this item and reference price prefilled; final availability and total are confirmed before offline bank-transfer settlement.</p>
   </div>
 </article>

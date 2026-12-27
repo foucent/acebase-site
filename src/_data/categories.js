@@ -2,7 +2,7 @@ export default [
   {
     "slug": "digital",
     "label": "Digital",
-    "count": 8
+    "count": 33
   },
   {
     "slug": "gear",

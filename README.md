@@ -130,3 +130,65 @@ else on the shelf keeps the chat-quote flow.
   the site must be served from a domain root — a custom domain, or a
   `<user>.github.io` repository. A project page (`/<repo>/`) needs Eleventy's
   `--pathprefix` and the `url` filter applied to every asset/link first.
+
+## Direct USDT (TRON TRC20) checkout — primary payment flow
+
+The primary checkout is now a direct wallet payment: the customer chooses **Pay with USDT** on a digital product, the server creates an order with a unique exact USDT amount, and the customer pays to AceBase's own TRC20 wallet.
+
+### Architecture
+
+- **Static site** (Eleventy → GitHub Pages): `/pay/` payment page, `/order/` order status/lookup page, direct buttons on `/digital/` and the quick-view modal.
+- **API + database** (`server/`, Node 22+ using built-in `node:sqlite`): order creation, public order lookup, payment checks, unique amount allocation, TRON chain scanning and order status updates. The server can also serve `_site` on the same origin for local testing or single-origin deployment.
+- **TRON chain data**: TronGrid REST API (`/v1/accounts/{address}/transactions/trc20`, `/wallet/gettransactioninfobyid`, `/wallet/getnowblock`). Success is only recorded after the correct USDT contract, receiving address, exact amount, successful receipt and the required confirmation depth are all verified on-chain.
+- **Fulfilment hook:** when a payment becomes `payment_successful`, the server calls `FULFILLMENT_WEBHOOK_URL` (optional, with `FULFILLMENT_WEBHOOK_SECRET` HMAC header `X-Acebase-Signature`). Without a webhook the order is marked `manual_pending` for the existing fulfilment process.
+
+### Server environment (never commit real values)
+
+Copy `server/.env.example` to `server/.env`:
+
+```bash
+ACEBASE_USDT_TRC20_ADDRESS=T...          # required: public TRC20 receiving wallet only (never a private key/mnemonic)
+PORT=8787
+DATABASE_PATH=server/data/acebase.sqlite
+ORDER_TTL_SECONDS=1200                   # default 20 minutes
+CONFIRMATIONS_REQUIRED=19
+POLL_INTERVAL_MS=15000
+TRON_API_KEY=                             # optional TronGrid API key
+FULFILLMENT_WEBHOOK_URL=
+FULFILLMENT_WEBHOOK_SECRET=
+PUBLIC_BASE_URL=
+ACEBASE_ALLOWED_ORIGIN=*
+```
+
+Run locally:
+
+```bash
+npm run build
+npm run server        # serves _site + /api on http://localhost:8787
+```
+
+On GitHub Pages, set `src/_data/usdtDirect.json` `apiBase` to the deployed API origin (e.g. `https://api.acebase.cc`); keep it empty when the API serves the static site from the same origin. The public receiving address is returned by the API from the server environment — it is never hard-coded in frontend files.
+
+### Order / payment rules
+
+- Server-side price lookup from `src/_data/gear.js` (`productId` + `specLabel`); the client cannot set or change the amount.
+- Each order gets a unique 6-decimal amount: base price + a server-generated 0.000001–0.009999 USDT tail, enforced by a database UNIQUE constraint (if allocation fails, order creation returns 409 and does not create a conflicting order).
+- Statuses: `waiting_for_payment`, `payment_detected`, `confirming`, `payment_successful`, `payment_expired`, `underpaid`, `overpaid`.
+- Only USDT TRC20 contract `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t` is accepted; TRX and other tokens are ignored.
+- Each chain `txid` is recorded once; a transaction cannot pay multiple orders. Underpaid/overpaid/late payments are recorded for manual review and never auto-marked successful.
+- TronGrid outages keep existing statuses (no fake success); orders are rescanned by the background poller and on **Check Payment**.
+- Wallet buttons support TronLink / TokenPocket-compatible TRON wallets (`window.tronLink` / `window.tronWeb`); the page checks TRON Mainnet via the genesis block hash. No mnemonic or private key is ever requested or stored.
+
+### API
+
+- `POST /api/orders` `{ productId, specLabel }` → creates order (201) with `amount_usdt`, `payment_id`, `address`, `expires_at`, etc.
+- `GET /api/orders/:idOrPaymentId` → public order status.
+- `POST /api/orders/:id/check` → server re-scans TRON and returns updated order.
+- `POST /api/orders/:id/wallet` `{ address }` → optional payer-wallet hint (validated TRON address).
+- `GET /api/health` → readiness and configuration check.
+
+### Testing before production
+
+1. Fill `ACEBASE_USDT_TRC20_ADDRESS` with the real AceBase TRC20 wallet in the server environment, deploy the API, and set `apiBase` for the static site.
+2. Use a small real order, pay the exact amount from a test wallet, and confirm the page moves through Payment detected → Confirming → Payment successful and the fulfilment hook runs.
+3. Verify underpaid/overpaid/expired behavior with small real transfers; keep `CONFIRMATIONS_REQUIRED` at production depth (default 19).
