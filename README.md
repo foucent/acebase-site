@@ -169,6 +169,36 @@ npm run server        # serves _site + /api on http://localhost:8787
 
 On GitHub Pages, set `src/_data/usdtDirect.json` `apiBase` to the deployed API origin (e.g. `https://api.acebase.cc`); keep it empty when the API serves the static site from the same origin. The public receiving address is returned by the API from the server environment — it is never hard-coded in frontend files.
 
+### Production deployment (Cloudflare Workers + D1)
+
+Production runs the direct-USDT API as the Worker `acebase-usdt-api` in `worker/`:
+
+- **Static site:** GitHub Pages at `https://acebase.cc/`.
+- **API route:** Worker Route `acebase.cc/api/*` on the same domain (zone `acebase.cc`). Because it is same-origin, `src/_data/usdtDirect.json` keeps `apiBase` empty.
+- **Database:** D1 database `acebase-usdt` (binding `DB`), schema in `worker/migrations/0001_init.sql`.
+- **Scanning:** a Cron Trigger runs every minute, and open order pages also trigger a throttled background scan (every 15 seconds) while polling `/api/orders/:id`.
+- **Secret:** `ACEBASE_USDT_TRC20_ADDRESS` is stored as a Worker secret; never commit it or put a private key/mnemonic in any file.
+
+```bash
+# First-time login
+npx wrangler login
+
+# Apply / update the database schema (remote)
+npx wrangler d1 execute acebase-usdt --remote --file=worker/migrations/0001_init.sql -c worker/wrangler.jsonc
+
+# Set the public receiving address (stdin avoids shell history where possible)
+printf '%s' 'TYourPublicTronAddress' | npx wrangler secret put ACEBASE_USDT_TRC20_ADDRESS -c worker/wrangler.jsonc
+
+# Deploy the Worker and its route/cron
+npx wrangler deploy -c worker/wrangler.jsonc
+
+# Local Worker test (uses local D1 and worker/.dev.vars; see worker/.dev.vars.example)
+npx wrangler d1 execute acebase-usdt --local --file=worker/migrations/0001_init.sql -c worker/wrangler.jsonc
+npx wrangler dev -c worker/wrangler.jsonc --local --port 8790
+```
+
+The `database_id` in `worker/wrangler.jsonc` belongs to the `acebase-usdt` D1 database; create a new one with `npx wrangler d1 create acebase-usdt` only when setting up from scratch.
+
 ### Order / payment rules
 
 - Server-side price lookup from `src/_data/gear.js` (`productId` + `specLabel`); the client cannot set or change the amount.

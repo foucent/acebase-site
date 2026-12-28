@@ -1,0 +1,5 @@
+# Local-only testing values for `wrangler dev`. NEVER commit `.dev.vars`.
+ACEBASE_USDT_TRC20_ADDRESS=TYourTronTrc20ReceivingAddressHere
+# TRON_API_KEY=
+# FULFILLMENT_WEBHOOK_URL=
+# FULFILLMENT_WEBHOOK_SECRET=

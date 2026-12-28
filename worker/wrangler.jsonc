@@ -1,0 +1,31 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "acebase-usdt-api",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "acebase.cc/api/*",
+      "zone_name": "acebase.cc"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "acebase-usdt",
+      "database_id": "9d508b00-adb9-402f-94e5-25b218730cee",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+  "vars": {
+    "ORDER_TTL_SECONDS": "1200",
+    "CONFIRMATIONS_REQUIRED": "19",
+    "LATE_PAYMENT_LOOKBACK_MS": "86400000",
+    "PUBLIC_BASE_URL": "https://acebase.cc",
+    "ACEBASE_ALLOWED_ORIGIN": "*"
+  }
+}

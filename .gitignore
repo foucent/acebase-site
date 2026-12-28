@@ -4,3 +4,5 @@ _site/
 server/data/
 server/.env
 server/*.sqlite*
+worker/.dev.vars
+worker/.wrangler/
