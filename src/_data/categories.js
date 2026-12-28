@@ -1,12 +1,15 @@
-export default [
+import gear from "./gear.js";
+
+const categories = [
   {
-    "slug": "digital",
-    "label": "Digital",
-    "count": 33
-  },
-  {
-    "slug": "gear",
-    "label": "Gear",
-    "count": 24
+    slug: "store",
+    key: "digital",
+    label: "Store",
+    description: "Browse all AceBase products with direct USDT (TRC20) checkout."
   }
 ];
+
+export default categories.map((category) => ({
+  ...category,
+  count: gear.filter((item) => item.category === category.key).length
+}));

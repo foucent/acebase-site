@@ -222,6 +222,10 @@
     if (el.loading) el.loading.classList.remove("hidden");
     refreshOrder().then(function () {
       if (!state.order) return;
+      var track = document.getElementById("orderTrack");
+      if (track && track.scrollIntoView) {
+        window.setTimeout(function () { track.scrollIntoView({ block: "start" }); }, 120);
+      }
       state.pollTimer = window.setInterval(function () {
         if (document.hidden) return;
         refreshOrder();

@@ -1,87 +1,210 @@
 ---
 layout: layouts/base.njk
-title: "Order Status | AceBase"
-description: "Track an AceBase USDT (TRC20) order, view payment status and reopen the payment page."
+title: "How to pay with USDT (TRC20) | AceBase"
+description: "How to pay AceBase orders with USDT on TRON (TRC20): use a TRON wallet, review the exact amount, confirm the transfer and track your order."
 eleventyExcludeFromCollections: true
 permalink: "/order/"
 ---
 
-<section class="max-w-[920px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-16">
-  <div id="orderLookup" class="ab-pay-card">
-    <p class="ab-pay-eyebrow">Order lookup</p>
-    <h1 class="font-serif-brand text-3xl sm:text-4xl font-bold text-zinc-900 mt-1 leading-tight">Order status</h1>
-    <p class="mt-2 text-sm text-zinc-500 leading-relaxed">Enter an order number or Payment ID to check the latest USDT (TRC20) payment status. You can leave the payment page and come back to this link at any time.</p>
-    <form id="orderLookupForm" class="mt-5 flex flex-col sm:flex-row gap-2.5" role="search">
-      <input id="orderLookupInput" type="text" autocomplete="off" placeholder="Order number or Payment ID" aria-label="Order number or Payment ID" class="h-11 flex-1 rounded-xl border border-[#e4e4e7] bg-white px-4 text-sm text-zinc-900 outline-none focus:border-zinc-900">
-      <button type="submit" class="ab-pay-btn ab-pay-btn--primary h-11">View order</button>
-    </form>
-  </div>
+<section class="max-w-[1100px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-16">
+  <nav class="ab-crumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">·</span>
+    <span>How to pay</span>
+  </nav>
 
-  <div id="orderError" class="hidden mt-5 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700" role="alert"></div>
-  <p id="orderLoading" class="hidden py-12 text-center text-sm text-zinc-500">Loading order…</p>
+  <header class="ab-cat-hero ab-payguide__hero">
+    <p class="ab-eyebrow">Payment guide</p>
+    <h1 class="ab-cat-title">How to pay with USDT (TRC20)</h1>
+    <p class="ab-cat-lead">Choose a product, review the exact USDT amount, and confirm the payment on TRON. Digital delivery follows once the transaction is confirmed on-chain.</p>
+    <div class="ab-cat-meta">
+      <span class="ab-pill">TRON · TRC20 · USDT only</span>
+      <a class="ab-ghost-btn" href="/store/">Browse products &rarr;</a>
+    </div>
+  </header>
 
-  <div id="orderContent" class="hidden mt-6">
-    <div class="flex flex-wrap items-start justify-between gap-4">
+  <section id="orderTrack" class="ab-pay-card ab-order-track">
+    <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
-        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">Order details</p>
-        <h2 id="orderHeading" class="font-serif-brand text-2xl sm:text-3xl font-bold text-zinc-900 mt-1 leading-tight">Order</h2>
-      </div>
-      <div id="orderStatus" class="ab-pay-status" data-status="waiting_for_payment">
-        <span class="ab-pay-status__dot" aria-hidden="true"></span>
-        <span id="orderStatusLabel">Waiting for payment</span>
+        <p class="ab-pay-eyebrow">Already paid?</p>
+        <h2 class="ab-payguide__h2">Track an order</h2>
+        <p class="ab-payguide__muted">Enter an order number or Payment ID to see the latest USDT (TRC20) status. You can leave the payment page and come back at any time.</p>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
-      <div class="lg:col-span-7 space-y-5">
-        <div class="ab-pay-card">
-          <dl class="ab-pay-dl">
-            <div><dt>Payment ID</dt><dd id="orderPaymentId">—</dd></div>
-            <div><dt>Order ID</dt><dd id="orderId" class="font-mono text-[11px]">—</dd></div>
-            <div><dt>Product</dt><dd id="orderProduct">—</dd></div>
-            <div><dt>Package</dt><dd id="orderSpec">—</dd></div>
-            <div><dt>Order amount</dt><dd id="orderBaseAmount">—</dd></div>
-            <div class="ab-pay-dl__due"><dt>Amount due</dt><dd><strong id="orderAmountUsdt">—</strong> <span>USDT</span></dd></div>
-            <div><dt>Network</dt><dd>TRON (TRC20)</dd></div>
-            <div><dt>Created</dt><dd id="orderCreated">—</dd></div>
-            <div><dt>Expires</dt><dd id="orderExpires">—</dd></div>
-            <div><dt>Paid</dt><dd id="orderPaid">—</dd></div>
-          </dl>
-          <p id="orderMessage" class="mt-4 text-xs leading-relaxed text-zinc-500"></p>
-        </div>
+    <div id="orderLookup">
+      <form id="orderLookupForm" class="mt-4 flex flex-col sm:flex-row gap-2.5" role="search">
+        <input id="orderLookupInput" type="text" autocomplete="off" placeholder="Order number or Payment ID" aria-label="Order number or Payment ID" class="h-11 flex-1 rounded-xl border border-[#e4e4e7] bg-white px-4 text-sm text-zinc-900 outline-none focus:border-zinc-900">
+        <button type="submit" class="ab-pay-btn ab-pay-btn--primary h-11">View order</button>
+      </form>
+    </div>
 
-        <div class="ab-pay-card">
-          <p class="ab-pay-eyebrow">Payment progress</p>
-          <div id="orderSteps" class="ab-pay-steps" aria-label="Payment progress">
-            <div class="ab-pay-step" data-step="waiting_for_payment"><span class="ab-pay-step__dot"></span><span>Waiting for payment</span></div>
-            <div class="ab-pay-step" data-step="payment_detected"><span class="ab-pay-step__dot"></span><span>Payment detected</span></div>
-            <div class="ab-pay-step" data-step="confirming"><span class="ab-pay-step__dot"></span><span>Confirming</span></div>
-            <div class="ab-pay-step" data-step="payment_successful"><span class="ab-pay-step__dot"></span><span>Payment successful</span></div>
-          </div>
-          <div id="orderTxInfo" class="hidden mt-3 rounded-xl border border-[#e4e4e7] bg-[#fafafa] p-3 text-xs text-zinc-600">
-            <p>Transaction: <a id="orderTxLink" href="#" target="_blank" rel="noopener noreferrer" class="font-mono underline underline-offset-2 break-all"></a></p>
-            <p id="orderConfirmations" class="mt-1"></p>
-            <p id="orderReceived" class="mt-1"></p>
-          </div>
+    <div id="orderError" class="hidden mt-4 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700" role="alert"></div>
+    <p id="orderLoading" class="hidden py-8 text-center text-sm text-zinc-500">Loading order…</p>
+
+    <div id="orderContent" class="hidden mt-5">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">Order details</p>
+          <h2 id="orderHeading" class="font-serif-brand text-2xl sm:text-3xl font-bold text-zinc-900 mt-1 leading-tight">Order</h2>
         </div>
+        <span id="orderStatus" class="ab-pay-status" data-status="waiting_for_payment">
+          <span class="ab-pay-status__dot" aria-hidden="true"></span>
+          <span id="orderStatusLabel">Waiting for payment</span>
+        </span>
       </div>
 
-      <div class="lg:col-span-5 space-y-5">
-        <div class="ab-pay-card">
-          <p class="ab-pay-eyebrow">What next?</p>
-          <p id="orderNext" class="mt-1 text-xs leading-relaxed text-zinc-500"></p>
-          <div class="mt-4 grid gap-2.5">
-            <a id="orderPayLink" href="/pay/" class="ab-pay-btn ab-pay-btn--primary hidden">Open payment page</a>
-            <button id="orderCheckBtn" type="button" class="ab-pay-btn">Check Payment</button>
-            <a href="/digital/" class="ab-pay-btn">Back to Digital</a>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="ab-pay-card">
+            <dl class="ab-pay-dl">
+              <div><dt>Payment ID</dt><dd id="orderPaymentId">—</dd></div>
+              <div><dt>Order ID</dt><dd id="orderId" class="font-mono text-[11px]">—</dd></div>
+              <div><dt>Product</dt><dd id="orderProduct">—</dd></div>
+              <div><dt>Package</dt><dd id="orderSpec">—</dd></div>
+              <div><dt>Order amount</dt><dd id="orderBaseAmount">—</dd></div>
+              <div class="ab-pay-dl__due"><dt>Amount due</dt><dd><strong id="orderAmountUsdt">—</strong> <span>USDT</span></dd></div>
+              <div><dt>Network</dt><dd>TRON (TRC20)</dd></div>
+              <div><dt>Created</dt><dd id="orderCreated">—</dd></div>
+              <div><dt>Expires</dt><dd id="orderExpires">—</dd></div>
+              <div><dt>Paid</dt><dd id="orderPaid">—</dd></div>
+            </dl>
+            <p id="orderMessage" class="mt-4 text-xs leading-relaxed text-zinc-500"></p>
+          </div>
+
+          <div class="ab-pay-card">
+            <p class="ab-pay-eyebrow">Payment progress</p>
+            <div id="orderSteps" class="ab-pay-steps" aria-label="Payment progress">
+              <div class="ab-pay-step" data-step="waiting_for_payment"><span class="ab-pay-step__dot"></span><span>Waiting for payment</span></div>
+              <div class="ab-pay-step" data-step="payment_detected"><span class="ab-pay-step__dot"></span><span>Payment detected</span></div>
+              <div class="ab-pay-step" data-step="confirming"><span class="ab-pay-step__dot"></span><span>Confirming</span></div>
+              <div class="ab-pay-step" data-step="payment_successful"><span class="ab-pay-step__dot"></span><span>Payment successful</span></div>
+            </div>
+            <div id="orderTxInfo" class="hidden mt-3 rounded-xl border border-[#e4e4e7] bg-[#fafafa] p-3 text-xs text-zinc-600">
+              <p>Transaction: <a id="orderTxLink" href="#" target="_blank" rel="noopener noreferrer" class="font-mono underline underline-offset-2 break-all"></a></p>
+              <p id="orderConfirmations" class="mt-1"></p>
+              <p id="orderReceived" class="mt-1"></p>
+            </div>
           </div>
         </div>
-        <div class="ab-pay-card">
-          <p class="ab-pay-eyebrow">Receiving address</p>
-          <p id="orderAddress" class="mt-1 font-mono text-[11px] text-zinc-700 break-all">—</p>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="ab-pay-card">
+            <p class="ab-pay-eyebrow">What next?</p>
+            <p id="orderNext" class="mt-1 text-xs leading-relaxed text-zinc-500"></p>
+            <div class="mt-4 grid gap-2.5">
+              <a id="orderPayLink" href="/pay/" class="ab-pay-btn ab-pay-btn--primary hidden">Open payment page</a>
+              <button id="orderCheckBtn" type="button" class="ab-pay-btn">Check Payment</button>
+              <a href="/store/" class="ab-pay-btn">Back to Store</a>
+            </div>
+          </div>
+          <div class="ab-pay-card">
+            <p class="ab-pay-eyebrow">Receiving address</p>
+            <p id="orderAddress" class="mt-1 font-mono text-[11px] text-zinc-700 break-all">—</p>
+          </div>
         </div>
       </div>
     </div>
+  </section>
+
+  <div class="ab-payguide__layout">
+    <div class="ab-payguide__main">
+      <ol class="ab-payguide__steps">
+        <li class="ab-payguide__step">
+          <span class="ab-payguide__num">01</span>
+          <div>
+            <h2 class="ab-payguide__h2">Use a TRON wallet</h2>
+            <p>Any wallet you control that holds USDT on TRC20 works — TronLink, TokenPocket, Trust Wallet, or a hardware wallet. Keep a little TRX or energy in it for the network fee. AceBase never asks for a seed phrase or private key.</p>
+          </div>
+        </li>
+        <li class="ab-payguide__step">
+          <span class="ab-payguide__num">02</span>
+          <div>
+            <h2 class="ab-payguide__h2">Review the order</h2>
+            <p>On the <a href="/store/">Store</a>, open a product, choose the package, and click <strong>Pay with USDT</strong>. The order page shows the exact USDT amount, a TRON (TRC20) receiving address, a QR code, and a 20-minute countdown. Check the region or server notes before you confirm.</p>
+          </div>
+        </li>
+        <li class="ab-payguide__step">
+          <span class="ab-payguide__num">03</span>
+          <div>
+            <h2 class="ab-payguide__h2">Confirm the payment</h2>
+            <p>Connect a compatible wallet and use <strong>Pay with Wallet</strong>, or scan the QR code / copy the address and send the exact amount from your wallet. The order updates after the transfer is detected and reaches the required confirmations; delivery follows once the payment is successful.</p>
+          </div>
+        </li>
+      </ol>
+
+      <section class="ab-pay-card">
+        <p class="ab-pay-eyebrow">Payment page</p>
+        <h2 class="ab-payguide__h2">What the payment page shows</h2>
+        <div class="ab-payguide__prose">
+          <ul>
+            <li><strong>Order number and Payment ID</strong> — keep them for tracking and support.</li>
+            <li><strong>Exact amount in USDT</strong> — includes a unique six-decimal tail so your transfer can be matched automatically.</li>
+            <li><strong>TRON (TRC20) address and QR</strong> — this is the only receiving address for the order.</li>
+            <li><strong>20-minute countdown</strong> — send before it expires; if a transfer arrives late, it is flagged for manual review.</li>
+            <li><strong>Connect Wallet / Pay with Wallet</strong> — prepares the USDT transfer in a TRON-compatible wallet.</li>
+            <li><strong>Copy Address and Check Payment</strong> — pay manually from any wallet, then refresh the status.</li>
+          </ul>
+        </div>
+        <div class="ab-pay-warning">
+          <strong>Send the exact amount on TRON (TRC20).</strong> Do not round the amount, and do not send TRX, ERC-20 USDT, or any other token/network. Only USDT on TRON is accepted, and on-chain transfers are irreversible.
+        </div>
+      </section>
+
+      <section class="ab-pay-card">
+        <p class="ab-pay-eyebrow">After payment</p>
+        <h2 class="ab-payguide__h2">Confirmation and delivery</h2>
+        <div class="ab-payguide__prose">
+          <p>After you broadcast the transfer, the order moves through these stages:</p>
+          <div class="ab-payguide__status-list">
+            <span><strong>Waiting for payment</strong> — order created; send the exact USDT amount.</span>
+            <span><strong>Payment detected</strong> — a matching transfer is on TRON and waiting for confirmations.</span>
+            <span><strong>Confirming</strong> — the transfer is being confirmed (19 blocks required).</span>
+            <span><strong>Payment successful</strong> — confirmed on-chain; the order moves to fulfilment.</span>
+          </div>
+          <p>For game top-ups, send your player ID/UID and server through <strong>Online Chat</strong> or the support email with your order number. For gift cards and subscriptions, send the correct region or account email if the product needs it. Never send a game password or wallet seed phrase.</p>
+          <p>Need more detail? Read <a href="/guides/buy-usdt-trc20-basics/">How to get USDT on TRC20 and pay on AceBase</a> or the <a href="/faq/">AceBase FAQ</a>.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside class="ab-payguide__side" aria-label="Payment help">
+      <div class="ab-pay-card">
+        <p class="ab-pay-eyebrow">Network</p>
+        <h2 class="ab-payguide__h2">Pay with USDT</h2>
+        <p class="ab-payguide__muted">Pay the exact USDT amount on TRC20 from a wallet you control. Your keys stay with you.</p>
+        <dl class="ab-pay-dl">
+          <div><dt>Network</dt><dd>TRON Mainnet (TRC20)</dd></div>
+          <div><dt>Token</dt><dd>USDT only</dd></div>
+          <div><dt>Confirmations</dt><dd>19 blocks</dd></div>
+          <div><dt>Order window</dt><dd>20 minutes</dd></div>
+        </dl>
+      </div>
+
+      <div class="ab-pay-card">
+        <p class="ab-pay-eyebrow">Wallet checkout</p>
+        <h2 class="ab-payguide__h2">Preview</h2>
+        <p class="ab-payguide__muted">On the payment page, connect a TRON wallet to review the amount and confirm the transfer. AceBase never asks for your keys.</p>
+        <div class="ab-payguide__preview">
+          <span class="ab-payguide__preview-dot"></span>
+          <div>
+            <strong>Pay with wallet</strong>
+            <span>Connect TronLink or TokenPocket, or pay manually with the address and QR.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ab-pay-card">
+        <p class="ab-pay-eyebrow">Help</p>
+        <h2 class="ab-payguide__h2">Questions?</h2>
+        <p class="ab-payguide__muted">Only send USDT on TRON (TRC20) from a wallet you control. If a payment does not show up, contact support with the order number and transaction TXID.</p>
+        <div class="mt-3 grid gap-2">
+          <button type="button" class="ab-pay-btn ab-pay-btn--primary w-full ab-crisp-open" data-crisp-msg="Hello, I have a question about paying with USDT.">Online Chat</button>
+          <a class="ab-pay-btn w-full" href="/faq/">FAQ</a>
+          <a class="ab-pay-btn w-full" href="/guides/buy-usdt-trc20-basics/">USDT TRC20 guide</a>
+        </div>
+      </div>
+    </aside>
   </div>
 </section>
 

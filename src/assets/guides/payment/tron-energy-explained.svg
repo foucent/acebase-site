@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">What is TRON energy?</title>
+  <desc id="desc">TRON energy and USDT transfer fees explained</desc>
+  <rect width="1200" height="675" fill="#18181b"/>
+  <g stroke="#ffffff" stroke-opacity=".08" stroke-width="1">
+    <path d="M0 135h1200M0 270h1200M0 405h1200M0 540h1200"/>
+    <path d="M200 0v675M400 0v675M600 0v675M800 0v675M1000 0v675"/>
+  </g>
+  <circle cx="1000" cy="320" r="158" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>
+  <circle cx="1000" cy="320" r="116" fill="#ffffff" fill-opacity=".06"/>
+  <path d="M1018 208l-88 136h70l-20 122 92-148h-72z" fill="#f6f3ec"/>
+  <text x="70" y="104" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#a1a1aa">ACEBASE · CRYPTO GUIDE</text>
+  <text x="60" y="340" font-family="Georgia, 'Times New Roman', serif" font-size="236" font-weight="700" fill="#ffffff">TRON</text>
+  <text x="68" y="458" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-style="italic" fill="#ffffff">energy, explained</text>
+  <rect x="68" y="530" width="470" height="58" rx="29" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".22"/>
+  <text x="102" y="567" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff">Energy · bandwidth · TRX burns</text>
+</svg>

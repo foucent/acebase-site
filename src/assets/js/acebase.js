@@ -174,7 +174,7 @@
           return;
         }
         results.innerHTML = matches.map(function (item) {
-          var category = ({ digital: "Digital", gear: "Gear" })[item.category] || "Gear";
+          var category = "Store";
           var img = item.image ? '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async">' : "";
           return (
             '<a class="ab-site-search-item" href="/?item=' + encodeURIComponent(item.id) + '">' +
@@ -284,7 +284,7 @@
     var active = null;
     var labels = {
       keyboard: "Keyboards", monitor: "Monitors", headset: "Headsets", chair: "Chairs",
-      digital: "Digital", gear: "Gear", giftcards: "Gift-cards",
+      digital: "Store", gear: "Store", giftcards: "Store",
       wallpapers: "Wallpapers"
     };
     var activeSpec = null;

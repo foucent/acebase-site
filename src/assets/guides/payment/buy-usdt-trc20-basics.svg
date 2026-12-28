@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">How to get USDT on TRC20 and pay on AceBase</title>
+  <desc id="desc">USDT on TRON (TRC20) payment guide cover</desc>
+  <rect width="1200" height="675" fill="#f6f3ec"/>
+  <g stroke="#e4e0d6" stroke-width="1">
+    <path d="M0 135h1200M0 270h1200M0 405h1200M0 540h1200"/>
+    <path d="M200 0v675M400 0v675M600 0v675M800 0v675M1000 0v675"/>
+  </g>
+  <circle cx="985" cy="330" r="160" fill="#18181b"/>
+  <circle cx="985" cy="330" r="138" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="2"/>
+  <text x="985" y="368" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="118" font-weight="700" fill="#ffffff">T</text>
+  <text x="985" y="414" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="5" fill="#ffffff" fill-opacity=".7">TRC20</text>
+  <text x="70" y="104" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#71717a">ACEBASE · PAYMENT GUIDE</text>
+  <text x="64" y="332" font-family="Georgia, 'Times New Roman', serif" font-size="236" font-weight="700" fill="#18181b">USDT</text>
+  <text x="70" y="454" font-family="Georgia, 'Times New Roman', serif" font-size="80" font-style="italic" fill="#18181b">on TRON (TRC20)</text>
+  <rect x="70" y="530" width="500" height="58" rx="29" fill="#18181b"/>
+  <text x="104" y="567" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff">Exact amount · 19 confirmations</text>
+</svg>

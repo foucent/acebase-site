@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile Legends diamonds: where is it smarter to buy?</title>
+  <desc id="desc">Official top-up, local resellers, and USDT checkout compared for MLBB diamonds</desc>
+  <rect width="1200" height="675" fill="#f6f3ec"/>
+  <g stroke="#e4e0d6" stroke-width="1">
+    <path d="M0 135h1200M0 270h1200M0 405h1200M0 540h1200"/>
+    <path d="M200 0v675M400 0v675M600 0v675M800 0v675M1000 0v675"/>
+  </g>
+  <g fill="#18181b">
+    <path d="M988 170l102 98-102 220-102-220z"/>
+    <path d="M988 212l62 60-62 136-62-136z" fill="#f6f3ec"/>
+    <path d="M874 176l36 80-48 24z" fill="#18181b" fill-opacity=".5"/>
+    <path d="M1102 176l-36 80 48 24z" fill="#18181b" fill-opacity=".5"/>
+  </g>
+  <text x="70" y="104" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#71717a">ACEBASE · GAMES GUIDE</text>
+  <text x="60" y="334" font-family="Georgia, 'Times New Roman', serif" font-size="230" font-weight="700" fill="#18181b">MLBB</text>
+  <text x="68" y="452" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#18181b">DIAMONDS</text>
+  <rect x="68" y="530" width="530" height="58" rx="29" fill="#18181b"/>
+  <text x="102" y="567" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff">Official · reseller · USDT desk</text>
+</svg>

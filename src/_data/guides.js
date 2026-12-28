@@ -1,5 +1,35 @@
-// Generated from acebase.cc's /guides/ index.
+// Guides index — payment guides first, then the game settings sheets.
 export default [
+  {
+    "id": "buy-usdt-trc20-basics",
+    "url": "/guides/buy-usdt-trc20-basics/",
+    "title": "How to get USDT on TRC20 and pay on AceBase",
+    "meta": "Payment guide",
+    "excerpt": "Get USDT into a TRON wallet, choose a product, pay the exact amount on TRC20, and understand every step of the AceBase payment page.",
+    "image": "/assets/guides/payment/buy-usdt-trc20-basics.svg",
+    "alt": "USDT on TRON (TRC20) payment guide cover",
+    "action": "Read guide"
+  },
+  {
+    "id": "tron-energy-explained",
+    "url": "/guides/tron-energy-explained/",
+    "title": "What is TRON energy? (and why USDT transfers burn TRX)",
+    "meta": "Crypto guide",
+    "excerpt": "Energy vs bandwidth, why USDT TRC20 transfers need energy, when your wallet burns TRX, and how to keep fees predictable.",
+    "image": "/assets/guides/payment/tron-energy-explained.svg",
+    "alt": "TRON energy and USDT transfer fees guide cover",
+    "action": "Read guide"
+  },
+  {
+    "id": "mlbb-diamonds-where-to-buy",
+    "url": "/guides/mlbb-diamonds-where-to-buy/",
+    "title": "Mobile Legends diamonds: where is it smarter to buy?",
+    "meta": "Games",
+    "excerpt": "Official top-up, local resellers, or a USDT checkout desk — a practical comparison of payment options, prices, and account safety for MLBB diamonds.",
+    "image": "/assets/guides/payment/mlbb-diamonds-where-to-buy.svg",
+    "alt": "Mobile Legends diamonds buying options guide cover",
+    "action": "Read guide"
+  },
   {
     "id": "cs2-settings",
     "url": "/guides/cs2-settings/",

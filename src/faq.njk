@@ -1,0 +1,130 @@
+---
+layout: layouts/base.njk
+title: "FAQ — USDT TRC20 payment, regions and delivery | AceBase"
+description: "Answers to common AceBase questions: USDT TRC20 payment, exact amounts, order confirmation, product regions, digital delivery, account safety and support."
+permalink: "/faq/"
+eleventyExcludeFromCollections: true
+---
+
+<section class="max-w-[1100px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-16">
+  <nav class="ab-crumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">·</span>
+    <span>FAQ</span>
+  </nav>
+
+  <header class="ab-cat-hero ab-faq-hero">
+    <p class="ab-eyebrow">FAQ</p>
+    <h1 class="ab-cat-title">Questions before you pay</h1>
+    <p class="ab-cat-lead">Short answers about USDT TRC20 payment, product regions, delivery, and keeping your account and wallet safe on AceBase.</p>
+  </header>
+
+  <div class="ab-faq-layout">
+    <div class="ab-faq-list">
+      <details class="ab-faq-item" open>
+        <summary>Do you accept ERC-20 or BEP-20 USDT?</summary>
+        <div class="ab-faq-answer">
+          <p>No. AceBase accepts <strong>USDT on TRON (TRC20) only</strong>. ERC-20, BEP-20, and other networks are not credited automatically. Send only USDT on the TRON network to the address shown on your order page; the official USDT TRC20 contract is <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>How do I pay for a digital product?</summary>
+        <div class="ab-faq-answer">
+          <p>Open a product in the <a href="/store/">Store</a>, choose a package, and click <strong>Pay with USDT</strong>. AceBase creates an order and opens a payment page showing the exact USDT amount, a TRON (TRC20) receiving address, a QR code, and a 20-minute countdown. Pay that exact amount from a wallet you control, then wait for the payment to confirm on TRON.</p>
+          <p>See the full walkthrough on <a href="/order/">How to Pay</a>.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>Do I send USDT to an address someone sends me in chat?</summary>
+        <div class="ab-faq-answer">
+          <p>No. Use only the receiving address shown on the payment page created for <em>your</em> order. AceBase support will never ask you to send funds to a different wallet or a “verification” address. If someone messages you an address, do not pay it.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>Why is the USDT amount not a round number?</summary>
+        <div class="ab-faq-answer">
+          <p>Each order gets a small, unique six-decimal tail (for example <code>0.807847</code> instead of <code>0.800000</code>) so the inbound transfer can be matched to your order automatically. Send exactly the amount displayed on your payment page — do not round it up or down.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>How long does payment confirmation take?</summary>
+        <div class="ab-faq-answer">
+          <p>Once your transaction is broadcast on TRON, the payment page usually detects it quickly and then waits for <strong>19 network confirmations</strong>. Confirmation normally takes around a minute, but network conditions can change that. Keep the page open or click <strong>Check Payment</strong>; you can also return to <a href="/order/">How to Pay</a> and look up the order with its order number or Payment ID.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>When do I get my code or top-up?</summary>
+        <div class="ab-faq-answer">
+          <p>Digital orders are processed after the payment shows <em>Payment successful</em> on TRON. Delivery is usually a top-up instruction, a redeem code, or account credit, depending on the product. Some products need extra details from you — a player ID and server for game top-ups, or the correct account email for a subscription. Send those through Online Chat or email with your order number.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>Can I share my game password or wallet seed phrase?</summary>
+        <div class="ab-faq-answer">
+          <p>Never. Game top-ups need your player ID/UID and server, not your game password. AceBase will never ask for a wallet seed phrase, private key, or a signature that gives access to your funds. Anyone who asks for those is attempting to scam you.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>What if I choose the wrong region for a gift card or subscription?</summary>
+        <div class="ab-faq-answer">
+          <p>Gift cards, App Store / Google Play credit, and many subscriptions are region-locked. Check the region tag on the product card and make sure your account billing region matches before paying. Redeem codes are usually difficult to exchange once delivered; if you are unsure, ask in Online Chat before placing the order.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>What happens if my payment is underpaid, overpaid, or arrives after expiry?</summary>
+        <div class="ab-faq-answer">
+          <p>Orders that receive a different amount, or a transfer after the 20-minute window, are recorded for manual review rather than marked successful automatically. Blockchain transfers are irreversible. Contact support with your order number and transaction TXID; do not send another payment until support has checked the order.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>Do I need TRX to pay with USDT?</summary>
+        <div class="ab-faq-answer">
+          <p>USDT TRC20 transfers use energy. If your wallet has no energy, it burns a small amount of TRX to complete the transfer. Keep a little TRX in the same wallet. AceBase does not charge a separate TRX fee — the product amount is shown in USDT. See <a href="/guides/tron-energy-explained/">What is TRON energy?</a> for details.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>Is AceBase an official game publisher or store?</summary>
+        <div class="ab-faq-answer">
+          <p>No. AceBase is an independent digital delivery desk. Product names, logos, and trademarks belong to their respective owners, and AceBase is not affiliated with the game publishers, Apple, Google, or other brands shown on the site.</p>
+        </div>
+      </details>
+
+      <details class="ab-faq-item">
+        <summary>How do I contact support?</summary>
+        <div class="ab-faq-answer">
+          <p>Use the <strong>Online Chat</strong> button on any page, or email <a href="mailto:support@acebase.cc">support@acebase.cc</a>. For an order question, include the order number or Payment ID and, if you have paid, the transaction TXID.</p>
+        </div>
+      </details>
+    </div>
+
+    <aside class="ab-faq-aside" aria-label="Help">
+      <div class="ab-pay-card">
+        <p class="ab-pay-eyebrow">Help</p>
+        <h2 class="ab-faq-aside__title">Human support</h2>
+        <p class="ab-faq-aside__text">Send your order number, payment TXID, and the detail the product needs (player ID, server, or email). We match the payment and help with delivery.</p>
+        <button type="button" class="ab-pay-btn ab-pay-btn--primary w-full ab-crisp-open" data-crisp-msg="Hello, I have a question about an AceBase order.">Online Chat</button>
+        <a class="ab-pay-btn w-full mt-2" href="mailto:support@acebase.cc">Email support</a>
+      </div>
+      <div class="ab-pay-card">
+        <p class="ab-pay-eyebrow">USDT TRC20</p>
+        <h2 class="ab-faq-aside__title">How payment works</h2>
+        <p class="ab-faq-aside__text">Choose a product, review the exact amount, and pay on TRON. Delivery follows after the transaction confirms.</p>
+        <div class="mt-3 grid gap-2">
+          <a class="ab-pay-btn w-full" href="/order/">How to Pay</a>
+          <a class="ab-pay-btn w-full" href="/guides/buy-usdt-trc20-basics/">USDT TRC20 guide</a>
+          <a class="ab-pay-btn w-full" href="/store/">Browse Store</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

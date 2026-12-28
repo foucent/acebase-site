@@ -1345,3 +1345,462 @@ body {
   line-height: 1.55;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
 }
+
+/* Shared small icons (category page) */
+.ab-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+.ab-icon--nav { width: 15px; height: 15px; }
+.ab-icon--sm { width: 14px; height: 14px; }
+.ab-icon--xs { width: 12px; height: 12px; }
+
+
+/* category page chrome (Parcelo-style) */
+.ab-category-page { padding-top: 0; }
+.ab-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  padding-top: 1rem;
+  color: #a1a1aa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ab-crumb a { color: #71717a; text-decoration: none; }
+.ab-crumb a:hover { color: #18181b; }
+.ab-cat-hero {
+  max-width: 62ch;
+  padding: 1.25rem 0 0.5rem;
+}
+.ab-eyebrow {
+  margin: 0 0 0.5rem;
+  color: #71717a;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.ab-cat-title {
+  margin: 0 0 0.75rem;
+  color: #18181b;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.ab-cat-lead {
+  margin: 0;
+  color: #52525b;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ab-cat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.ab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  background: #f4f4f5;
+  color: #18181b;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.ab-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #18181b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.ab-ghost-btn:hover { background: #f4f4f5; border-color: #d4d4d8; }
+.ab-cat-intro {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e4e4e7;
+}
+.ab-cat-intro h2 {
+  margin: 0 0 0.75rem;
+  color: #18181b;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.ab-cat-intro__prose {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.ab-cat-intro__prose p {
+  margin: 0;
+  color: #52525b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ab-storefront { padding-top: 1.75rem; }
+.ab-storefront__layout {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+.ab-store-nav {
+  display: block;
+  position: sticky;
+  top: calc(4rem + 1rem);
+  max-height: calc(100vh - 4rem - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.7rem 0.55rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  scrollbar-width: thin;
+}
+.ab-store-nav__title {
+  margin: 0 0 0.5rem;
+  padding: 0.2rem 0.6rem;
+  color: #a1a1aa;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ab-store-nav__list { display: flex; flex-direction: column; gap: 1px; }
+.ab-store-nav__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.48rem 0.6rem;
+  border-radius: 8px;
+  color: #52525b;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.ab-store-nav__item:hover { color: #18181b; background: #f4f4f5; }
+.ab-store-nav__item.is-active { color: #18181b; background: #f4f4f5; font-weight: 600; }
+.ab-store-nav__label { display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; }
+.ab-store-nav__label .ab-icon { opacity: 0.7; }
+.ab-store-nav__count { flex-shrink: 0; color: #a1a1aa; font-size: 10px; letter-spacing: 0.04em; }
+.ab-store-nav__item.is-active .ab-store-nav__count { color: #18181b; }
+.ab-store-main { min-width: 0; }
+.ab-store-filters {
+  display: none;
+  gap: 0.35rem;
+  overflow-x: auto;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+.ab-store-filters::-webkit-scrollbar { display: none; }
+.ab-chip {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #52525b;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.ab-chip:hover { border-color: #18181b; color: #18181b; }
+.ab-chip.is-on { border-color: #18181b; background: #18181b; color: #ffffff; }
+.ab-store-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e4e4e7;
+}
+.ab-store-toolbar__title {
+  margin: 0;
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ab-store-toolbar__count {
+  margin-left: 0.3rem;
+  color: #a1a1aa;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@media (max-width: 1023px) {
+  .ab-storefront__layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .ab-store-nav { display: none; }
+  .ab-store-filters { display: flex; }
+}
+@media (max-width: 640px) {
+  .ab-cat-intro__prose { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+}
+
+/* ============================================================
+   Content pages: FAQ, How to Pay (/order/) and new guides
+   ============================================================ */
+
+.ab-mag .ab-section h3 {
+  margin: 22px 0 8px;
+  color: #18181b;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ab-mag .ab-section h3:first-of-type { margin-top: 12px; }
+.ab-mag .ab-section code,
+.ab-faq-answer code,
+.ab-payguide__prose code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #f4f4f5;
+  color: #18181b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  word-break: break-all;
+}
+
+/* FAQ */
+.ab-faq-hero { max-width: 64ch; }
+.ab-faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+.ab-faq-list { min-width: 0; }
+.ab-faq-item {
+  margin-bottom: 10px;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.ab-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  color: #18181b;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.ab-faq-item summary::-webkit-details-marker { display: none; }
+.ab-faq-item summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: #a1a1aa;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+.ab-faq-item[open] summary::after { content: "−"; color: #18181b; }
+.ab-faq-item[open] summary { padding-bottom: 10px; }
+.ab-faq-answer { padding: 0 18px 16px; }
+.ab-faq-answer p {
+  margin: 0 0 10px;
+  color: #3f3f46;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ab-faq-answer p:last-child { margin-bottom: 0; }
+.ab-faq-answer a { color: #18181b; text-underline-offset: 2px; }
+.ab-faq-aside {
+  display: grid;
+  gap: 16px;
+  position: sticky;
+  top: 84px;
+}
+.ab-faq-aside__title {
+  margin: 4px 0 8px;
+  color: #18181b;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ab-faq-aside__text {
+  margin: 0 0 12px;
+  color: #52525b;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.ab-faq-aside .ab-pay-btn { margin-bottom: 8px; }
+.ab-faq-aside .ab-pay-btn:last-child { margin-bottom: 0; }
+
+/* How to pay (/order/) */
+.ab-payguide__hero { max-width: 64ch; }
+.ab-order-track { margin-top: 22px; scroll-margin-top: 84px; }
+.ab-order-track .ab-payguide__muted { margin-top: 4px; }
+.ab-payguide__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 22px;
+}
+.ab-payguide__main { display: grid; gap: 16px; min-width: 0; }
+.ab-payguide__side {
+  display: grid;
+  gap: 16px;
+  position: sticky;
+  top: 84px;
+}
+.ab-payguide__steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ab-payguide__step {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.ab-payguide__num {
+  color: #a1a1aa;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.ab-payguide__h2 {
+  margin: 2px 0 6px;
+  color: #18181b;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ab-payguide__step p,
+.ab-payguide__prose p,
+.ab-payguide__prose li {
+  margin: 0 0 10px;
+  color: #3f3f46;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ab-payguide__step p:last-child,
+.ab-payguide__prose p:last-child { margin-bottom: 0; }
+.ab-payguide__prose ul {
+  margin: 8px 0 12px;
+  padding-left: 1.25rem;
+}
+.ab-payguide__prose li { margin-bottom: 6px; }
+.ab-payguide__prose a { color: #18181b; text-underline-offset: 2px; }
+.ab-payguide__step a { color: #18181b; text-underline-offset: 2px; }
+.ab-payguide__muted {
+  margin: 0;
+  color: #71717a;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.ab-payguide__status-list {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+.ab-payguide__status-list span {
+  display: block;
+  padding: 9px 11px;
+  border: 1px solid #f0f0f1;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #52525b;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.ab-payguide__status-list strong { color: #18181b; }
+.ab-payguide__preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  background: #fafafa;
+}
+.ab-payguide__preview-dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: #18181b;
+}
+.ab-payguide__preview strong {
+  display: block;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ab-payguide__preview span {
+  display: block;
+  margin-top: 2px;
+  color: #71717a;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .ab-faq-layout,
+  .ab-payguide__layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ab-faq-aside,
+  .ab-payguide__side { position: static; }
+  .ab-payguide__step { grid-template-columns: 36px minmax(0, 1fr); padding: 16px; }
+}

@@ -6,19 +6,16 @@ pagination:
   alias: category
 permalink: "/{{ category.slug }}/"
 eleventyComputed:
-  title: "{{ category.label }} Price Reference | AceBase"
-  description: "{{ category.label }} reference prices and details. Confirm availability and the final total in online chat."
+  title: "{{ category.label }} | AceBase"
+  description: "{{ category.description }}"
 ---
-<section class="ab-gb-category{% if category.slug == 'gear' %} ab-gb-gear{% endif %} max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
+<section class="ab-gb-category ab-sb max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-20">
   <div class="masonry-grid ab-gb-grid mt-0" id="gear-grid">
     {% for item in gear %}
-      {% if item.category == category.slug %}
+      {% if item.category == category.key %}
         {% set card = item %}
         {% include "partials/gear-card.njk" %}
       {% endif %}
     {% endfor %}
   </div>
-  {% if category.count == 0 %}
-  <p class="py-16 text-center text-sm text-zinc-500">No {{ category.label | lower }} listings yet.</p>
-  {% endif %}
 </section>

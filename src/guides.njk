@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
-title: "Guides — the settings sheet for every game we cover | AceBase"
-description: "AceBase Guides — display, mouse, audio and keybind settings for the competitive games we cover."
+title: "Guides — USDT payment guides and game settings | AceBase"
+description: "AceBase Guides — how to pay with USDT on TRON (TRC20) plus display, mouse, audio and keybind settings for the competitive games we cover."
 ---
 <section class="ab-gb-category ab-gb-guides max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
   <h1 class="sr-only">Guides</h1>
@@ -22,7 +22,7 @@ description: "AceBase Guides — display, mouse, audio and keybind settings for 
         <p class="ab-gb-summary mt-2 text-xs text-zinc-500 leading-relaxed">{{ item.excerpt }}</p>
         <div class="ab-gb-footer mt-auto pt-3 border-t border-zinc-100 flex flex-col gap-2.5">
           <a href="{{ item.url }}" class="ab-gb-btn inline-flex items-center justify-center gap-1.5">
-            <span>Open settings</span>
+            <span>{{ item.action or "Open settings" }}</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
