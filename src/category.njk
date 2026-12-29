@@ -9,7 +9,7 @@ eleventyComputed:
   title: "{{ category.label }} | AceBase"
   description: "{{ category.description }}"
 ---
-<section class="ab-gb-category ab-sb max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-20">
+<section class="ab-gb-category{% if category.slug == 'gear' %} ab-gb-gear{% else %} ab-sb pb-20{% endif %} max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
   <div class="masonry-grid ab-gb-grid mt-0" id="gear-grid">
     {% for item in gear %}
       {% if item.category == category.key %}

@@ -84,7 +84,7 @@ permalink: "/guides/tron-energy-explained/"
     <header class="ab-section__head">
       <h2 class="ab-section__title">Next steps</h2>
     </header>
-    <p>Ready to pay? Browse <a href="/store/">products</a>, read the <a href="/guides/buy-usdt-trc20-basics/">USDT TRC20 payment guide</a>, or check <a href="/faq/">AceBase FAQ</a>. More guides sit in <a href="/guides/">Guides</a>.</p>
+    <p>Ready to pay? Browse <a href="/services/">products</a>, read the <a href="/guides/buy-usdt-trc20-basics/">USDT TRC20 payment guide</a>, or check <a href="/faq/">AceBase FAQ</a>. More guides sit in <a href="/guides/">Guides</a>.</p>
   </section>
   <!-- footer:end -->
 

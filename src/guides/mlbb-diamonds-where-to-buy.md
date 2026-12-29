@@ -53,9 +53,9 @@ permalink: "/guides/mlbb-diamonds-where-to-buy/"
     <div class="ab-section__head">
       <h2 class="ab-section__title">USDT desk: how AceBase works</h2>
     </div>
-    <p>If you already use crypto, AceBase lists Mobile Legends: Bang Bang in the <a href="/store/#mobile-legends">Store</a> with Global server packages. Reference prices start at <strong>$1.33</strong> for 78 + 8 Diamonds, with larger diamond packs and passes shown on the product card.</p>
+    <p>If you already use crypto, AceBase lists Mobile Legends: Bang Bang in the <a href="/services/#mobile-legends">Services</a> with Global server packages. Reference prices start at <strong>$1.33</strong> for 78 + 8 Diamonds, with larger diamond packs and passes shown on the product card.</p>
     <ol>
-      <li><strong>Open the product.</strong> Find Mobile Legends in the <a href="/store/">Store</a>, select the package, and click <strong>Pay with USDT</strong>.</li>
+      <li><strong>Open the product.</strong> Find Mobile Legends in the <a href="/services/">Services</a>, select the package, and click <strong>Pay with USDT</strong>.</li>
       <li><strong>Pay the exact amount.</strong> The order page shows the exact USDT amount, a TRON (TRC20) receiving address, a QR code, and a 20-minute countdown. You can connect a TRON wallet or copy the address and pay from any wallet you control.</li>
       <li><strong>Wait for confirmation.</strong> The page updates after the transfer is detected and confirmed on TRON — normally 19 blocks. Digital orders move into fulfilment once the payment is successful.</li>
       <li><strong>Send your player details.</strong> Have your Mobile Legends player ID and server/zone ready — in the game this is under your profile. Never send your game password. Contact us in online chat or by email with your order number and ID so the top-up can be completed.</li>
@@ -93,7 +93,7 @@ permalink: "/guides/mlbb-diamonds-where-to-buy/"
     <header class="ab-section__head">
       <h2 class="ab-section__title">Next steps</h2>
     </header>
-    <p>Browse <a href="/store/#mobile-legends">Mobile Legends diamonds</a> on the Store, read <a href="/order/">How to Pay</a>, or check <a href="/faq/">AceBase FAQ</a>. More guides sit in <a href="/guides/">Guides</a>.</p>
+    <p>Browse <a href="/services/#mobile-legends">Mobile Legends diamonds</a> on the Services, read <a href="/order/">How to Pay</a>, or check <a href="/faq/">AceBase FAQ</a>. More guides sit in <a href="/guides/">Guides</a>.</p>
   </section>
   <!-- footer:end -->
 

@@ -725,6 +725,19 @@ body {
   color: #ffffff !important;
 }
 
+.ab-gb-category .ab-gb-amazon {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-size: 9.5px !important;
+  gap: 4px !important;
+}
+
+.ab-gb-category .ab-gb-amazon .ab-gb-new-tab {
+  font-weight: 500 !important;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
 .ab-gb-category .ab-gb-detail {
   margin-top: 8px !important;
   color: #71717a !important;

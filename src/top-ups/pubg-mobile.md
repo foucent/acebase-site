@@ -1,7 +1,7 @@
 ---
 layout: layouts/article.njk
 title: "PUBG Mobile UC Top Up — Packages, Delivery & FAQ"
-description: "PUBG Mobile UC reference prices from $0.80 — ten packages up to 30,000 + 10,500 UC. What UC buys, how a UID top-up works, where to find your player ID, and answers to the usual questions. Direct USDT (TRC20) payment is available from /store/."
+description: "PUBG Mobile UC reference prices from $0.80 — ten packages up to 30,000 + 10,500 UC. What UC buys, how a UID top-up works, where to find your player ID, and answers to the usual questions. Direct USDT (TRC20) payment is available from /services/."
 permalink: "/top-ups/pubg-mobile/"
 ---
 
@@ -44,7 +44,7 @@ permalink: "/top-ups/pubg-mobile/"
     </div>
     <div class="ab-hero__copy">
       <h1 class="ab-hero__title">PUBG Mobile UC</h1>
-      <p class="ab-hero__excerpt">UC is the premium currency of PUBG Mobile — the wallet behind skins, vehicle cosmetics, emotes and the Royale Pass. Ten reference packages here, from 60 UC at $0.80. Prices are for reference only. You can also pay directly with USDT (TRC20) from the Store.</p>
+      <p class="ab-hero__excerpt">UC is the premium currency of PUBG Mobile — the wallet behind skins, vehicle cosmetics, emotes and the Royale Pass. Ten reference packages here, from 60 UC at $0.80. Prices are for reference only. You can also pay directly with USDT (TRC20) from the Services.</p>
       <p class="ab-hero__more"><a href="#packages">See the ten packages</a></p>
     </div>
   </section>
@@ -53,7 +53,7 @@ permalink: "/top-ups/pubg-mobile/"
     <div class="ab-section__head">
       <h2 class="ab-section__title">Packages</h2>
     </div>
-    <p>Prices are in US dollars and are reference quotes for comparison only. Pressing Inquire opens our live chat with the package and reference price prefilled; a person then confirms availability and the final total. Digital products can also be paid directly with USDT (TRC20) from the Store, or settled offline by bank transfer through chat.</p>
+    <p>Prices are in US dollars and are reference quotes for comparison only. Pressing Inquire opens our live chat with the package and reference price prefilled; a person then confirms availability and the final total. Digital products can also be paid directly with USDT (TRC20) from the Services, or settled offline by bank transfer through chat.</p>
     <p class="text-xs text-zinc-400"><strong>Price</strong> · Updated: 2026-12-21</p>
     <table>
       <thead>
@@ -105,7 +105,7 @@ permalink: "/top-ups/pubg-mobile/"
     <ol>
       <li>Pick a package above and press Inquire. The package and its reference price go into our live chat.</li>
       <li>Send your PUBG Mobile UID in the same chat, plus the region or server you play on, so we can confirm that the package can be delivered to your account.</li>
-      <li>We confirm availability and the final total, then share the offline bank-transfer settlement details in the chat — or use the Pay with USDT button on the Store (direct USDT TRC20 payment).</li>
+      <li>We confirm availability and the final total, then share the offline bank-transfer settlement details in the chat — or use the Pay with USDT button on the Services (direct USDT TRC20 payment).</li>
       <li>Once payment is confirmed, the order is processed and the UC is credited to the UID you sent. Check the game to see the balance.</li>
     </ol>
     <p><strong>Check the UID before you settle.</strong> Once an order is in progress it is much harder to change, and UC sent to the wrong account cannot be pulled back.</p>

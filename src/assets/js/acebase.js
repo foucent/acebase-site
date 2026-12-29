@@ -58,6 +58,28 @@
     window.alert("Live chat is still loading. Your request is ready:\n\n" + message);
   }
 
+  function amazonSearchUrl(item) {
+    var raw = ((item && item.name) || (item && item.search) || "") + " " + ((item && item.tags) || []).join(" ");
+    var seen = {};
+    var words = [];
+    String(raw)
+      .replace(/[—–|/()~]+/g, " ")
+      .split(/\s+/)
+      .forEach(function (word) {
+        var clean = word.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, "");
+        if (!clean) return;
+        var key = clean.toLowerCase();
+        if (seen[key]) return;
+        seen[key] = true;
+        words.push(clean);
+      });
+    return "https://www.amazon.com/s?k=" + encodeURIComponent(words.join(" "));
+  }
+
+  function isGearPage() {
+    return /^\/gear\/?$/i.test(window.location.pathname);
+  }
+
   function quoteMessage(item, spec) {
     var name = spec ? spec.name : (item.quoteName || item.name);
     var price = item.category === "gear" ? "" : (spec ? spec.priceText : (item.price || ""));
@@ -174,7 +196,7 @@
           return;
         }
         results.innerHTML = matches.map(function (item) {
-          var category = "Store";
+          var category = item.category === "gear" ? "Gear" : "Services";
           var img = item.image ? '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy" decoding="async">' : "";
           return (
             '<a class="ab-site-search-item" href="/?item=' + encodeURIComponent(item.id) + '">' +
@@ -268,6 +290,7 @@
       category: document.getElementById("gmCategory"),
       title: document.getElementById("gmTitle"),
       quote: document.getElementById("gmQuote"),
+      amazon: document.getElementById("gmAmazon"),
       usdtDirect: document.getElementById("gmUsdtDirect"),
       email: document.getElementById("gmEmail"),
       note: document.getElementById("gmNote"),
@@ -284,7 +307,7 @@
     var active = null;
     var labels = {
       keyboard: "Keyboards", monitor: "Monitors", headset: "Headsets", chair: "Chairs",
-      digital: "Store", gear: "Store", giftcards: "Store",
+      digital: "Services", gear: "Gear", giftcards: "Services",
       wallpapers: "Wallpapers"
     };
     var activeSpec = null;
@@ -361,6 +384,7 @@
       if (!item) return;
       active = item;
       var canUsdtDirect = item.category === "digital" && !item.downloadUrl && item.specs && item.specs.length && !!(usdtDirectConfig && usdtDirectConfig.enabled);
+      var searchOnAmazon = isGearPage() && item.category === "gear";
       modal.classList.toggle("ab-lightbox", item.category === "gear");
       startGallery(item);
       el.image.alt = item.alt;
@@ -372,6 +396,16 @@
         el.updated.textContent = "Updated: " + (item.updated || siteMeta.pricesUpdated || "");
       }
       el.quote.innerHTML = '<span>Online Chat</span><span aria-hidden="true">&rarr;</span>';
+      if (el.quote) el.quote.classList.toggle("hidden", searchOnAmazon);
+      if (el.amazon) {
+        if (searchOnAmazon) {
+          el.amazon.href = amazonSearchUrl(item);
+          el.amazon.setAttribute("aria-label", "Search Amazon for " + item.name + " (opens in a new tab)");
+          el.amazon.classList.remove("hidden");
+        } else {
+          el.amazon.classList.add("hidden");
+        }
+      }
       if (el.usdtDirect) {
         el.usdtDirect.classList.toggle("hidden", !canUsdtDirect);
       }

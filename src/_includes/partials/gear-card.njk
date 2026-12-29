@@ -89,6 +89,15 @@
           <span aria-hidden="true">&rarr;</span>
         </button>
         {% endif %}
+        {% if card.category == "gear" and page.url == "/gear/" %}
+        <a class="ab-gb-btn ab-gb-amazon w-full inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 py-2.5 rounded-lg transition-colors text-center leading-tight"
+           href="{{ card | amazonSearchUrl }}"
+           target="_blank"
+           rel="nofollow sponsored noopener noreferrer"
+           aria-label="Search Amazon for {{ itemName }} (opens in a new tab)">
+          <span>Search Amazon <span class="ab-gb-new-tab">(opens in a new tab)</span> <span aria-hidden="true">↗</span></span>
+        </a>
+        {% else %}
         <button type="button"
                 class="ab-request ab-gb-btn w-full inline-flex items-center justify-center gap-1.5 bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition-colors text-center leading-tight"
                 aria-label="Online chat about {{ itemName }}"
@@ -101,6 +110,7 @@
           <span>Online Chat</span>
           <span aria-hidden="true">&rarr;</span>
         </button>
+        {% endif %}
       </div>
       {% endif %}
     </div>

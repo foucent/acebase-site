@@ -54,7 +54,7 @@ permalink: "/guides/buy-usdt-trc20-basics/"
       <h2 class="ab-section__title">Pay on an AceBase product</h2>
     </div>
     <ol>
-      <li><strong>Open the product page.</strong> In the <a href="/store/">Store</a>, open a product card and choose the package you want. Check the region or server notes first — for example, gift-card credit is region-locked and game top-ups need the correct player ID.</li>
+      <li><strong>Open the product page.</strong> In the <a href="/services/">Services</a>, open a product card and choose the package you want. Check the region or server notes first — for example, gift-card credit is region-locked and game top-ups need the correct player ID.</li>
       <li><strong>Click “Pay with USDT”.</strong> AceBase creates an order and sends you to the payment page. The page shows the order number, product and package, a 20-minute countdown, the exact USDT amount, the TRON (TRC20) receiving address, and a QR code.</li>
       <li><strong>Pay the exact amount.</strong> The amount includes a tiny unique decimal tail so the blockchain transfer can be matched to your order automatically. Do not round it, send more, or send less. You can scan the QR code, copy the address into your wallet, or use <strong>Connect Wallet</strong> and <strong>Pay with Wallet</strong> if you use TronLink or a compatible wallet.</li>
       <li><strong>Wait for confirmation.</strong> Keep the payment page open or use <strong>Check Payment</strong>. The order usually moves from <em>Waiting for payment</em> to <em>Payment detected</em>, <em>Confirming</em>, and then <em>Payment successful</em> after 19 TRON blocks. Network conditions can change the timing.</li>
@@ -96,7 +96,7 @@ permalink: "/guides/buy-usdt-trc20-basics/"
     <header class="ab-section__head">
       <h2 class="ab-section__title">Next steps</h2>
     </header>
-    <p>Ready to order? Browse <a href="/store/">products</a>, read <a href="/faq/">AceBase FAQ</a>, or check <a href="/order/">How to Pay</a> for the full payment-page walkthrough. More guides sit in <a href="/guides/">Guides</a>.</p>
+    <p>Ready to order? Browse <a href="/services/">products</a>, read <a href="/faq/">AceBase FAQ</a>, or check <a href="/order/">How to Pay</a> for the full payment-page walkthrough. More guides sit in <a href="/guides/">Guides</a>.</p>
   </section>
   <!-- footer:end -->
 
