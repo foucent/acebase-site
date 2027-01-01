@@ -1,0 +1,448 @@
+/* ---------- Gear page: RedNote-style note feed ---------- */
+
+.rn-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 14px 64px;
+}
+
+.rn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 640px) {
+  .rn-page { padding: 26px 24px 72px; }
+}
+
+.rn-feed-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px 12px;
+  margin-bottom: 18px;
+}
+
+.rn-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.rn-tab {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #71717a;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.rn-tab:hover { background: #f1f1ef; color: #18181b; }
+.rn-tab.is-active { background: #18181b; color: #ffffff; }
+
+@media (max-width: 820px) {
+  .rn-feed-bar { margin-bottom: 14px; }
+  .rn-tabs { gap: 5px; }
+  .rn-tab { padding: 7px 11px; font-size: 11.5px; }
+}
+
+.rn-grid {
+  column-count: 5;
+  column-gap: clamp(12px, 1.2vw, 18px);
+}
+
+@media (max-width: 1360px) { .rn-grid { column-count: 4; } }
+@media (max-width: 1080px) { .rn-grid { column-count: 3; } }
+@media (max-width: 820px) { .rn-grid { column-count: 2; column-gap: 12px; } }
+@media (max-width: 480px) { .rn-grid { column-count: 2; column-gap: 10px; } }
+
+.rn-card {
+  margin: 0 0 clamp(18px, 1.9vw, 28px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  break-inside: avoid;
+}
+
+.rn-card[hidden] { display: none !important; }
+
+.rn-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #efefed;
+  cursor: zoom-in;
+}
+
+.rn-card--keyboard .rn-card__media { aspect-ratio: 4 / 3; }
+
+.rn-card__media:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 3px;
+}
+
+.rn-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.rn-card:hover .rn-card__media img { transform: scale(1.035); }
+
+.rn-card__carousel {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+
+.rn-card__carousel svg { width: 13px; height: 13px; }
+
+.rn-card__title {
+  display: -webkit-box;
+  margin: 10px 2px 0;
+  overflow: hidden;
+  color: #18181b;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: color 0.16s ease;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.rn-card__title:hover { color: #52525b; }
+
+.rn-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 8px 2px 0;
+}
+
+.rn-card__amazon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 4px;
+  max-width: 100%;
+  color: #71717a;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.rn-card__amazon span {
+  white-space: nowrap;
+}
+
+.rn-card__amazon:hover {
+  color: #18181b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.rn-detail-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #71717a;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.rn-detail-save svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+}
+
+.rn-detail-save:hover { color: #18181b; }
+
+.rn-detail-save.is-saved { color: #ff2442; }
+
+.rn-detail-save.is-saved svg {
+  fill: #ff2442;
+  stroke: #ff2442;
+}
+
+@media (max-width: 820px) {
+  .rn-card__title { font-size: 12.5px; margin-top: 8px; }
+  .rn-card__meta { margin-top: 6px; }
+  .rn-card__amazon { font-size: 10.5px; }
+}
+
+@media (max-width: 480px) {
+  .rn-card__meta { margin: 6px 0 0; }
+  .rn-card__amazon { gap: 0 3px; font-size: 9px; }
+}
+
+/* RedNote-style gear detail modal (gear page only) */
+
+#gearModal.ab-rn-detail {
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(10px);
+}
+
+#gearModal.ab-rn-detail > div {
+  max-width: 1180px;
+  border: 0;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  #gearModal.ab-rn-detail > div {
+    height: min(88vh, 820px);
+    max-height: 92vh;
+  }
+
+  #gearModal.ab-rn-detail > div > div:last-child { overflow: hidden !important; }
+
+  #gearModal.ab-rn-detail > div > div:last-child > div:first-child {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  #gearModal.ab-rn-detail > div > div:last-child > div:last-child {
+    flex: 0 0 auto;
+  }
+}
+
+#gearModal.ab-rn-detail > div > div:first-of-type {
+  background: #101012;
+}
+
+#gearModal.ab-rn-detail #gmImage { object-fit: contain !important; }
+
+#gearModal.ab-rn-detail #closeGearBtn {
+  top: 14px;
+  right: auto;
+  left: 14px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#gearModal.ab-rn-detail #closeGearBtn:hover { background: rgba(0, 0, 0, 0.82); }
+
+#gearModal.ab-rn-detail > div > div:last-child {
+  padding: 24px 22px 22px;
+  background: #ffffff;
+}
+
+@media (min-width: 640px) {
+  #gearModal.ab-rn-detail > div > div:last-child { padding: 28px 28px 24px; }
+}
+
+.rn-detail-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #18181b;
+  color: #ffffff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rn-detail-author {
+  margin: 0;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.rn-detail-sub {
+  margin: 2px 0 0;
+  color: #a1a1aa;
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.rn-detail-save {
+  padding: 7px 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.rn-detail-save:hover { border-color: #18181b; }
+.rn-detail-save.is-saved { border-color: #ffd5dc; background: #fff5f6; }
+
+#gearModal.ab-rn-detail #gmTitle {
+  margin-top: 16px;
+  color: #18181b;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+#gearModal.ab-rn-detail #gmNote {
+  margin-top: 12px;
+  color: #3f3f46;
+  font-size: 13.5px;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+#gearModal.ab-rn-detail #gmTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 14px;
+}
+
+#gearModal.ab-rn-detail #gmTags.hidden { display: none !important; }
+
+.rn-detail-tag {
+  color: #2a5c9a;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+#gearModal.ab-rn-detail #gmSpecsWrap { margin-top: 16px; }
+
+#gearModal.ab-rn-detail #gmSpecsWrap > p {
+  margin-bottom: 8px;
+  color: #a1a1aa;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#gearModal.ab-rn-detail #gmSpecs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-height: none;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+}
+
+#gearModal.ab-rn-detail #gmSpecs > .spec-row {
+  width: auto !important;
+  padding: 6px 11px !important;
+  border: 1px solid #e4e4e7 !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #52525b !important;
+  font-size: 11.5px !important;
+  line-height: 1.25 !important;
+}
+
+#gearModal.ab-rn-detail #gmSpecs > .spec-row.is-selected {
+  border-color: #18181b !important;
+  background: #18181b !important;
+  color: #ffffff !important;
+}
+
+#gearModal.ab-rn-detail > div > div:last-child > div:last-child {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top-color: #f0f0f0;
+}
+
+#gearModal.ab-rn-detail #gmAmazon {
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: #18181b;
+}
+
+#gearModal.ab-rn-detail #gmAmazon:hover { background: #3f3f46; }
+
+#gearModal.ab-rn-detail #gmDetail {
+  margin-top: 4px;
+  color: #52525b;
+  font-size: 11.5px;
+}
+
+@media (max-width: 767px) {
+  #gearModal.ab-rn-detail { padding: 10px; }
+
+  #gearModal.ab-rn-detail > div {
+    display: grid !important;
+    grid-template-rows: 40vh minmax(0, 1fr);
+    height: 92vh;
+    max-height: 92vh;
+    overflow: hidden !important;
+  }
+
+  #gearModal.ab-rn-detail > div > div:first-of-type {
+    height: auto !important;
+    min-height: 0;
+  }
+
+  #gearModal.ab-rn-detail > div > div:last-child {
+    height: auto;
+    min-height: 0;
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #gearModal.ab-rn-detail > div { border-radius: 18px; }
+  #gearModal.ab-rn-detail > div > div:last-child { padding: 20px 18px 24px; }
+  #gearModal.ab-rn-detail #gmTitle { font-size: 19px; }
+  #gearModal.ab-rn-detail #gmNote { font-size: 13px; }
+  #gearModal.ab-rn-detail #gmCounter { bottom: 12px; right: 12px; left: auto; }
+}

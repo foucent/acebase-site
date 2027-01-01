@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/acebase.css" />
+  <link rel="stylesheet" href="/assets/css/gear-notes.css" />
 </head>
 <body class="antialiased selection:bg-zinc-900 selection:text-white">
 
@@ -103,7 +104,7 @@
   </footer>
 
   {% if page.url == "/" or page.url == "/services/" or page.url == "/gear/" %}
-  <div id="gearModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6{% if page.url == '/gear/' %} ab-lightbox{% endif %}">
+  <div id="gearModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6">
     <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#e4e4e7] grid grid-cols-1 md:grid-cols-12 max-h-[92vh] md:h-[86vh] md:max-h-[760px]">
       <button type="button" id="closeGearBtn" aria-label="Close" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-zinc-900/75 hover:bg-zinc-900 text-white flex items-center justify-center transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -120,13 +121,25 @@
       </div>
       <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto bg-white min-h-0">
         <div>
+          <div id="gmAuthor" class="hidden items-center gap-2.5 mb-5">
+            <span class="rn-detail-avatar" aria-hidden="true">A</span>
+            <div class="min-w-0 flex-1">
+              <p class="rn-detail-author">AceBase Gear</p>
+              <p class="rn-detail-sub">Gear notes &amp; reference</p>
+            </div>
+            <button id="gmSave" type="button" class="rn-detail-save" data-gear-save="" aria-pressed="false" aria-label="Save this gear note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-9.4-8.8A5.2 5.2 0 0 1 12 6.3a5.2 5.2 0 0 1 9.4 5.4c-2.2 4.4-9.4 8.8-9.4 8.8Z"/></svg>
+              <span data-save-label>Save</span>
+            </button>
+          </div>
           <div class="flex items-center gap-2 flex-wrap">
             <span id="gmCategory" class="inline-block text-xs font-semibold tracking-wide bg-zinc-900 text-white px-3 py-1 rounded-full">Services</span>
           </div>
           <h2 id="gmTitle" class="font-serif-brand text-2xl sm:text-[26px] font-bold text-zinc-900 leading-snug mt-4">Product</h2>
           <p id="gmNote" class="text-sm text-zinc-600 leading-relaxed mt-3.5">Reference price only. Contact us by chat or email to confirm availability and the final total.</p>
+          <div id="gmTags" class="hidden"></div>
           <div id="gmSpecsWrap" class="mt-4 hidden">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-2">Specs &amp; prices</p>
+            <p id="gmSpecsLabel" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-2">Specs &amp; prices</p>
             <div id="gmSpecs" class="max-h-44 overflow-y-auto rounded-xl border border-[#e4e4e7] divide-y divide-[#f4f4f5]"></div>
           </div>
           <div id="gmFulfillWrap" class="mt-4 hidden">

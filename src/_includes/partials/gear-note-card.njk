@@ -1,0 +1,38 @@
+{% set tag0 = card.tags[0] if card.tags and card.tags.length else "" %}
+{% set tag1 = card.tags[1] if card.tags and card.tags.length > 1 else "" %}
+{% set kind = "mouse" %}
+{% if tag0 == "Mousepad" or tag1 == "Mousepad" %}
+  {% set kind = "mousepad" %}
+{% elif tag0 == "Mechanical Keyboard" or tag1 == "Mechanical Keyboard" %}
+  {% set kind = "keyboard" %}
+{% elif tag0 == "Accessory" or tag1 == "Accessory" %}
+  {% set kind = "accessory" %}
+{% endif %}
+<article id="{{ card.id }}"
+         class="masonry-item rn-card{% if kind == 'keyboard' %} rn-card--keyboard{% endif %}"
+         data-gear-id="{{ card.id }}"
+         data-category="gear"
+         data-rn-kind="{{ kind }}"
+         data-search="{{ card.search | lower }}"
+         {% if card.images %}data-rotate-images='{{ (card.coverImages or card.images) | dump | safe }}'{% endif %}>
+  <div class="rn-card__media" data-open-gear="{{ card.id }}" role="button" tabindex="0" aria-label="Open {{ card.name }}">
+    <img src="{{ card.image }}" alt="{{ card.alt }}" loading="lazy" decoding="async">
+    {% if card.images and card.images.length > 1 %}
+    <span class="rn-card__carousel" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="12" height="16" rx="2"/><path d="M4 8v10a2 2 0 0 0 2 2h10"/></svg>
+    </span>
+    {% endif %}
+  </div>
+  <h2 class="rn-card__title" data-open-gear="{{ card.id }}">{{ card.name }}</h2>
+  <div class="rn-card__meta">
+    <a class="rn-card__amazon"
+       href="{{ card | amazonSearchUrl }}"
+       target="_blank"
+       rel="nofollow sponsored noopener noreferrer"
+       aria-label="Search Amazon for {{ card.name }} (opens in a new tab)">
+      <span class="rn-card__amazon-lead">Search Amazon</span>
+      <span class="rn-card__amazon-note">(opens in a new tab)</span>
+      <span aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+</article>

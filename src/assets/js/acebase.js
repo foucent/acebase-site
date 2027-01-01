@@ -80,6 +80,44 @@
     return /^\/gear\/?$/i.test(window.location.pathname);
   }
 
+  var savedGearKey = "acebase-gear-saved-v1";
+
+  function readSavedGear() {
+    try {
+      var raw = window.localStorage.getItem(savedGearKey);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list.filter(function (id) { return typeof id === "string"; }) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeSavedGear(list) {
+    try { window.localStorage.setItem(savedGearKey, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function syncGearSaveButtons() {
+    var saved = readSavedGear();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-gear-save]"), function (btn) {
+      var id = btn.getAttribute("data-gear-save");
+      if (!id) return;
+      var on = saved.indexOf(id) !== -1;
+      btn.classList.toggle("is-saved", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var label = btn.querySelector("[data-save-label]");
+      if (label) label.textContent = on ? "Saved" : "Save";
+    });
+  }
+
+  function toggleGearSaved(id) {
+    if (!id) return;
+    var list = readSavedGear();
+    var idx = list.indexOf(id);
+    if (idx === -1) list.push(id); else list.splice(idx, 1);
+    writeSavedGear(list);
+    syncGearSaveButtons();
+  }
+
   function quoteMessage(item, spec) {
     var name = spec ? spec.name : (item.quoteName || item.name);
     var price = item.category === "gear" ? "" : (spec ? spec.priceText : (item.price || ""));
@@ -347,8 +385,12 @@
   if (modal) {
     var el = {
       image: document.getElementById("gmImage"),
+      author: document.getElementById("gmAuthor"),
+      save: document.getElementById("gmSave"),
       category: document.getElementById("gmCategory"),
       title: document.getElementById("gmTitle"),
+      tags: document.getElementById("gmTags"),
+      specsLabel: document.getElementById("gmSpecsLabel"),
       quote: document.getElementById("gmQuote"),
       amazon: document.getElementById("gmAmazon"),
       usdtDirect: document.getElementById("gmUsdtDirect"),
@@ -541,8 +583,32 @@
       if (!item) return;
       active = item;
       var canUsdtDirect = item.category === "digital" && !item.downloadUrl && item.specs && item.specs.length && !!(usdtDirectConfig && usdtDirectConfig.enabled);
-      var searchOnAmazon = isGearPage() && item.category === "gear";
-      modal.classList.toggle("ab-lightbox", item.category === "gear");
+      var rnDetail = isGearPage() && item.category === "gear";
+      var searchOnAmazon = rnDetail;
+      modal.classList.toggle("ab-lightbox", item.category === "gear" && !rnDetail);
+      modal.classList.toggle("ab-rn-detail", rnDetail);
+      if (el.author) {
+        el.author.classList.toggle("hidden", !rnDetail);
+        el.author.classList.toggle("flex", rnDetail);
+      }
+      if (el.category) el.category.classList.toggle("hidden", rnDetail);
+      if (el.save) {
+        if (rnDetail) el.save.setAttribute("data-gear-save", item.id);
+        else el.save.removeAttribute("data-gear-save");
+      }
+      if (el.tags) {
+        if (rnDetail && item.tags && item.tags.length) {
+          el.tags.innerHTML = item.tags.map(function (tag) {
+            var clean = String(tag || "").trim().replace(/\s+/g, "");
+            return clean ? '<span class="rn-detail-tag">#' + escapeHtml(clean) + "</span>" : "";
+          }).join("");
+          el.tags.classList.toggle("hidden", !el.tags.innerHTML);
+        } else {
+          el.tags.innerHTML = "";
+          el.tags.classList.add("hidden");
+        }
+      }
+      if (el.specsLabel) el.specsLabel.textContent = rnDetail ? "Options" : "Specs & prices";
       startGallery(item);
       el.image.alt = item.alt;
       el.category.textContent = labels[item.category] || item.category;
@@ -586,10 +652,12 @@
       }
       if (item.detailUrl) {
         el.detail.href = item.detailUrl;
+        el.detail.textContent = item.detailLabel || "Open the detail page";
         el.detail.classList.remove("hidden");
       } else {
         el.detail.classList.add("hidden");
       }
+      syncGearSaveButtons();
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       document.body.style.overflow = "hidden";
@@ -701,4 +769,38 @@
       }
     }
   }
+
+  document.addEventListener("click", function (event) {
+    var saveBtn = event.target.closest ? event.target.closest("[data-gear-save]") : null;
+    if (!saveBtn) return;
+    var id = saveBtn.getAttribute("data-gear-save");
+    if (!id) return;
+    event.preventDefault();
+    event.stopPropagation();
+    toggleGearSaved(id);
+  });
+
+  (function bindGearNoteFilters() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-rn-filter]"));
+    if (!tabs.length) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".rn-card"));
+    function applyFilter(filter) {
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute("data-rn-filter") === filter;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      cards.forEach(function (card) {
+        var kind = card.getAttribute("data-rn-kind");
+        card.hidden = !(filter === "all" || kind === filter);
+      });
+    }
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        applyFilter(tab.getAttribute("data-rn-filter") || "all");
+      });
+    });
+  })();
+
+  syncGearSaveButtons();
 })();
