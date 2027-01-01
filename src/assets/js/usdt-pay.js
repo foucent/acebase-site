@@ -46,6 +46,9 @@
     paymentId: document.getElementById("payPaymentId"),
     product: document.getElementById("payProduct"),
     spec: document.getElementById("paySpec"),
+    fulfillmentRow: document.getElementById("payFulfillmentRow"),
+    fulfillment: document.getElementById("payFulfillment"),
+    fulfillmentNote: document.getElementById("payFulfillmentNote"),
     baseAmount: document.getElementById("payBaseAmount"),
     amount: document.getElementById("payAmountUsdt"),
     amountInline: document.getElementById("payAmountInline"),
@@ -163,6 +166,20 @@
     el.payWalletBtn.disabled = !(waiting && state.walletAddress && state.walletMainnet && !state.checking);
   }
 
+  function renderFulfillment(order) {
+    var details = Array.isArray(order.fulfillment_details) ? order.fulfillment_details : [];
+    if (el.fulfillmentRow) el.fulfillmentRow.classList.toggle("hidden", !details.length);
+    if (el.fulfillmentNote) el.fulfillmentNote.classList.toggle("hidden", !details.length);
+    if (!el.fulfillment) return;
+    el.fulfillment.textContent = "";
+    details.forEach(function (item, idx) {
+      if (idx) el.fulfillment.appendChild(document.createElement("br"));
+      var span = document.createElement("span");
+      span.textContent = (item.label || item.name || "") + ": " + (item.value || "");
+      el.fulfillment.appendChild(span);
+    });
+  }
+
   function renderOrder(order) {
     state.order = order;
     state.clockOffset = Number(order.server_time || Date.now()) - Date.now();
@@ -170,6 +187,7 @@
     if (el.paymentId) el.paymentId.textContent = order.payment_id || order.id;
     if (el.product) el.product.textContent = order.product_name || "—";
     if (el.spec) el.spec.textContent = order.spec_label || "—";
+    renderFulfillment(order);
     if (el.baseAmount) el.baseAmount.textContent = "$" + Number(order.base_amount_usdt || 0).toFixed(2);
     if (el.amount) el.amount.textContent = order.amount_usdt;
     if (el.amountInline) el.amountInline.textContent = order.amount_usdt;

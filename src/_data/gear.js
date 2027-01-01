@@ -425,7 +425,22 @@ const gear = [
     "image": "/assets/digital/pubg-mobile-square.png",
     "alt": "PUBG Mobile UC wordmark",
     "detailUrl": "/top-ups/pubg-mobile/",
+    "cardOpensDetail": true,
     "actionLabel": "Inquire",
+    "fulfillmentHint": "Only Player ID is required for PUBG Mobile UC top-up. Enter it correctly to avoid top-up errors or delays.",
+    "fulfillmentNote": "Important: Not available for Japanese / Korean / Taiwan / Vietnam servers. We never ask for your password or SMS code.",
+    "fulfillmentFields": [
+      {
+        "name": "player_id",
+        "label": "Player ID",
+        "type": "number",
+        "placeholder": "Enter Player ID",
+        "required": true,
+        "minLength": 5,
+        "maxLength": 20,
+        "pattern": "^[0-9]+$"
+      }
+    ],
     "quoteName": "PUBG Mobile UC — 60 UC",
     "quotePrice": "0.80",
     "specs": [
@@ -500,7 +515,7 @@ const gear = [
     "tier": "100 G-COIN",
     "image": "/assets/digital/pubg-gcoin-square.png",
     "alt": "PUBG G-COIN wordmark",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/pubg-gcoin/",
     "actionLabel": "Inquire",
     "quoteName": "PUBG G-COIN — 100 G-COIN",
     "quotePrice": "0.86",
@@ -541,7 +556,25 @@ const gear = [
         "label": "11200 G-COIN",
         "priceText": "$77.67"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "player_id",
+        "label": "Player ID",
+        "type": "number",
+        "placeholder": "Enter Player ID",
+        "required": true,
+        "minLength": 5,
+        "maxLength": 20,
+        "pattern": "^[0-9]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter your PUBG Player ID. Only Player ID is required for PUBG G-COIN top-up.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailNote": "Enter your PUBG Player ID correctly. Double-check the account before paying.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "arena-breakout",
@@ -552,7 +585,7 @@ const gear = [
     "tier": "60 + 6 Bonds",
     "image": "/assets/digital/arena-breakout-square.png",
     "alt": "Arena Breakout wordmark",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/arena-breakout/",
     "actionLabel": "Inquire",
     "quoteName": "Arena Breakout — 60 + 6 Bonds",
     "quotePrice": "0.75",
@@ -599,7 +632,24 @@ const gear = [
         "label": "13000 + 640 Bonds",
         "priceText": "$144.77"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "player_id",
+        "label": "Player ID",
+        "type": "number",
+        "placeholder": "Enter Player ID",
+        "required": true,
+        "minLength": 4,
+        "maxLength": 20,
+        "pattern": "^[0-9]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter your Arena Breakout Player ID. Only Player ID is required.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailType": "Game Top-up"
   },
   {
     "id": "delta-force",
@@ -610,7 +660,7 @@ const gear = [
     "tier": "30 Coins",
     "image": "/assets/digital/delta-force-square.png",
     "alt": "Delta Force wordmark",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/delta-force/",
     "actionLabel": "Inquire",
     "quoteName": "Delta Force — 30 Coins",
     "quotePrice": "0.40",
@@ -669,7 +719,24 @@ const gear = [
         "label": "6480 + 1620 Coins",
         "priceText": "$76.91"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "player_id",
+        "label": "Player ID / UID",
+        "type": "number",
+        "placeholder": "Enter Player ID",
+        "required": true,
+        "minLength": 4,
+        "maxLength": 20,
+        "pattern": "^[0-9]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter your Delta Force Player ID / UID. Only Player ID / UID is required.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailType": "Game Top-up"
   },
   {
     "id": "valorant",
@@ -680,7 +747,7 @@ const gear = [
     "tier": "475 VP",
     "image": "/assets/digital/valorant-square.png",
     "alt": "VALORANT wordmark",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/valorant/",
     "actionLabel": "Inquire",
     "quoteName": "VALORANT — 475 VP",
     "quotePrice": "3.15",
@@ -721,7 +788,24 @@ const gear = [
         "label": "11000 VP",
         "priceText": "$65"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "riot_id",
+        "label": "Riot ID",
+        "type": "text",
+        "placeholder": "Name#TAG",
+        "required": true,
+        "minLength": 3,
+        "maxLength": 40
+      }
+    ],
+    "fulfillmentHint": "Enter your Riot ID (Name#TAG). Make sure the region of your Riot account matches the purchase.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailNote": "Your Riot account region must match the purchase; region cannot be changed after delivery.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "cs2",
@@ -732,7 +816,7 @@ const gear = [
     "tier": "CS2 Case Key",
     "image": "/assets/digital/cs2-square.png",
     "alt": "CS2 Skins & Credits wordmark",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/cs2/",
     "actionLabel": "Inquire",
     "quoteName": "CS2 Skins & Credits — CS2 Case Key",
     "quotePrice": "2.29",
@@ -761,7 +845,24 @@ const gear = [
         "label": "Steam Wallet $20",
         "priceText": "$18.79"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "steam_account",
+        "label": "Steam Account / Email",
+        "type": "text",
+        "placeholder": "Steam login name or account email",
+        "required": true,
+        "minLength": 3,
+        "maxLength": 80
+      }
+    ],
+    "fulfillmentHint": "Enter your Steam account name or account email for the CS2 key / Steam Wallet item.",
+    "fulfillmentNote": "Steam items and wallet codes are delivered after payment confirms. Double-check your Steam account details before paying.",
+    "detailRegion": "Global",
+    "detailNote": "For Steam Wallet codes, enter the email where the code should be delivered.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "apex-legends",
@@ -772,7 +873,7 @@ const gear = [
     "tier": "500 Apex Coins",
     "image": "/assets/digital/apex-legends-square.png",
     "alt": "Apex Legends Coins wordmark",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/apex-legends/",
     "actionLabel": "Inquire",
     "quoteName": "Apex Legends Coins — 500 Apex Coins",
     "quotePrice": "4.60",
@@ -814,7 +915,24 @@ const gear = [
         "priceText": "$91.80"
       }
     ],
-    "updated": "2026-12-27"
+    "updated": "2026-12-27",
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "ea_email",
+        "label": "EA Account Email",
+        "type": "email",
+        "placeholder": "EA account email",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address linked to your EA account.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailNote": "Apex Coins are credited to the EA account tied to the email you enter.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "pubg-gcoins",
@@ -825,7 +943,7 @@ const gear = [
     "tier": "100 coin",
     "image": "/assets/digital/pubg-gcoins-square.png",
     "alt": "PUBG G-COIN CDK wordmark",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/pubg-gcoins/",
     "actionLabel": "Inquire",
     "quoteName": "PUBG G-COIN CDK — 100 coin",
     "quotePrice": "0.91",
@@ -866,7 +984,23 @@ const gear = [
         "label": "11200 coin",
         "priceText": "$88.60"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "email",
+        "label": "Email Address (code delivery)",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address where the PUBG G-COIN CDK should be delivered.",
+    "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
+    "detailRegion": "Global",
+    "detailType": "CDK Code"
   },
   {
     "id": "aus-lamzu-maya-x-8k",
@@ -1578,7 +1712,7 @@ const gear = [
     "tier": "60 Genesis Crystals",
     "image": "/assets/digital/genshin-square.png",
     "alt": "Genshin Impact (Global)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/genshin-impact/",
     "actionLabel": "Inquire",
     "quoteName": "Genshin Impact (Global) — 60 Genesis Crystals",
     "quotePrice": "0.99",
@@ -1626,7 +1760,38 @@ const gear = [
         "label": "6480+1600 Genesis Crystals",
         "priceText": "$99.99"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "uid",
+        "label": "UID",
+        "type": "number",
+        "placeholder": "Enter Genshin Impact UID",
+        "required": true,
+        "minLength": 8,
+        "maxLength": 12,
+        "pattern": "^[0-9]+$"
+      },
+      {
+        "name": "server",
+        "label": "Server",
+        "type": "select",
+        "placeholder": "Select Server",
+        "required": true,
+        "options": [
+          "America",
+          "Europe",
+          "Asia",
+          "TW / HK / MO"
+        ]
+      }
+    ],
+    "fulfillmentHint": "Enter your Genshin Impact UID and select your server.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailNote": "Select the server your UID belongs to. The UID and server must match.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "identity-v",
@@ -1637,7 +1802,7 @@ const gear = [
     "tier": "60 Echoes",
     "image": "/assets/digital/identity-v-square.png",
     "alt": "Identity V (Global)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/identity-v/",
     "actionLabel": "Inquire",
     "quoteName": "Identity V (Global) — 60 Echoes",
     "quotePrice": "0.94",
@@ -1691,7 +1856,24 @@ const gear = [
         "label": "6660 Echoes",
         "priceText": "$101.20"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "player_id",
+        "label": "Player ID",
+        "type": "number",
+        "placeholder": "Enter Player ID",
+        "required": true,
+        "minLength": 4,
+        "maxLength": 20,
+        "pattern": "^[0-9]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter your Identity V Player ID. Only Player ID is required.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailType": "Game Top-up"
   },
   {
     "id": "honor-of-kings",
@@ -1702,7 +1884,7 @@ const gear = [
     "tier": "80 Tokens",
     "image": "/assets/digital/hok-square.png",
     "alt": "Honor of Kings (Global)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/honor-of-kings/",
     "actionLabel": "Inquire",
     "quoteName": "Honor of Kings (Global) — 80 Tokens",
     "quotePrice": "0.90",
@@ -1762,7 +1944,24 @@ const gear = [
         "label": "8000+360 Tokens",
         "priceText": "$90.00"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "player_id",
+        "label": "Player ID",
+        "type": "number",
+        "placeholder": "Enter Player ID",
+        "required": true,
+        "minLength": 4,
+        "maxLength": 20,
+        "pattern": "^[0-9]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter your Honor of Kings Player ID. Only Player ID is required.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailType": "Game Top-up"
   },
   {
     "id": "honkai-star-rail",
@@ -1773,7 +1972,7 @@ const gear = [
     "tier": "60 Oneiric Shards",
     "image": "/assets/digital/honkai-star-rail-square.png",
     "alt": "Honkai: Star Rail (Global)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/honkai-star-rail/",
     "actionLabel": "Inquire",
     "quoteName": "Honkai: Star Rail (Global) — 60 Oneiric Shards",
     "quotePrice": "0.99",
@@ -1821,7 +2020,37 @@ const gear = [
         "label": "6480+1600 Oneiric Shards",
         "priceText": "$99.99"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "uid",
+        "label": "UID",
+        "type": "number",
+        "placeholder": "Enter Honkai: Star Rail UID",
+        "required": true,
+        "minLength": 8,
+        "maxLength": 12,
+        "pattern": "^[0-9]+$"
+      },
+      {
+        "name": "server",
+        "label": "Server",
+        "type": "select",
+        "placeholder": "Select Server",
+        "required": true,
+        "options": [
+          "America",
+          "Europe",
+          "Asia"
+        ]
+      }
+    ],
+    "fulfillmentHint": "Enter your Honkai: Star Rail UID and select your server.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailNote": "Select the server your UID belongs to. The UID and server must match.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "zenless-zone-zero",
@@ -1832,7 +2061,7 @@ const gear = [
     "tier": "60 Monochrome",
     "image": "/assets/digital/zenless-zone-zero-square.png",
     "alt": "Zenless Zone Zero (Global)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/zenless-zone-zero/",
     "actionLabel": "Inquire",
     "quoteName": "Zenless Zone Zero (Global) — 60 Monochrome",
     "quotePrice": "0.99",
@@ -1880,7 +2109,37 @@ const gear = [
         "label": "6480+1600 Monochrome",
         "priceText": "$99.99"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "uid",
+        "label": "UID",
+        "type": "number",
+        "placeholder": "Enter Zenless Zone Zero UID",
+        "required": true,
+        "minLength": 8,
+        "maxLength": 12,
+        "pattern": "^[0-9]+$"
+      },
+      {
+        "name": "server",
+        "label": "Server",
+        "type": "select",
+        "placeholder": "Select Server",
+        "required": true,
+        "options": [
+          "America",
+          "Europe",
+          "Asia"
+        ]
+      }
+    ],
+    "fulfillmentHint": "Enter your Zenless Zone Zero UID and select your server.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailNote": "Select the server your UID belongs to. The UID and server must match.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "wuthering-waves",
@@ -1891,7 +2150,7 @@ const gear = [
     "tier": "60 Lunites",
     "image": "/assets/digital/wuthering-waves-square.png",
     "alt": "Wuthering Waves (Global)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/wuthering-waves/",
     "actionLabel": "Inquire",
     "quoteName": "Wuthering Waves (Global) — 60 Lunites",
     "quotePrice": "0.87",
@@ -1957,7 +2216,38 @@ const gear = [
         "label": "6480+1600 Lunites ×10",
         "priceText": "$869.93"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "uid",
+        "label": "UID",
+        "type": "number",
+        "placeholder": "Enter Wuthering Waves UID",
+        "required": true,
+        "minLength": 8,
+        "maxLength": 12,
+        "pattern": "^[0-9]+$"
+      },
+      {
+        "name": "server",
+        "label": "Server",
+        "type": "select",
+        "placeholder": "Select Server",
+        "required": true,
+        "options": [
+          "America",
+          "Europe",
+          "Asia",
+          "HK / TW / MO"
+        ]
+      }
+    ],
+    "fulfillmentHint": "Enter your Wuthering Waves UID and select your server.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailNote": "Select the server your UID belongs to. The UID and server must match.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "free-fire",
@@ -1968,7 +2258,7 @@ const gear = [
     "tier": "100+10 Diamonds",
     "image": "/assets/digital/free-fire-square.png",
     "alt": "Free Fire (Global)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/free-fire/",
     "actionLabel": "Inquire",
     "quoteName": "Free Fire (Global) — 100+10 Diamonds",
     "quotePrice": "0.91",
@@ -2034,7 +2324,24 @@ const gear = [
         "label": "5600+560 Diamonds",
         "priceText": "$39.00"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "player_id",
+        "label": "Player ID",
+        "type": "number",
+        "placeholder": "Enter Player ID",
+        "required": true,
+        "minLength": 4,
+        "maxLength": 20,
+        "pattern": "^[0-9]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter your Free Fire Player ID. Only Player ID is required.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailType": "Game Top-up"
   },
   {
     "id": "mobile-legends",
@@ -2045,7 +2352,7 @@ const gear = [
     "tier": "78+8 Diamonds",
     "image": "/assets/digital/mobile-legends-square.png",
     "alt": "Mobile Legends: Bang Bang",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/mobile-legends/",
     "actionLabel": "Inquire",
     "quoteName": "Mobile Legends: Bang Bang — 78+8 Diamonds",
     "quotePrice": "1.33",
@@ -2111,7 +2418,35 @@ const gear = [
         "label": "7740+1548 Diamonds",
         "priceText": "$131.08"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "user_id",
+        "label": "User ID",
+        "type": "number",
+        "placeholder": "Enter MLBB User ID",
+        "required": true,
+        "minLength": 4,
+        "maxLength": 20,
+        "pattern": "^[0-9]+$"
+      },
+      {
+        "name": "zone_id",
+        "label": "Zone ID",
+        "type": "number",
+        "placeholder": "Enter Zone ID",
+        "required": true,
+        "minLength": 1,
+        "maxLength": 8,
+        "pattern": "^[0-9]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter your Mobile Legends User ID and Zone ID.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailNote": "Find both your User ID and Zone ID in your MLBB profile. Both must be correct.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "fortnite",
@@ -2122,7 +2457,7 @@ const gear = [
     "tier": "Operation Brite Starter Pack",
     "image": "/assets/digital/fortnite-card-square.png",
     "alt": "Fortnite (Global)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/fortnite/",
     "actionLabel": "Inquire",
     "quoteName": "Fortnite (Global) — Operation Brite Starter Pack",
     "quotePrice": "4.44",
@@ -2188,7 +2523,24 @@ const gear = [
         "label": "12500 V-Bucks",
         "priceText": "$80.09"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "epic_email",
+        "label": "Epic Games Account Email",
+        "type": "email",
+        "placeholder": "Epic Games account email",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address linked to your Epic Games account.",
+    "fulfillmentNote": "We top up YOUR game account using the details you enter. Never share your password, SMS code, or authenticator. Double-check your ID before paying — wrong details can fail the top-up.",
+    "detailRegion": "Global",
+    "detailNote": "Enter the Epic Games account email that should receive the V-Bucks or pack.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "roblox-gift-card",
@@ -2199,7 +2551,7 @@ const gear = [
     "tier": "800 Robux Gift Card",
     "image": "/assets/digital/roblox-gift-card-square.png",
     "alt": "Roblox Gift Card (Global, Robux)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/roblox-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Roblox Gift Card (Global, Robux) — 800 Robux Gift Card",
     "quotePrice": "9.13",
@@ -2229,7 +2581,23 @@ const gear = [
         "label": "10000 Robux Gift Card",
         "priceText": "$101.70"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "email",
+        "label": "Email Address (code delivery)",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address where the Roblox gift card code should be delivered.",
+    "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
+    "detailRegion": "Global",
+    "detailType": "Game Top-up"
   },
   {
     "id": "steam-wallet",
@@ -2240,7 +2608,7 @@ const gear = [
     "tier": "5 USD",
     "image": "/assets/digital/steam-wallet-square.png",
     "alt": "Steam Wallet Gift Card (USD)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/steam-wallet/",
     "actionLabel": "Inquire",
     "quoteName": "Steam Wallet Gift Card (USD) — 5 USD",
     "quotePrice": "4.69",
@@ -2264,7 +2632,24 @@ const gear = [
         "label": "20 USD",
         "priceText": "$18.79"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "email",
+        "label": "Email Address (code delivery)",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address where the Steam Wallet code should be delivered.",
+    "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
+    "detailRegion": "US",
+    "detailNote": "US Steam Wallet code. Region-locked codes cannot be exchanged once delivered.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "apple-gift-card",
@@ -2275,7 +2660,7 @@ const gear = [
     "tier": "25 USD",
     "image": "/assets/digital/apple-gift-card-square.png",
     "alt": "Apple / iTunes Gift Card (US)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/apple-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Apple / iTunes Gift Card (US) — 25 USD",
     "quotePrice": "25.50",
@@ -2317,7 +2702,24 @@ const gear = [
         "label": "70 USD",
         "priceText": "$71.37"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "email",
+        "label": "Email Address (code delivery)",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address where the Apple / iTunes gift card code should be delivered.",
+    "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
+    "detailRegion": "US",
+    "detailNote": "US Apple / iTunes region only. Region-locked codes cannot be exchanged once delivered.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "google-play-gift-card",
@@ -2328,7 +2730,7 @@ const gear = [
     "tier": "5 USD",
     "image": "/assets/digital/google-play-gift-card-square.png",
     "alt": "Google Play Gift Card (US)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/google-play-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Google Play Gift Card (US) — 5 USD",
     "quotePrice": "4.89",
@@ -2376,7 +2778,24 @@ const gear = [
         "label": "100 USD",
         "priceText": "$97.74"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "email",
+        "label": "Email Address (code delivery)",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address where the Google Play gift card code should be delivered.",
+    "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
+    "detailRegion": "US",
+    "detailNote": "US Google Play region only. Region-locked codes cannot be exchanged once delivered.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "netflix-gift-card",
@@ -2387,7 +2806,7 @@ const gear = [
     "tier": "15 USD",
     "image": "/assets/digital/netflix-gift-card-us-square.png",
     "alt": "Netflix Gift Card (US)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/netflix-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Netflix Gift Card (US) — 15 USD",
     "quotePrice": "14.98",
@@ -2435,7 +2854,24 @@ const gear = [
         "label": "100 USD",
         "priceText": "$97.50"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "email",
+        "label": "Email Address (code delivery)",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address where the Netflix gift card code should be delivered.",
+    "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
+    "detailRegion": "US",
+    "detailNote": "US Netflix gift card. Region-locked codes cannot be exchanged once delivered.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "playstation-gift-card",
@@ -2446,7 +2882,7 @@ const gear = [
     "tier": "25 USD",
     "image": "/assets/digital/playstation-square.png",
     "alt": "PlayStation Gift Card (US)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/playstation-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "PlayStation Gift Card (US) — 25 USD",
     "quotePrice": "24.38",
@@ -2494,7 +2930,24 @@ const gear = [
         "label": "250 USD",
         "priceText": "$243.75"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "email",
+        "label": "Email Address (code delivery)",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address where the PlayStation gift card code should be delivered.",
+    "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
+    "detailRegion": "US",
+    "detailNote": "US PlayStation Store region only. Region-locked codes cannot be exchanged once delivered.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "xbox-gift-card",
@@ -2505,7 +2958,7 @@ const gear = [
     "tier": "15 USD",
     "image": "/assets/digital/xbox-gift-card-square.png",
     "alt": "Xbox Gift Card (US)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/xbox-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Xbox Gift Card (US) — 15 USD",
     "quotePrice": "14.55",
@@ -2541,7 +2994,24 @@ const gear = [
         "label": "100 USD",
         "priceText": "$90.00"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "email",
+        "label": "Email Address (code delivery)",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address where the Xbox gift card code should be delivered.",
+    "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
+    "detailRegion": "US",
+    "detailNote": "US Xbox region only. Region-locked codes cannot be exchanged once delivered.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "nintendo-eshop-gift-card",
@@ -2552,7 +3022,7 @@ const gear = [
     "tier": "5 USD",
     "image": "/assets/digital/nintendo-eshop-square.png",
     "alt": "Nintendo eShop Gift Card (US)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/nintendo-eshop-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Nintendo eShop Gift Card (US) — 5 USD",
     "quotePrice": "4.69",
@@ -2594,7 +3064,24 @@ const gear = [
         "label": "100 USD",
         "priceText": "$93.85"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "email",
+        "label": "Email Address (code delivery)",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address where the Nintendo eShop gift card code should be delivered.",
+    "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
+    "detailRegion": "US",
+    "detailNote": "US Nintendo eShop region only. Region-locked codes cannot be exchanged once delivered.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "discord-nitro",
@@ -2605,7 +3092,7 @@ const gear = [
     "tier": "1 Month Nitro Basic",
     "image": "/assets/digital/discord-nitro-square.png",
     "alt": "Discord Nitro",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/discord-nitro/",
     "actionLabel": "Inquire",
     "quoteName": "Discord Nitro — 1 Month Nitro Basic",
     "quotePrice": "4.65",
@@ -2629,7 +3116,23 @@ const gear = [
         "label": "1 Year Nitro",
         "priceText": "$92.59"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "discord_email",
+        "label": "Discord Account Email",
+        "type": "email",
+        "placeholder": "Discord account email",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address linked to your Discord account.",
+    "fulfillmentNote": "The Nitro subscription is activated on the Discord account matching the email you enter after payment confirms.",
+    "detailRegion": "Global",
+    "detailType": "Subscription"
   },
   {
     "id": "telegram-premium",
@@ -2640,7 +3143,7 @@ const gear = [
     "tier": "1 Month Premium",
     "image": "/assets/digital/telegram-square.png",
     "alt": "Telegram Premium",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/telegram-premium/",
     "actionLabel": "Inquire",
     "quoteName": "Telegram Premium — 1 Month Premium",
     "quotePrice": "4.88",
@@ -2652,7 +3155,24 @@ const gear = [
         "label": "1 Month Premium",
         "priceText": "$4.88"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "telegram_username",
+        "label": "Telegram @username",
+        "type": "text",
+        "placeholder": "@yourusername",
+        "required": true,
+        "minLength": 5,
+        "maxLength": 32,
+        "pattern": "^@?[A-Za-z][A-Za-z0-9_]{4,31}$"
+      }
+    ],
+    "fulfillmentHint": "Enter the Telegram @username that should receive Premium.",
+    "fulfillmentNote": "Telegram Premium is activated on the @username you enter after payment confirms. Double-check the username before paying.",
+    "detailRegion": "Global",
+    "detailType": "Subscription"
   },
   {
     "id": "douyin-cn",
@@ -2663,7 +3183,7 @@ const gear = [
     "tier": "1000 Diamonds",
     "image": "/assets/digital/douyin-top-up-square.png",
     "alt": "抖音 Douyin Diamonds (CN)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/douyin-cn/",
     "actionLabel": "Inquire",
     "quoteName": "抖音 Douyin Diamonds (CN) — 1000 Diamonds",
     "quotePrice": "15.94",
@@ -2753,7 +3273,24 @@ const gear = [
         "label": "100000 Diamonds",
         "priceText": "$1672.49"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "account",
+        "label": "Douyin ID / Phone Number",
+        "type": "text",
+        "placeholder": "Douyin ID or bound phone number",
+        "required": true,
+        "minLength": 4,
+        "maxLength": 50
+      }
+    ],
+    "fulfillmentHint": "Enter the Douyin ID or bound phone number of the account to top up.",
+    "fulfillmentNote": "Requires a China-region account. Enter the exact account ID or bound phone number used in the app.",
+    "detailRegion": "CN",
+    "detailNote": "China region only. Enter the exact Douyin account ID or bound phone number.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "kuaishou-cn",
@@ -2764,7 +3301,7 @@ const gear = [
     "tier": "1000 Coins",
     "image": "/assets/digital/kuaishou-cn-square.png",
     "alt": "快手 Kuaishou Coins (CN)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/kuaishou-cn/",
     "actionLabel": "Inquire",
     "quoteName": "快手 Kuaishou Coins (CN) — 1000 Coins",
     "quotePrice": "15.65",
@@ -2860,7 +3397,24 @@ const gear = [
         "label": "200000 Coins",
         "priceText": "$3416.72"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "account",
+        "label": "Kuaishou ID / Phone Number",
+        "type": "text",
+        "placeholder": "Kuaishou ID or bound phone number",
+        "required": true,
+        "minLength": 4,
+        "maxLength": 50
+      }
+    ],
+    "fulfillmentHint": "Enter the Kuaishou ID or bound phone number of the account to top up.",
+    "fulfillmentNote": "Requires a China-region account. Enter the exact account ID or bound phone number used in the app.",
+    "detailRegion": "CN",
+    "detailNote": "China region only. Enter the exact Kuaishou account ID or bound phone number.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "xiaohongshu",
@@ -2871,7 +3425,7 @@ const gear = [
     "tier": "400 Shubi",
     "image": "/assets/digital/xiaohongshu-square.png",
     "alt": "小红书 Xiaohongshu Shubi (CN)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/xiaohongshu/",
     "actionLabel": "Inquire",
     "quoteName": "小红书 Xiaohongshu Shubi (CN) — 400 Shubi",
     "quotePrice": "6.33",
@@ -2937,7 +3491,24 @@ const gear = [
         "label": "366660 Shubi",
         "priceText": "$6420.24"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "account",
+        "label": "Xiaohongshu ID / Phone Number",
+        "type": "text",
+        "placeholder": "Xiaohongshu ID or bound phone number",
+        "required": true,
+        "minLength": 4,
+        "maxLength": 50
+      }
+    ],
+    "fulfillmentHint": "Enter the Xiaohongshu ID or bound phone number of the account to top up.",
+    "fulfillmentNote": "Requires a China-region account. Enter the exact account ID or bound phone number used in the app.",
+    "detailRegion": "CN",
+    "detailNote": "China region only. Enter the exact Xiaohongshu account ID or bound phone number.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "app-store-china-card",
@@ -2948,7 +3519,7 @@ const gear = [
     "tier": "¥50",
     "image": "/assets/digital/app-store-china-square.png",
     "alt": "App Store China Gift Card (CN)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/app-store-china-card/",
     "actionLabel": "Inquire",
     "quoteName": "App Store China Gift Card (CN) — ¥50",
     "quotePrice": "8.01",
@@ -3014,7 +3585,24 @@ const gear = [
         "label": "¥2000",
         "priceText": "$320.10"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "email",
+        "label": "Email Address (code delivery)",
+        "type": "email",
+        "placeholder": "you@example.com",
+        "required": true,
+        "maxLength": 120,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter the email address where the App Store China gift card code should be delivered.",
+    "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
+    "detailRegion": "CN",
+    "detailNote": "China App Store / Apple ID region only. Region-locked codes cannot be exchanged once delivered.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "honor-of-kings-cn",
@@ -3025,7 +3613,7 @@ const gear = [
     "tier": "680 Tokens",
     "image": "/assets/digital/hok-cn-square.png",
     "alt": "王者荣耀 Honor of Kings (CN)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/honor-of-kings-cn/",
     "actionLabel": "Inquire",
     "quoteName": "王者荣耀 Honor of Kings (CN) — 680 Tokens",
     "quotePrice": "10.57",
@@ -3073,7 +3661,24 @@ const gear = [
         "label": "6480 Tokens ×5",
         "priceText": "$503.36"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "account",
+        "label": "Honor of Kings CN Account / Player ID",
+        "type": "text",
+        "placeholder": "Game ID / OpenID / bound account",
+        "required": true,
+        "minLength": 4,
+        "maxLength": 80
+      }
+    ],
+    "fulfillmentHint": "Enter the account ID used by the Honor of Kings China server account you want to top up.",
+    "fulfillmentNote": "Requires a China-region account. Enter the exact account ID or bound phone number used in the app.",
+    "detailRegion": "CN",
+    "detailNote": "China server only. Enter the exact game account ID / bound QQ or WeChat account details.",
+    "detailType": "Game Top-up"
   },
   {
     "id": "hpjy-cn",
@@ -3084,7 +3689,7 @@ const gear = [
     "tier": "300 Tokens",
     "image": "/assets/digital/hpjy-cn-square.png",
     "alt": "和平精英 Game for Peace (CN)",
-    "detailUrl": "",
+    "detailUrl": "/top-ups/hpjy-cn/",
     "actionLabel": "Inquire",
     "quoteName": "和平精英 Game for Peace (CN) — 300 Tokens",
     "quotePrice": "4.67",
@@ -3138,7 +3743,25 @@ const gear = [
         "label": "12980 Tokens",
         "priceText": "$201.66"
       }
-    ]
+    ],
+    "cardOpensDetail": true,
+    "fulfillmentFields": [
+      {
+        "name": "player_id",
+        "label": "Player ID",
+        "type": "number",
+        "placeholder": "Enter Player ID",
+        "required": true,
+        "minLength": 5,
+        "maxLength": 20,
+        "pattern": "^[0-9]+$"
+      }
+    ],
+    "fulfillmentHint": "Enter your Game for Peace (CN) Player ID.",
+    "fulfillmentNote": "Requires a China-region account. Enter the exact account ID or bound phone number used in the app.",
+    "detailRegion": "CN",
+    "detailNote": "China server only. Enter the exact Player ID of the account to top up.",
+    "detailType": "Game Top-up"
   }
 ];
 

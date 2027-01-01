@@ -44,34 +44,48 @@ permalink: "/top-ups/pubg-mobile/"
     </div>
     <div class="ab-hero__copy">
       <h1 class="ab-hero__title">PUBG Mobile UC</h1>
-      <p class="ab-hero__excerpt">UC is the premium currency of PUBG Mobile — the wallet behind skins, vehicle cosmetics, emotes and the Royale Pass. Ten reference packages here, from 60 UC at $0.80. Prices are for reference only. You can also pay directly with USDT (TRC20) from the Services.</p>
-      <p class="ab-hero__more"><a href="#packages">See the ten packages</a></p>
+      <p class="ab-hero__excerpt">UC is the premium currency of PUBG Mobile — the wallet behind skins, vehicle cosmetics, emotes and the Royale Pass. Select a UC amount, enter your PUBG Mobile Player ID, and pay directly with USDT (TRC20). UC is credited to your account shortly after payment confirms.</p>
+      <div class="ab-topup-tags" aria-label="Product features">
+        <span>Global</span>
+        <span>Instant Delivery</span>
+      </div>
+      <div class="ab-topup-note" role="note"><strong>Important Note:</strong> Not available for Japanese / Korean / Taiwan / Vietnam servers.</div>
+      <p class="ab-hero__more"><a href="#packages">Select a UC amount</a></p>
     </div>
   </section>
 
   <section class="ab-section" id="packages">
     <div class="ab-section__head">
-      <h2 class="ab-section__title">Packages</h2>
+      <h2 class="ab-section__title">Select Top Up Amount</h2>
     </div>
-    <p>Prices are in US dollars and are reference quotes for comparison only. Pressing Inquire opens our live chat with the package and reference price prefilled; a person then confirms availability and the final total. Digital products can also be paid directly with USDT (TRC20) from the Services, or settled offline by bank transfer through chat.</p>
-    <p class="text-xs text-zinc-400"><strong>Price</strong> · Updated: 2026-12-21</p>
-    <table>
-      <thead>
-        <tr><th>Package</th><th style="text-align:right">Price</th><th style="text-align:right">Inquire</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>60 UC</td><td style="text-align:right">$0.80</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 60 UC" data-name="PUBG Mobile UC — 60 UC" data-price="0.80">Inquire</button></p></td></tr>
-        <tr><td>300 + 25 UC</td><td style="text-align:right">$3.94</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 300 + 25 UC" data-name="PUBG Mobile UC — 300 + 25 UC" data-price="3.94">Inquire</button></p></td></tr>
-        <tr><td>600 + 60 UC</td><td style="text-align:right">$7.88</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 600 + 60 UC" data-name="PUBG Mobile UC — 600 + 60 UC" data-price="7.88">Inquire</button></p></td></tr>
-        <tr><td>1500 + 300 UC</td><td style="text-align:right">$20.10</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 1500 + 300 UC" data-name="PUBG Mobile UC — 1500 + 300 UC" data-price="20.10">Inquire</button></p></td></tr>
-        <tr><td>3000 + 850 UC</td><td style="text-align:right">$40.21</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 3000 + 850 UC" data-name="PUBG Mobile UC — 3000 + 850 UC" data-price="40.21">Inquire</button></p></td></tr>
-        <tr><td>6000 + 2100 UC</td><td style="text-align:right">$80.40</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 6000 + 2100 UC" data-name="PUBG Mobile UC — 6000 + 2100 UC" data-price="80.40">Inquire</button></p></td></tr>
-        <tr><td>12000 + 4200 UC</td><td style="text-align:right">$160.80</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 12000 + 4200 UC" data-name="PUBG Mobile UC — 12000 + 4200 UC" data-price="160.80">Inquire</button></p></td></tr>
-        <tr><td>18000 + 6300 UC</td><td style="text-align:right">$241.21</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 18000 + 6300 UC" data-name="PUBG Mobile UC — 18000 + 6300 UC" data-price="241.21">Inquire</button></p></td></tr>
-        <tr><td>24000 + 8400 UC</td><td style="text-align:right">$321.61</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 24000 + 8400 UC" data-name="PUBG Mobile UC — 24000 + 8400 UC" data-price="321.61">Inquire</button></p></td></tr>
-        <tr><td>30000 + 10500 UC</td><td style="text-align:right">$402.01</td><td style="text-align:right"><p class="ab-card__more"><button type="button" class="ab-request" aria-label="Inquire — PUBG Mobile UC — 30000 + 10500 UC" data-name="PUBG Mobile UC — 30000 + 10500 UC" data-price="402.01">Inquire</button></p></td></tr>
-      </tbody>
-    </table>
+    <p>Choose the UC package you want, enter your Player ID and pay with USDT (TRC20). Only Player ID is required; the final USDT amount is confirmed on the order page.</p>
+    <div class="ab-topup-buy" data-topup data-product-id="pubg-mobile">
+      <div class="ab-topup-packages" role="radiogroup" aria-label="Select Top Up Amount">
+        {% for g in gear %}{% if g.id == "pubg-mobile" %}{% for spec in g.specs %}
+        <button type="button" class="ab-topup-pkg{% if loop.first %} is-selected{% endif %}" role="radio" aria-checked="{{ 'true' if loop.first else 'false' }}" data-topup-spec="{{ spec.label }}" data-topup-price="{{ spec.price }}" data-topup-price-text="{{ spec.priceText }}">
+          <span class="ab-topup-pkg__radio" aria-hidden="true"></span>
+          <span class="ab-topup-pkg__label">{{ spec.label }}</span>
+          <span class="ab-topup-pkg__badge">Instant</span>
+          <span class="ab-topup-pkg__price">{{ spec.priceText }}</span>
+        </button>
+        {% endfor %}{% endif %}{% endfor %}
+      </div>
+      <aside class="ab-topup-order" aria-label="Order information">
+        <h3 class="ab-topup-order__title">Order Information</h3>
+        <label class="ab-topup-field">
+          <span class="ab-topup-field__label">Player ID <span class="ab-topup-req">*</span></span>
+          <span class="ab-topup-input-wrap">
+            <input class="ab-topup-input" type="number" inputmode="numeric" pattern="[0-9]*" name="player_id" id="topupPlayerId" data-fulfill-field="player_id" data-field-label="Player ID" data-min-length="5" data-max-length="20" data-pattern="^[0-9]+$" placeholder="Enter Player ID" autocomplete="off" aria-describedby="topupPlayerHint" required>
+            <a href="#find-uid" class="ab-topup-help" aria-label="How to find your Player ID">?</a>
+          </span>
+        </label>
+        <p class="ab-topup-hint" id="topupPlayerHint">Only Player ID is required for PUBG Mobile UC top-up. Enter it correctly to avoid top-up errors or delays.</p>
+        <div class="ab-topup-total"><span>Total</span><strong id="topupTotal">$0.80</strong></div>
+        <p class="ab-topup-lock" id="topupLock" aria-live="polite">Enter your Player ID to unlock payment.</p>
+        <button type="button" class="ab-topup-buy-btn" id="topupBuyBtn" disabled>Buy Now · Pay with USDT</button>
+        <p class="ab-topup-method">Payment method: USDT (TRC20) only. You will confirm the exact USDT amount on the payment page.</p>
+      </aside>
+    </div>
   </section>
 
   <section class="ab-section" id="about">
@@ -101,14 +115,22 @@ permalink: "/top-ups/pubg-mobile/"
     <div class="ab-section__head">
       <h2 class="ab-section__title">How to order</h2>
     </div>
-    <p>UC cannot usually be earned in any consistent way through free play, so a top-up is the practical route. A top-up credits UC to the player ID (UID) of an existing account — nothing is installed, and no password is needed.</p>
+    <p>UC cannot usually be earned in any consistent way through free play, so a top-up is the practical route. A top-up credits UC to the Player ID of an existing account — nothing is installed, and no password is needed.</p>
+    <h3>How to top up PUBG Mobile UC</h3>
     <ol>
-      <li>Pick a package above and press Inquire. The package and its reference price go into our live chat.</li>
-      <li>Send your PUBG Mobile UID in the same chat, plus the region or server you play on, so we can confirm that the package can be delivered to your account.</li>
-      <li>We confirm availability and the final total, then share the offline bank-transfer settlement details in the chat — or use the Pay with USDT button on the Services (direct USDT TRC20 payment).</li>
-      <li>Once payment is confirmed, the order is processed and the UC is credited to the UID you sent. Check the game to see the balance.</li>
+      <li>Select the UC amount you need in <a href="#packages">Select Top Up Amount</a>.</li>
+      <li>Enter your <strong>PUBG Mobile Player ID</strong> in Order Information — only Player ID is required.</li>
+      <li>Click <strong>Buy Now</strong> and pay with USDT (TRC20).</li>
+      <li>Once payment confirms, UC is credited to your Player ID shortly. You can stay logged in throughout the transaction.</li>
     </ol>
-    <p><strong>Check the UID before you settle.</strong> Once an order is in progress it is much harder to change, and UC sent to the wrong account cannot be pulled back.</p>
+    <h3>Important information</h3>
+    <ul>
+      <li><strong>Only Player ID is required</strong> for PUBG Mobile UC top-up.</li>
+      <li>Please enter your Player ID correctly to avoid top-up errors or delayed UC.</li>
+      <li><strong>Not available for Japanese / Korean / Taiwan / Vietnam servers.</strong></li>
+      <li>You may stay logged in throughout the transaction; the UC is credited to your PUBG Mobile account once complete.</li>
+    </ul>
+    <p><strong>Check your Player ID before you pay.</strong> Once an order is in progress it is much harder to change, and UC sent to the wrong account cannot be pulled back.</p>
   </section>
 
   <section class="ab-section" id="find-uid">
@@ -130,7 +152,7 @@ permalink: "/top-ups/pubg-mobile/"
     <h3>What is PUBG Mobile UC used for?</h3>
     <p>UC is the premium currency in PUBG Mobile. It buys skins, outfits, vehicle cosmetics, emotes and voice packs and bundles, and it unlocks or upgrades the Royale Pass.</p>
     <h3>What information do you need to top up?</h3>
-    <p>Usually just the correct PUBG Mobile UID and the UC package you want. Tell us the region or server you play on as well, so we can confirm the package can be delivered.</p>
+    <p>Only your correct PUBG Mobile Player ID (UID) and the UC package you want. For direct USDT payment on this page or the Services, enter your Player ID before payment unlocks. This service is not available for Japanese / Korean / Taiwan / Vietnam servers.</p>
     <h3>Where do I find my PUBG Mobile UID?</h3>
     <p>Log in to the game, tap your profile avatar or player profile icon, and the Player ID / UID is on the profile page.</p>
     <h3>How long does a UC top-up take?</h3>
@@ -150,6 +172,8 @@ permalink: "/top-ups/pubg-mobile/"
 
 </div>
 
+<script src="/assets/js/topup-detail.js" defer></script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -165,7 +189,7 @@ permalink: "/top-ups/pubg-mobile/"
         {
           "@type": "Question",
           "name": "What information do you need to top up?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Usually just the correct PUBG Mobile UID and the UC package you want. Tell us the region or server you play on as well, so we can confirm the package can be delivered." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Only your correct PUBG Mobile Player ID (UID) and the UC package you want. Enter your Player ID before paying; this service is not available for Japanese / Korean / Taiwan / Vietnam servers." }
         },
         {
           "@type": "Question",

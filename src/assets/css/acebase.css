@@ -1817,3 +1817,307 @@ body {
   .ab-payguide__side { position: static; }
   .ab-payguide__step { grid-template-columns: 36px minmax(0, 1fr); padding: 16px; }
 }
+
+/* PUBG-style delivery details: payment stays locked until required fields are filled. */
+#gmUsdtDirect:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Game top-up detail (SeaGM-style package + order panel) ---------- */
+.ab-topup-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ab-topup-tags span {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #52525b;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ab-topup-note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.ab-topup-buy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 16px;
+}
+.ab-topup-packages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ab-topup-pkg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #18181b;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.ab-topup-pkg:hover { border-color: #a1a1aa; }
+.ab-topup-pkg.is-selected {
+  border-color: #18181b;
+  background: #fafafa;
+  box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.06);
+}
+.ab-topup-pkg__radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  border: 1px solid #d4d4d8;
+  border-radius: 5px;
+  background: #ffffff;
+}
+.ab-topup-pkg.is-selected .ab-topup-pkg__radio {
+  border-color: #18181b;
+  background: #18181b;
+}
+.ab-topup-pkg.is-selected .ab-topup-pkg__radio::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.ab-topup-pkg__label {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ab-topup-pkg__badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.ab-topup-pkg__price {
+  margin-left: auto;
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ab-topup-order {
+  position: sticky;
+  top: 84px;
+  padding: 18px;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.ab-topup-order__title {
+  margin: 0 0 12px;
+  color: #18181b;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ab-topup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ab-topup-field__label {
+  color: #3f3f46;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ab-topup-req { color: #dc2626; }
+.ab-topup-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ab-topup-input-wrap input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #18181b;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.ab-topup-input-wrap input:focus {
+  border-color: #18181b;
+  background: #ffffff;
+}
+.ab-topup-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border: 1px solid #d4d4d8;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #71717a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+.ab-topup-help:hover {
+  border-color: #18181b;
+  background: #18181b;
+  color: #ffffff;
+}
+.ab-topup-hint {
+  margin: 7px 0 0;
+  color: #71717a;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.ab-topup-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #f0f0f1;
+  color: #71717a;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ab-topup-total strong {
+  color: #18181b;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ab-topup-lock {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ab-topup-lock.is-ready {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+.ab-topup-lock.is-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.ab-topup-buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  margin-top: 10px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #18181b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.ab-topup-buy-btn:hover:not(:disabled) { background: #3f3f46; }
+.ab-topup-buy-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.ab-topup-method {
+  margin: 9px 0 0;
+  color: #a1a1aa;
+  font-size: 10.5px;
+  line-height: 1.55;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .ab-topup-buy { grid-template-columns: minmax(0, 1fr); }
+  .ab-topup-order { position: static; }
+}
+
+/* Generic digital detail pages */
+.ab-topup-kicker {
+  margin: 0 0 10px;
+  color: #71717a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.ab-topup-field + .ab-topup-field { margin-top: 10px; }
+.ab-topup-input,
+.ab-topup-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #18181b;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.ab-topup-select {
+  font-size: 13px;
+  cursor: pointer;
+}
+.ab-topup-input:focus,
+.ab-topup-select:focus {
+  border-color: #18181b;
+  background: #ffffff;
+}

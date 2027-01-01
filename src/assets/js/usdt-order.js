@@ -45,6 +45,8 @@
     id: document.getElementById("orderId"),
     product: document.getElementById("orderProduct"),
     spec: document.getElementById("orderSpec"),
+    fulfillmentRow: document.getElementById("orderFulfillmentRow"),
+    fulfillment: document.getElementById("orderFulfillment"),
     baseAmount: document.getElementById("orderBaseAmount"),
     amount: document.getElementById("orderAmountUsdt"),
     created: document.getElementById("orderCreated"),
@@ -115,6 +117,19 @@
     return "";
   }
 
+  function renderFulfillment(order) {
+    var details = Array.isArray(order.fulfillment_details) ? order.fulfillment_details : [];
+    if (el.fulfillmentRow) el.fulfillmentRow.classList.toggle("hidden", !details.length);
+    if (!el.fulfillment) return;
+    el.fulfillment.textContent = "";
+    details.forEach(function (item, idx) {
+      if (idx) el.fulfillment.appendChild(document.createElement("br"));
+      var span = document.createElement("span");
+      span.textContent = (item.label || item.name || "") + ": " + (item.value || "");
+      el.fulfillment.appendChild(span);
+    });
+  }
+
   function renderOrder(order) {
     state.order = order;
     if (el.heading) el.heading.textContent = "Order " + (order.payment_id || "");
@@ -124,6 +139,7 @@
     if (el.id) el.id.textContent = order.id || "—";
     if (el.product) el.product.textContent = order.product_name || "—";
     if (el.spec) el.spec.textContent = order.spec_label || "—";
+    renderFulfillment(order);
     if (el.baseAmount) el.baseAmount.textContent = "$" + Number(order.base_amount_usdt || 0).toFixed(2);
     if (el.amount) el.amount.textContent = order.amount_usdt || "—";
     if (el.created) el.created.textContent = formatDate(order.created_at);

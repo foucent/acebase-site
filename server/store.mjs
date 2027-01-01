@@ -53,6 +53,7 @@ export function createStore(config, tron) {
       product_name TEXT NOT NULL,
       spec_label TEXT NOT NULL,
       spec_name TEXT NOT NULL,
+      fulfillment_json TEXT,
       base_amount_micro INTEGER NOT NULL,
       amount_micro INTEGER NOT NULL UNIQUE,
       currency TEXT NOT NULL DEFAULT 'USDT',
@@ -102,6 +103,10 @@ export function createStore(config, tron) {
     );
     CREATE INDEX IF NOT EXISTS idx_events_order ON payment_events(order_id);
   `);
+  const orderColumns = db.prepare("PRAGMA table_info(orders)").all();
+  if (!orderColumns.some((col) => col.name === "fulfillment_json")) {
+    db.exec("ALTER TABLE orders ADD COLUMN fulfillment_json TEXT");
+  }
 
   const productById = new Map((Array.isArray(gear) ? gear : []).map((item) => [item.id, item]));
   let scanning = false;
@@ -126,6 +131,62 @@ export function createStore(config, tron) {
     const n = Number(raw);
     if (!Number.isFinite(n) || n <= 0) return 0;
     return Math.round(n * 1000000);
+  }
+
+  function parseFulfillmentJson(raw) {
+    if (!raw) return {};
+    if (typeof raw === "object" && !Array.isArray(raw)) return raw;
+    try {
+      const parsed = JSON.parse(String(raw));
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function normalizeFulfillment(item, raw) {
+    const fields = Array.isArray(item && item.fulfillmentFields) ? item.fulfillmentFields : [];
+    if (!fields.length) return {};
+    const input = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    const out = {};
+    for (const field of fields) {
+      const name = String((field && field.name) || "").trim();
+      if (!name) continue;
+      const label = String((field && field.label) || name);
+      const value = String(input[name] == null ? "" : input[name]).trim().replace(/\s+/g, " ");
+      if (!value) {
+        if (!field || field.required !== false) {
+          throw Object.assign(new Error(label + " is required."), { status: 400 });
+        }
+        continue;
+      }
+      const max = Number(field && field.maxLength);
+      if (Number.isFinite(max) && max > 0 && value.length > max) {
+        throw Object.assign(new Error(label + " is too long."), { status: 400 });
+      }
+      const min = Number(field && field.minLength);
+      if (Number.isFinite(min) && min > 0 && value.length < min) {
+        throw Object.assign(new Error(label + " is too short."), { status: 400 });
+      }
+      if (field && field.pattern) {
+        let validPattern = true;
+        try { validPattern = new RegExp(String(field.pattern)).test(value); } catch {}
+        if (!validPattern) throw Object.assign(new Error("Please enter a valid " + label + "."), { status: 400 });
+      }
+      out[name] = value;
+    }
+    return out;
+  }
+
+  function fulfillmentDetails(item, fulfillment) {
+    const fields = Array.isArray(item && item.fulfillmentFields) ? item.fulfillmentFields : [];
+    const labels = new Map(fields.map((f) => [String(f.name || ""), String(f.label || f.name || "")]));
+    const out = [];
+    for (const [name, rawValue] of Object.entries(fulfillment || {})) {
+      const value = String(rawValue == null ? "" : rawValue).trim();
+      if (value) out.push({ name, label: labels.get(name) || name, value });
+    }
+    return out;
   }
 
   function findCatalogueItem(productId, specLabel) {
@@ -176,6 +237,8 @@ export function createStore(config, tron) {
       product_name: row.product_name,
       spec_label: row.spec_label,
       spec_name: row.spec_name,
+      fulfillment: parseFulfillmentJson(row.fulfillment_json),
+      fulfillment_details: fulfillmentDetails(productById.get(row.product_id), parseFulfillmentJson(row.fulfillment_json)),
       base_amount_micro: row.base_amount_micro,
       base_amount_usdt: formatUsdtMicro(row.base_amount_micro),
       amount_micro: row.amount_micro,
@@ -208,21 +271,23 @@ export function createStore(config, tron) {
     };
   }
 
-  function createOrder(productId, specLabel) {
+  function createOrder(productId, specLabel, fulfillmentInput) {
     if (!isValidTronAddress(config.usdtAddress)) {
       throw Object.assign(new Error("USDT receiving wallet is not configured on the server."), { status: 503 });
     }
     const { item, spec, baseMicro } = findCatalogueItem(productId, specLabel);
+    const fulfillment = normalizeFulfillment(item, fulfillmentInput);
+    const fulfillmentJson = Object.keys(fulfillment).length ? JSON.stringify(fulfillment) : null;
     const now = Date.now();
     const expiresAt = now + config.orderTtlSeconds * 1000;
     const paymentId = uniquePaymentId(now);
     const orderId = crypto.randomUUID();
     const insert = db.prepare(`
       INSERT INTO orders (
-        id, payment_id, product_id, product_name, spec_label, spec_name,
+        id, payment_id, product_id, product_name, spec_label, spec_name, fulfillment_json,
         base_amount_micro, amount_micro, currency, network, address, status,
         required_confirmations, created_at, expires_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'USDT', 'TRON_TRC20', ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'USDT', 'TRON_TRC20', ?, ?, ?, ?, ?)
     `);
 
     let lastErr = null;
@@ -233,7 +298,7 @@ export function createStore(config, tron) {
       try {
         insert.run(
           orderId, paymentId, item.id, item.name, String(spec.label || ""), String(spec.name || ""),
-          baseMicro, amountMicro, config.usdtAddress, STATUS.WAITING,
+          fulfillmentJson, baseMicro, amountMicro, config.usdtAddress, STATUS.WAITING,
           config.confirmationsRequired, now, expiresAt
         );
         addEvent(orderId, "order_created", `base=${formatUsdtMicro(baseMicro)} amount=${formatUsdtMicro(amountMicro)}`);
@@ -284,6 +349,7 @@ export function createStore(config, tron) {
     if (!orderRow) return;
     const fresh = getRow(orderRow.id);
     if (!fresh || fresh.fulfilled_at) return;
+    const fulfillment = parseFulfillmentJson(fresh.fulfillment_json);
     const payload = {
       order_id: fresh.id,
       payment_id: fresh.payment_id,
@@ -291,6 +357,8 @@ export function createStore(config, tron) {
       product_name: fresh.product_name,
       spec_label: fresh.spec_label,
       spec_name: fresh.spec_name,
+      fulfillment,
+      fulfillment_details: fulfillmentDetails(productById.get(fresh.product_id), fulfillment),
       amount_usdt: formatUsdtMicro(fresh.amount_micro),
       amount_micro: fresh.amount_micro,
       txid: fresh.txid,

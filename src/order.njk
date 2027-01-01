@@ -62,6 +62,7 @@ permalink: "/order/"
               <div><dt>Order ID</dt><dd id="orderId" class="font-mono text-[11px]">—</dd></div>
               <div><dt>Product</dt><dd id="orderProduct">—</dd></div>
               <div><dt>Package</dt><dd id="orderSpec">—</dd></div>
+              <div id="orderFulfillmentRow" class="hidden"><dt>Delivery</dt><dd id="orderFulfillment"></dd></div>
               <div><dt>Order amount</dt><dd id="orderBaseAmount">—</dd></div>
               <div class="ab-pay-dl__due"><dt>Amount due</dt><dd><strong id="orderAmountUsdt">—</strong> <span>USDT</span></dd></div>
               <div><dt>Network</dt><dd>TRON (TRC20)</dd></div>
@@ -121,7 +122,7 @@ permalink: "/order/"
           <span class="ab-payguide__num">02</span>
           <div>
             <h2 class="ab-payguide__h2">Review the order</h2>
-            <p>On the <a href="/services/">Services</a>, open a product, choose the package, and click <strong>Pay with USDT</strong>. The order page shows the exact USDT amount, a TRON (TRC20) receiving address, a QR code, and a 20-minute countdown. Check the region or server notes before you confirm.</p>
+            <p>On the <a href="/services/">Services</a>, open a product, choose the package, and click <strong>Pay with USDT</strong>. The order page shows the exact USDT amount, a TRON (TRC20) receiving address, a QR code, and a 20-minute countdown. Check the product notes and region restrictions before you confirm.</p>
           </div>
         </li>
         <li class="ab-payguide__step">
@@ -162,7 +163,7 @@ permalink: "/order/"
             <span><strong>Confirming</strong> — the transfer is being confirmed (19 blocks required).</span>
             <span><strong>Payment successful</strong> — confirmed on-chain; the order moves to fulfilment.</span>
           </div>
-          <p>For game top-ups, send your player ID/UID and server through <strong>Online Chat</strong> or the support email with your order number. For gift cards and subscriptions, send the correct region or account email if the product needs it. Never send a game password or wallet seed phrase.</p>
+          <p>For game top-ups, enter your player ID/UID in the delivery details before paying; they are attached to the order and shown on the payment page. If you need to correct them, contact us through <strong>Online Chat</strong> or the support email with your order number. For gift cards and subscriptions, send the correct region or account email if the product needs it. Never send a game password or wallet seed phrase.</p>
           <p>Need more detail? Read <a href="/guides/buy-usdt-trc20-basics/">How to get USDT on TRC20 and pay on AceBase</a> or the <a href="/faq/">AceBase FAQ</a>.</p>
         </div>
       </section>

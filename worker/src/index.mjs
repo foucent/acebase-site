@@ -134,7 +134,7 @@ async function handleApi(request, env, url, ctx) {
       return sendError(config, 429, "Too many order requests. Please wait and try again.");
     }
     const body = await readJson(request);
-    const order = await store.createOrder(body.productId, body.specLabel);
+    const order = await store.createOrder(body.productId, body.specLabel, body.fulfillment);
     return sendJson(config, 201, { order });
   }
 

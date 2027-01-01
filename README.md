@@ -185,6 +185,7 @@ npx wrangler login
 
 # Apply / update the database schema (remote)
 npx wrangler d1 execute acebase-usdt --remote --file=worker/migrations/0001_init.sql -c worker/wrangler.jsonc
+npx wrangler d1 execute acebase-usdt --remote --file=worker/migrations/0002_order_fulfillment.sql -c worker/wrangler.jsonc
 
 # Set the public receiving address (stdin avoids shell history where possible)
 printf '%s' 'TYourPublicTronAddress' | npx wrangler secret put ACEBASE_USDT_TRC20_ADDRESS -c worker/wrangler.jsonc
@@ -194,6 +195,7 @@ npx wrangler deploy -c worker/wrangler.jsonc
 
 # Local Worker test (uses local D1 and worker/.dev.vars; see worker/.dev.vars.example)
 npx wrangler d1 execute acebase-usdt --local --file=worker/migrations/0001_init.sql -c worker/wrangler.jsonc
+npx wrangler d1 execute acebase-usdt --local --file=worker/migrations/0002_order_fulfillment.sql -c worker/wrangler.jsonc
 npx wrangler dev -c worker/wrangler.jsonc --local --port 8790
 ```
 
@@ -202,6 +204,7 @@ The `database_id` in `worker/wrangler.jsonc` belongs to the `acebase-usdt` D1 da
 ### Order / payment rules
 
 - Server-side price lookup from `src/_data/gear.js` (`productId` + `specLabel`); the client cannot set or change the amount.
+- Every digital product on `/services/` has a SeaGM-style detail page at `/top-ups/<id>/` (PUBG Mobile UC keeps its custom/rich page at `/top-ups/pubg-mobile/`) with package selection, product-specific required fields (`fulfillmentFields` in `src/_data/gear.js`, e.g. Player ID / UID + Server / account email), and direct USDT checkout. The server validates those fields, stores them in `orders.fulfillment_json`, returns them on the pay/order pages, and includes them in the fulfilment webhook payload.
 - Each order gets a unique 6-decimal amount: base price + a server-generated 0.000001–0.009999 USDT tail, enforced by a database UNIQUE constraint (if allocation fails, order creation returns 409 and does not create a conflicting order).
 - Statuses: `waiting_for_payment`, `payment_detected`, `confirming`, `payment_successful`, `payment_expired`, `underpaid`, `overpaid`.
 - Only USDT TRC20 contract `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t` is accepted; TRX and other tokens are ignored.

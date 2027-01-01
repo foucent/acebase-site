@@ -1,0 +1,129 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: digitalItems
+  size: 1
+  alias: item
+permalink: "/top-ups/{{ item.id }}/"
+eleventyComputed:
+  title: "{{ item.name }} — Packages, Delivery & FAQ | AceBase"
+  description: "Buy {{ item.name }} with USDT (TRC20). Compare packages, enter the required delivery details and pay directly from your wallet."
+---
+
+<div class="ab-mag py-8" markdown="0">
+  <p class="mb-6 text-xs font-semibold text-zinc-500">
+    <a href="/services/" class="underline underline-offset-2 hover:text-zinc-900">&larr; Back to Services</a>
+  </p>
+
+  <header class="ab-hero ab-hero--article ab-hero--photo">
+    <div class="ab-hero__media">
+      <img src="{{ item.image }}" alt="{{ item.alt or item.name }}" loading="eager" decoding="async">
+    </div>
+    <div class="ab-hero__copy">
+      <p class="ab-topup-kicker">{{ item.detailType or "Game Top-up" }} · {{ item.detailRegion or "Global" }}</p>
+      <h1 class="ab-hero__title">{{ item.name }}</h1>
+      <p class="ab-hero__excerpt">Buy {{ item.name }} with USDT (TRC20). Select a package, enter the required delivery details, and pay directly from your wallet. Your order is processed once payment confirms on TRON.</p>
+      <div class="ab-topup-tags" aria-label="Product features">
+        <span>{{ item.detailRegion or "Global" }}</span>
+        {% if item.detailType %}<span>{{ item.detailType }}</span>{% endif %}
+        <span>Instant Delivery</span>
+      </div>
+      {% if item.detailNote %}
+      <div class="ab-topup-note" role="note"><strong>Important Note:</strong> {{ item.detailNote }}</div>
+      {% endif %}
+      <p class="ab-hero__more"><a href="#packages">Select an amount</a></p>
+    </div>
+  </header>
+
+  <section class="ab-section" id="packages">
+    <div class="ab-section__head">
+      <h2 class="ab-section__title">Select Amount</h2>
+    </div>
+    <p>Choose the package you want, fill in the required delivery details and pay with USDT (TRC20). Only the details listed in Order Information are required.</p>
+
+    <div class="ab-topup-buy" data-topup data-product-id="{{ item.id }}">
+      <div class="ab-topup-packages" role="radiogroup" aria-label="Select amount">
+        {% for spec in item.specs %}
+        <button type="button" class="ab-topup-pkg{% if loop.first %} is-selected{% endif %}" role="radio" aria-checked="{{ 'true' if loop.first else 'false' }}" data-topup-spec="{{ spec.label }}" data-topup-price="{{ spec.price }}" data-topup-price-text="{{ spec.priceText }}">
+          <span class="ab-topup-pkg__radio" aria-hidden="true"></span>
+          <span class="ab-topup-pkg__label">{{ spec.label }}</span>
+          <span class="ab-topup-pkg__badge">Instant</span>
+          <span class="ab-topup-pkg__price">{{ spec.priceText }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      <aside class="ab-topup-order" aria-label="Order information">
+        <h3 class="ab-topup-order__title">Order Information</h3>
+        {% for field in item.fulfillmentFields %}
+        <label class="ab-topup-field">
+          <span class="ab-topup-field__label">{{ field.label }} <span class="ab-topup-req">*</span></span>
+          {% if field.type == "select" %}
+          <select class="ab-topup-select" data-fulfill-field="{{ field.name }}" data-field-label="{{ field.label }}" required>
+            <option value="">{{ field.placeholder or ("Select " + field.label) }}</option>
+            {% for option in field.options %}<option value="{{ option }}">{{ option }}</option>{% endfor %}
+          </select>
+          {% else %}
+          <input class="ab-topup-input" type="{{ 'email' if field.type == 'email' else ('number' if field.type == 'number' else 'text') }}"
+                 name="{{ field.name }}"
+                 data-fulfill-field="{{ field.name }}"
+                 data-field-label="{{ field.label }}"
+                 {% if field.minLength %}data-min-length="{{ field.minLength }}"{% endif %}
+                 {% if field.maxLength %}maxlength="{{ field.maxLength }}"{% endif %}
+                 {% if field.pattern %}data-pattern="{{ field.pattern }}"{% endif %}
+                 placeholder="{{ field.placeholder or '' }}"
+                 autocomplete="off"
+                 required>
+          {% endif %}
+        </label>
+        {% endfor %}
+        {% if item.fulfillmentHint %}<p class="ab-topup-hint">{{ item.fulfillmentHint }}</p>{% endif %}
+        <div class="ab-topup-total"><span>Total</span><strong id="topupTotal">{{ item.specs[0].priceText if item.specs and item.specs.length else item.price }}</strong></div>
+        <p class="ab-topup-lock" id="topupLock" aria-live="polite">Fill in the required details to unlock payment.</p>
+        <button type="button" class="ab-topup-buy-btn" id="topupBuyBtn" disabled>Buy Now · Pay with USDT</button>
+        <p class="ab-topup-method">Payment method: USDT (TRC20) only. You will confirm the exact USDT amount on the payment page.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="ab-section" id="how-to-order">
+    <div class="ab-section__head">
+      <h2 class="ab-section__title">How to order</h2>
+    </div>
+    <ol>
+      <li>Select the amount you need in <a href="#packages">Select Amount</a>.</li>
+      <li>Fill in the required details in Order Information:
+        {% for field in item.fulfillmentFields %}<strong>{{ field.label }}</strong>{% if not loop.last %}, {% endif %}{% endfor %}.</li>
+      <li>Click <strong>Buy Now</strong> and pay with USDT (TRC20).</li>
+      <li>Once payment is confirmed on TRON, your order enters the delivery flow. Keep your order number for follow-up.</li>
+    </ol>
+    {% if item.fulfillmentHint %}<p>{{ item.fulfillmentHint }}</p>{% endif %}
+    {% if item.detailNote %}<p><strong>Important:</strong> {{ item.detailNote }}</p>{% endif %}
+    {% if item.fulfillmentNote %}<p>{{ item.fulfillmentNote }}</p>{% endif %}
+  </section>
+
+  <section class="ab-section" id="faq">
+    <div class="ab-section__head">
+      <h2 class="ab-section__title">FAQ</h2>
+    </div>
+    <h3>What information do I need to provide?</h3>
+    <p>For {{ item.name }}, you need to provide: {% for field in item.fulfillmentFields %}<strong>{{ field.label }}</strong>{% if not loop.last %}, {% endif %}{% endfor %}. Fill these in before paying — the payment button stays locked until they are complete.</p>
+    <h3>How is payment made?</h3>
+    <p>Payment is by USDT on TRON (TRC20) only. After you click Buy Now, the payment page shows the exact USDT amount, receiving address and a 20-minute countdown.</p>
+    <h3>How long does delivery take?</h3>
+    <p>Digital delivery follows payment confirmation on TRON. The actual delivery time depends on the product and any verification required; keep your order number for follow-up.</p>
+    {% if item.detailNote %}
+    <h3>Are there any region restrictions?</h3>
+    <p>{{ item.detailNote }}</p>
+    {% endif %}
+  </section>
+
+  <section class="ab-section" id="more">
+    <div class="ab-section__head">
+      <h2 class="ab-section__title">More from Services</h2>
+    </div>
+    <p><a href="/services/">Browse all digital products</a> &middot; <a href="/order/">How to pay</a> &middot; <a href="/faq/">FAQ</a></p>
+  </section>
+</div>
+
+<script src="/assets/js/topup-detail.js" defer></script>

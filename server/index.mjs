@@ -146,7 +146,7 @@ async function handleApi(req, res, url) {
   if (req.method === "POST" && pathname === "/api/orders") {
     if (!rateLimit(ip, 60, 10 * 60 * 1000)) return sendError(res, 429, "Too many order requests. Please wait and try again.");
     const body = await readJson(req);
-    const order = store.createOrder(body.productId, body.specLabel);
+    const order = store.createOrder(body.productId, body.specLabel, body.fulfillment);
     sendJson(res, 201, { order });
     return;
   }

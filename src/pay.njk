@@ -31,10 +31,12 @@ permalink: "/pay/"
             <div><dt>Order number</dt><dd id="payPaymentId">—</dd></div>
             <div><dt>Product</dt><dd id="payProduct">—</dd></div>
             <div><dt>Package</dt><dd id="paySpec">—</dd></div>
+            <div id="payFulfillmentRow" class="hidden"><dt>Delivery</dt><dd id="payFulfillment"></dd></div>
             <div><dt>Order amount</dt><dd id="payBaseAmount">—</dd></div>
             <div class="ab-pay-dl__due"><dt>Amount to pay</dt><dd><strong id="payAmountUsdt">—</strong> <span>USDT</span></dd></div>
             <div><dt>Network</dt><dd id="payNetwork">TRON (TRC20)</dd></div>
           </dl>
+          <p id="payFulfillmentNote" class="hidden mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900">Top-up is delivered to the Player ID shown above. Double-check before paying — wrong details can fail the top-up.</p>
           <div class="ab-pay-warning" role="note">
             <strong>Send the exact amount.</strong> You must transfer <strong id="payAmountInline">—</strong> USDT on <strong>TRON (TRC20)</strong> to the address shown. Sending a different amount, another token (such as TRX), or using another network may prevent automatic confirmation.
           </div>

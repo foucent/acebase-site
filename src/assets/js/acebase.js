@@ -109,13 +109,62 @@
     return "";
   }
 
-  async function createDirectOrder(item, spec, btn) {
+  function fulfillmentFieldsOf(item) {
+    return item && Array.isArray(item.fulfillmentFields) ? item.fulfillmentFields : [];
+  }
+
+  function fulfillmentValueValid(field, value) {
+    var v = String(value == null ? "" : value).trim();
+    if (!v) return field.required === false;
+    if (field.type === "email" || field.name === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if (field.name === "telegram_username") return /^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(v.replace(/^@+/, ""));
+    if (field.name === "tron_address") return /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(v);
+    if (field.name === "phone" || field.type === "tel") return v.replace(/\D/g, "").length >= 8;
+    if (field.pattern) {
+      try {
+        if (!new RegExp(field.pattern).test(v)) return false;
+      } catch (e) {}
+    }
+    var min = Number(field.minLength);
+    if (Number.isFinite(min) && min > 0 && v.length < min) return false;
+    return v.length >= 2;
+  }
+
+  function collectFulfillment(item, values) {
+    var fields = fulfillmentFieldsOf(item);
+    var details = {};
+    var input = values && typeof values === "object" ? values : {};
+    fields.forEach(function (field) {
+      if (!field || !field.name) return;
+      var label = field.label || field.name;
+      var value = String(input[field.name] == null ? "" : input[field.name]).trim();
+      if (!value) {
+        if (field.required !== false) throw new Error(label + " is required.");
+        return;
+      }
+      if (!fulfillmentValueValid(field, value)) throw new Error("Please enter a valid " + label + ".");
+      if (Number(field.maxLength) > 0 && value.length > Number(field.maxLength)) {
+        throw new Error(label + " is too long.");
+      }
+      details[field.name] = value;
+    });
+    return details;
+  }
+
+  async function createDirectOrder(item, spec, btn, fulfillmentValues) {
     if (!item || !spec) return;
     if (!usdtDirectConfig || usdtDirectConfig.enabled === false) {
       showStoreToast("Direct USDT payment is not enabled on this site.");
       return;
     }
     if (btn && btn.disabled) return;
+    var fulfillment;
+    try {
+      fulfillment = collectFulfillment(item, fulfillmentValues);
+    } catch (err) {
+      showStoreToast(err && err.message ? err.message : "Please fill in the delivery details.");
+      return;
+    }
     var oldHtml = btn ? btn.innerHTML : "";
     if (btn) {
       btn.disabled = true;
@@ -125,7 +174,7 @@
       var res = await fetch(directApiBase() + "/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId: item.id, specLabel: spec.label || spec.name })
+        body: JSON.stringify({ productId: item.id, specLabel: spec.label || spec.name, fulfillment: fulfillment })
       });
       var data = {};
       try { data = await res.json(); } catch (e) {}
@@ -271,6 +320,17 @@
       var item = byId.get(btn.getAttribute("data-id") || "");
       if (!item) return;
       var card = btn.closest("[data-gear-id]");
+      if (item.cardOpensDetail && item.detailUrl) {
+        window.location.href = item.detailUrl;
+        return;
+      }
+      if (fulfillmentFieldsOf(item).length) {
+        var opener = card ? card.querySelector("[data-open-gear]") : null;
+        if (opener) {
+          opener.click();
+          return;
+        }
+      }
       var spec = null;
       if (item.specs && item.specs.length) {
         var idx = card ? parseInt(card.getAttribute("data-selected-spec") || "0", 10) : 0;
@@ -300,6 +360,11 @@
       updated: document.getElementById("gmUpdated"),
       specsWrap: document.getElementById("gmSpecsWrap"),
       specs: document.getElementById("gmSpecs"),
+      fulfillWrap: document.getElementById("gmFulfillWrap"),
+      fulfillHint: document.getElementById("gmFulfillHint"),
+      fulfillFields: document.getElementById("gmFulfillFields"),
+      fulfillNote: document.getElementById("gmFulfillNote"),
+      fulfillLock: document.getElementById("gmFulfillLock"),
       prev: document.getElementById("gmPrev"),
       next: document.getElementById("gmNext"),
       counter: document.getElementById("gmCounter")
@@ -351,6 +416,98 @@
       activeSpec = spec;
       if (el.price) el.price.textContent = spec.priceText;
       if (el.specs) markSpec(Array.prototype.slice.call(el.specs.querySelectorAll(".spec-row")), row);
+    }
+
+    function currentFulfillmentValues() {
+      var values = {};
+      if (!el.fulfillFields) return values;
+      Array.prototype.forEach.call(el.fulfillFields.querySelectorAll("[data-fulfill-field]"), function (input) {
+        values[input.getAttribute("data-fulfill-field")] = input.value;
+      });
+      return values;
+    }
+
+    function syncFulfillment() {
+      if (!active) return;
+      var fields = fulfillmentFieldsOf(active);
+      if (!fields.length) {
+        if (el.fulfillWrap) el.fulfillWrap.classList.add("hidden");
+        if (el.usdtDirect) {
+          el.usdtDirect.disabled = false;
+          el.usdtDirect.classList.remove("opacity-50", "cursor-not-allowed");
+        }
+        return;
+      }
+      if (el.fulfillWrap) el.fulfillWrap.classList.remove("hidden");
+      var values = currentFulfillmentValues();
+      var ready = fields.every(function (field) {
+        var value = String(values[field.name] == null ? "" : values[field.name]).trim();
+        if (!value) return field.required === false;
+        if (Number(field.maxLength) > 0 && value.length > Number(field.maxLength)) return false;
+        return fulfillmentValueValid(field, value);
+      });
+      if (el.usdtDirect) {
+        el.usdtDirect.disabled = !ready;
+        el.usdtDirect.classList.toggle("opacity-50", !ready);
+        el.usdtDirect.classList.toggle("cursor-not-allowed", !ready);
+      }
+      if (el.fulfillLock) {
+        el.fulfillLock.textContent = ready
+          ? "Details saved — payment unlocked."
+          : "Fill every field above to unlock payment.";
+        el.fulfillLock.classList.toggle("text-emerald-700", ready);
+        el.fulfillLock.classList.toggle("text-amber-700", !ready);
+      }
+    }
+
+    function renderFulfillment(item) {
+      var fields = fulfillmentFieldsOf(item);
+      if (!el.fulfillFields) return;
+      el.fulfillFields.innerHTML = "";
+      if (!fields.length) {
+        if (el.fulfillWrap) el.fulfillWrap.classList.add("hidden");
+        syncFulfillment();
+        return;
+      }
+      if (el.fulfillWrap) el.fulfillWrap.classList.remove("hidden");
+      if (el.fulfillHint) {
+        el.fulfillHint.textContent = item.fulfillmentHint ||
+          "Required before payment. We deliver to the account you enter — wrong details = failed top-up.";
+      }
+      if (el.fulfillNote) {
+        el.fulfillNote.textContent = item.fulfillmentNote ||
+          "We top up YOUR game account by ID. Never share a password, SMS code, or authenticator.";
+      }
+      fields.forEach(function (field) {
+        if (!field || !field.name) return;
+        var label = document.createElement("label");
+        label.className = "block";
+        var caption = document.createElement("span");
+        caption.className = "block text-[11px] font-semibold text-zinc-600 mb-1";
+        caption.textContent = field.label || field.name;
+        if (field.required !== false) {
+          var req = document.createElement("span");
+          req.className = "text-red-500";
+          req.textContent = " *";
+          caption.appendChild(req);
+        }
+        var input = document.createElement("input");
+        input.type = field.type || "text";
+        input.name = field.name;
+        input.autocomplete = "off";
+        input.className = "w-full h-9 rounded-lg border border-[#e4e4e7] bg-[#fafafa] px-3 text-xs text-zinc-900 outline-none focus:border-zinc-900 focus:bg-white transition-colors";
+        input.placeholder = field.placeholder || "";
+        if (field.pattern) input.pattern = field.pattern;
+        if (Number(field.maxLength) > 0) input.maxLength = Number(field.maxLength);
+        input.setAttribute("data-fulfill-field", field.name);
+        if (field.required !== false) input.required = true;
+        input.addEventListener("input", syncFulfillment);
+        input.addEventListener("change", syncFulfillment);
+        label.appendChild(caption);
+        label.appendChild(input);
+        el.fulfillFields.appendChild(label);
+      });
+      syncFulfillment();
     }
 
     function buildSpecs(item) {
@@ -410,6 +567,7 @@
         el.usdtDirect.classList.toggle("hidden", !canUsdtDirect);
       }
       buildSpecs(item);
+      renderFulfillment(item);
       if (el.specs) el.specs.classList.toggle("ab-specs-expanded", item.category === "digital");
       if (el.email) el.email.classList.toggle("hidden", !!item.downloadUrl);
       if (item.downloadUrl) {
@@ -455,7 +613,13 @@
     document.addEventListener("click", function (event) {
       var opener = event.target.closest ? event.target.closest("[data-open-gear]") : null;
       if (opener) {
-        openGear(opener.getAttribute("data-open-gear"));
+        var openerId = opener.getAttribute("data-open-gear");
+        var openerItem = byId.get(openerId);
+        if (openerItem && openerItem.cardOpensDetail && openerItem.detailUrl) {
+          window.location.href = openerItem.detailUrl;
+          return;
+        }
+        openGear(openerId);
         return;
       }
       if (event.target.closest && event.target.closest("#closeGearBtn")) {
@@ -467,7 +631,13 @@
       var opener = event.target.closest ? event.target.closest("[data-open-gear][role='button']") : null;
       if (opener && (event.key === "Enter" || event.key === " ")) {
         event.preventDefault();
-        openGear(opener.getAttribute("data-open-gear"));
+        var openerId = opener.getAttribute("data-open-gear");
+        var openerItem = byId.get(openerId);
+        if (openerItem && openerItem.cardOpensDetail && openerItem.detailUrl) {
+          window.location.href = openerItem.detailUrl;
+          return;
+        }
+        openGear(openerId);
         return;
       }
       if (!modal.classList.contains("hidden")) {
@@ -501,8 +671,8 @@
 
     if (el.usdtDirect) {
       el.usdtDirect.addEventListener("click", function () {
-        if (!active || active.downloadUrl) return;
-        createDirectOrder(active, activeSpec, el.usdtDirect);
+        if (!active || active.downloadUrl || el.usdtDirect.disabled) return;
+        createDirectOrder(active, activeSpec, el.usdtDirect, currentFulfillmentValues());
       });
     }
 
@@ -522,6 +692,13 @@
     }
 
     var initial = new URLSearchParams(window.location.search).get("item");
-    if (initial && byId.has(initial)) openGear(initial);
+    if (initial && byId.has(initial)) {
+      var initialItem = byId.get(initial);
+      if (initialItem.cardOpensDetail && initialItem.detailUrl) {
+        window.location.replace(initialItem.detailUrl);
+      } else {
+        openGear(initial);
+      }
+    }
   }
 })();
