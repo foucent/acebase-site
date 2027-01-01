@@ -6,10 +6,17 @@ pagination:
   alias: category
 permalink: "/{{ category.slug }}/"
 eleventyComputed:
-  title: "{{ category.label }} | AceBase"
-  description: "{{ category.description }}"
+  title: "{{ category.seoTitle or (category.label ~ ' | AceBase') }}"
+  description: "{{ category.seoDescription or category.description }}"
 ---
 <section class="ab-gb-category{% if category.slug == 'gear' %} ab-gb-gear{% else %} ab-sb pb-20{% endif %} max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
+  {% if category.slug == 'services' %}
+  <header class="ab-services-head">
+    <p class="ab-topup-kicker">Digital delivery · USDT (TRC20)</p>
+    <h1>Buy Digital Game Top-Ups &amp; Gift Cards with USDT</h1>
+    <p>Choose from PUBG Mobile UC, game currencies, gift cards and subscriptions. Every product has a detail page with package prices and required delivery details; pay directly with USDT on TRON (TRC20).</p>
+  </header>
+  {% endif %}
   <div class="masonry-grid ab-gb-grid mt-0" id="gear-grid">
     {% for item in gear %}
       {% if item.category == category.key %}

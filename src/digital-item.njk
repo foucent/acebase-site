@@ -6,10 +6,10 @@ pagination:
   alias: item
 permalink: "/top-ups/{{ item.id }}/"
 eleventyComputed:
-  title: "{{ item.name }} — Packages, Delivery & FAQ | AceBase"
-  description: "Buy {{ item.name }} with USDT (TRC20). Compare packages, enter the required delivery details and pay directly from your wallet."
+  title: "{{ digitalSeo[item.id].titleTag }}"
+  description: "{{ digitalSeo[item.id].metaDescription }}"
 ---
-
+{% set seo = digitalSeo[item.id] %}
 <div class="ab-mag py-8" markdown="0">
   <p class="mb-6 text-xs font-semibold text-zinc-500">
     <a href="/services/" class="underline underline-offset-2 hover:text-zinc-900">&larr; Back to Services</a>
@@ -21,8 +21,8 @@ eleventyComputed:
     </div>
     <div class="ab-hero__copy">
       <p class="ab-topup-kicker">{{ item.detailType or "Game Top-up" }} · {{ item.detailRegion or "Global" }}</p>
-      <h1 class="ab-hero__title">{{ item.name }}</h1>
-      <p class="ab-hero__excerpt">Buy {{ item.name }} with USDT (TRC20). Select a package, enter the required delivery details, and pay directly from your wallet. Your order is processed once payment confirms on TRON.</p>
+      <h1 class="ab-hero__title">{{ seo.h1 }}</h1>
+      <p class="ab-hero__excerpt">{{ seo.intro }}</p>
       <div class="ab-topup-tags" aria-label="Product features">
         <span>{{ item.detailRegion or "Global" }}</span>
         {% if item.detailType %}<span>{{ item.detailType }}</span>{% endif %}
@@ -34,6 +34,14 @@ eleventyComputed:
       <p class="ab-hero__more"><a href="#packages">Select an amount</a></p>
     </div>
   </header>
+
+  <section class="ab-section" id="overview">
+    <div class="ab-section__head">
+      <h2 class="ab-section__title">What is {{ item.name }}?</h2>
+    </div>
+    <p>{{ seo.summary }}</p>
+    <p>{{ seo.intro }}</p>
+  </section>
 
   <section class="ab-section" id="packages">
     <div class="ab-section__head">
@@ -86,44 +94,68 @@ eleventyComputed:
     </div>
   </section>
 
+  <section class="ab-section" id="packages-guide">
+    <div class="ab-section__head">
+      <h2 class="ab-section__title">{{ item.name }} packages and prices</h2>
+    </div>
+    <table class="ab-seo-table">
+      <thead>
+        <tr><th>Package</th><th style="text-align:right">Price (USD)</th><th>Delivery</th></tr>
+      </thead>
+      <tbody>
+        {% for spec in item.specs %}
+        <tr>
+          <td>{{ spec.label }}</td>
+          <td style="text-align:right">{{ spec.priceText }}</td>
+          <td>Digital delivery after USDT payment confirmation</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="text-xs text-zinc-400"><strong>Price</strong> in USD · Updated: {{ site.pricesUpdated }}</p>
+  </section>
+
   <section class="ab-section" id="how-to-order">
     <div class="ab-section__head">
-      <h2 class="ab-section__title">How to order</h2>
+      <h2 class="ab-section__title">How to buy {{ item.name }} with USDT</h2>
     </div>
     <ol>
       <li>Select the amount you need in <a href="#packages">Select Amount</a>.</li>
-      <li>Fill in the required details in Order Information:
-        {% for field in item.fulfillmentFields %}<strong>{{ field.label }}</strong>{% if not loop.last %}, {% endif %}{% endfor %}.</li>
-      <li>Click <strong>Buy Now</strong> and pay with USDT (TRC20).</li>
+      <li>Fill in the required details in Order Information: {% for field in item.fulfillmentFields %}<strong>{{ field.label }}</strong>{% if not loop.last %}, {% endif %}{% endfor %}.</li>
+      <li>Click <strong>Buy Now</strong> and pay with USDT (TRC20). Follow the <a href="/order/">USDT payment guide</a> if you need a wallet walkthrough.</li>
       <li>Once payment is confirmed on TRON, your order enters the delivery flow. Keep your order number for follow-up.</li>
     </ol>
     {% if item.fulfillmentHint %}<p>{{ item.fulfillmentHint }}</p>{% endif %}
     {% if item.detailNote %}<p><strong>Important:</strong> {{ item.detailNote }}</p>{% endif %}
     {% if item.fulfillmentNote %}<p>{{ item.fulfillmentNote }}</p>{% endif %}
+    <p>Read the <a href="/faq/">AceBase FAQ</a> or browse all <a href="/services/">digital products</a> for more help.</p>
   </section>
 
   <section class="ab-section" id="faq">
     <div class="ab-section__head">
       <h2 class="ab-section__title">FAQ</h2>
     </div>
-    <h3>What information do I need to provide?</h3>
-    <p>For {{ item.name }}, you need to provide: {% for field in item.fulfillmentFields %}<strong>{{ field.label }}</strong>{% if not loop.last %}, {% endif %}{% endfor %}. Fill these in before paying — the payment button stays locked until they are complete.</p>
-    <h3>How is payment made?</h3>
-    <p>Payment is by USDT on TRON (TRC20) only. After you click Buy Now, the payment page shows the exact USDT amount, receiving address and a 20-minute countdown.</p>
-    <h3>How long does delivery take?</h3>
-    <p>Digital delivery follows payment confirmation on TRON. The actual delivery time depends on the product and any verification required; keep your order number for follow-up.</p>
-    {% if item.detailNote %}
-    <h3>Are there any region restrictions?</h3>
-    <p>{{ item.detailNote }}</p>
-    {% endif %}
+    {% for faq in seo.faqs %}
+    <h3>{{ faq.q }}</h3>
+    <p>{{ faq.a }}</p>
+    {% endfor %}
   </section>
 
-  <section class="ab-section" id="more">
+  {% if seo.related and seo.related.length %}
+  <section class="ab-section" id="related">
     <div class="ab-section__head">
-      <h2 class="ab-section__title">More from Services</h2>
+      <h2 class="ab-section__title">Related digital products</h2>
     </div>
-    <p><a href="/services/">Browse all digital products</a> &middot; <a href="/order/">How to pay</a> &middot; <a href="/faq/">FAQ</a></p>
+    <p>Compare these related AceBase products and their required delivery details:</p>
+    <ul>
+      {% for rel in seo.related %}
+      <li><a href="{{ rel.url }}">{{ rel.name }}</a> — choose a package and pay with USDT (TRC20).</li>
+      {% endfor %}
+    </ul>
+    <p><a href="/services/">Browse all Services</a> &middot; <a href="/order/">How to pay</a> &middot; <a href="/faq/">FAQ</a></p>
   </section>
+  {% endif %}
 </div>
 
+<script type="application/ld+json">{{ seo.jsonLd | safe }}</script>
 <script src="/assets/js/topup-detail.js" defer></script>

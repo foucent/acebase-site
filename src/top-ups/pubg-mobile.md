@@ -1,7 +1,7 @@
 ---
 layout: layouts/article.njk
-title: "PUBG Mobile UC Top Up — Packages, Delivery & FAQ"
-description: "PUBG Mobile UC reference prices from $0.80 — ten packages up to 30,000 + 10,500 UC. What UC buys, how a UID top-up works, where to find your player ID, and answers to the usual questions. Direct USDT (TRC20) payment is available from /services/."
+title: "PUBG Mobile UC Top Up — Instant USDT Delivery | AceBase"
+description: "Buy PUBG Mobile UC at AceBase with USDT (TRC20). Compare 10 packages from $0.80, enter Player ID, and get digital delivery after payment confirms."
 permalink: "/top-ups/pubg-mobile/"
 ---
 
@@ -43,7 +43,7 @@ permalink: "/top-ups/pubg-mobile/"
       <img src="/assets/digital/pubg-mobile.png" alt="PUBG Mobile UC wordmark" loading="eager" decoding="async">
     </div>
     <div class="ab-hero__copy">
-      <h1 class="ab-hero__title">PUBG Mobile UC</h1>
+      <h1 class="ab-hero__title">Buy PUBG Mobile UC with USDT (TRC20)</h1>
       <p class="ab-hero__excerpt">UC is the premium currency of PUBG Mobile — the wallet behind skins, vehicle cosmetics, emotes and the Royale Pass. Select a UC amount, enter your PUBG Mobile Player ID, and pay directly with USDT (TRC20). UC is credited to your account shortly after payment confirms.</p>
       <div class="ab-topup-tags" aria-label="Product features">
         <span>Global</span>

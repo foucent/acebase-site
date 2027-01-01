@@ -2121,3 +2121,23 @@ body {
   border-color: #18181b;
   background: #ffffff;
 }
+
+/* Services listing SEO intro */
+.ab-services-head {
+  max-width: 820px;
+  margin: 0 0 24px;
+}
+.ab-services-head h1 {
+  margin: 0;
+  color: #18181b;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.ab-services-head p:not(.ab-topup-kicker) {
+  margin: 10px 0 0;
+  color: #52525b;
+  font-size: 13px;
+  line-height: 1.7;
+}

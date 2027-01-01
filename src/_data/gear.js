@@ -423,7 +423,7 @@ const gear = [
     "price": "From $0.80",
     "tier": "60 UC",
     "image": "/assets/digital/pubg-mobile-square.png",
-    "alt": "PUBG Mobile UC wordmark",
+    "alt": "PUBG Mobile UC logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/pubg-mobile/",
     "cardOpensDetail": true,
     "actionLabel": "Inquire",
@@ -504,7 +504,8 @@ const gear = [
         "label": "30000 + 10500 UC",
         "priceText": "$402.01"
       }
-    ]
+    ],
+    "detailType": "Game Top-up"
   },
   {
     "id": "pubg-gcoin",
@@ -514,7 +515,7 @@ const gear = [
     "price": "From $0.86",
     "tier": "100 G-COIN",
     "image": "/assets/digital/pubg-gcoin-square.png",
-    "alt": "PUBG G-COIN wordmark",
+    "alt": "PUBG G-COIN logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/pubg-gcoin/",
     "actionLabel": "Inquire",
     "quoteName": "PUBG G-COIN — 100 G-COIN",
@@ -584,7 +585,7 @@ const gear = [
     "price": "From $0.75",
     "tier": "60 + 6 Bonds",
     "image": "/assets/digital/arena-breakout-square.png",
-    "alt": "Arena Breakout wordmark",
+    "alt": "Arena Breakout logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/arena-breakout/",
     "actionLabel": "Inquire",
     "quoteName": "Arena Breakout — 60 + 6 Bonds",
@@ -659,7 +660,7 @@ const gear = [
     "price": "From $0.40",
     "tier": "30 Coins",
     "image": "/assets/digital/delta-force-square.png",
-    "alt": "Delta Force wordmark",
+    "alt": "Delta Force logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/delta-force/",
     "actionLabel": "Inquire",
     "quoteName": "Delta Force — 30 Coins",
@@ -746,7 +747,7 @@ const gear = [
     "price": "From $3.15",
     "tier": "475 VP",
     "image": "/assets/digital/valorant-square.png",
-    "alt": "VALORANT wordmark",
+    "alt": "VALORANT logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/valorant/",
     "actionLabel": "Inquire",
     "quoteName": "VALORANT — 475 VP",
@@ -815,7 +816,7 @@ const gear = [
     "price": "From $2.29",
     "tier": "CS2 Case Key",
     "image": "/assets/digital/cs2-square.png",
-    "alt": "CS2 Skins & Credits wordmark",
+    "alt": "CS2 Skins & Credits logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/cs2/",
     "actionLabel": "Inquire",
     "quoteName": "CS2 Skins & Credits — CS2 Case Key",
@@ -872,7 +873,7 @@ const gear = [
     "price": "From $4.60",
     "tier": "500 Apex Coins",
     "image": "/assets/digital/apex-legends-square.png",
-    "alt": "Apex Legends Coins wordmark",
+    "alt": "Apex Legends Coins logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/apex-legends/",
     "actionLabel": "Inquire",
     "quoteName": "Apex Legends Coins — 500 Apex Coins",
@@ -942,7 +943,7 @@ const gear = [
     "price": "From $0.91",
     "tier": "100 coin",
     "image": "/assets/digital/pubg-gcoins-square.png",
-    "alt": "PUBG G-COIN CDK wordmark",
+    "alt": "PUBG G-COIN CDK logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/pubg-gcoins/",
     "actionLabel": "Inquire",
     "quoteName": "PUBG G-COIN CDK — 100 coin",
@@ -1711,7 +1712,7 @@ const gear = [
     "price": "From $0.99",
     "tier": "60 Genesis Crystals",
     "image": "/assets/digital/genshin-square.png",
-    "alt": "Genshin Impact (Global)",
+    "alt": "Genshin Impact (Global) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/genshin-impact/",
     "actionLabel": "Inquire",
     "quoteName": "Genshin Impact (Global) — 60 Genesis Crystals",
@@ -1801,7 +1802,7 @@ const gear = [
     "price": "From $0.94",
     "tier": "60 Echoes",
     "image": "/assets/digital/identity-v-square.png",
-    "alt": "Identity V (Global)",
+    "alt": "Identity V (Global) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/identity-v/",
     "actionLabel": "Inquire",
     "quoteName": "Identity V (Global) — 60 Echoes",
@@ -1883,7 +1884,7 @@ const gear = [
     "price": "From $0.90",
     "tier": "80 Tokens",
     "image": "/assets/digital/hok-square.png",
-    "alt": "Honor of Kings (Global)",
+    "alt": "Honor of Kings (Global) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/honor-of-kings/",
     "actionLabel": "Inquire",
     "quoteName": "Honor of Kings (Global) — 80 Tokens",
@@ -1971,7 +1972,7 @@ const gear = [
     "price": "From $0.99",
     "tier": "60 Oneiric Shards",
     "image": "/assets/digital/honkai-star-rail-square.png",
-    "alt": "Honkai: Star Rail (Global)",
+    "alt": "Honkai: Star Rail (Global) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/honkai-star-rail/",
     "actionLabel": "Inquire",
     "quoteName": "Honkai: Star Rail (Global) — 60 Oneiric Shards",
@@ -2060,7 +2061,7 @@ const gear = [
     "price": "From $0.99",
     "tier": "60 Monochrome",
     "image": "/assets/digital/zenless-zone-zero-square.png",
-    "alt": "Zenless Zone Zero (Global)",
+    "alt": "Zenless Zone Zero (Global) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/zenless-zone-zero/",
     "actionLabel": "Inquire",
     "quoteName": "Zenless Zone Zero (Global) — 60 Monochrome",
@@ -2149,7 +2150,7 @@ const gear = [
     "price": "From $0.87",
     "tier": "60 Lunites",
     "image": "/assets/digital/wuthering-waves-square.png",
-    "alt": "Wuthering Waves (Global)",
+    "alt": "Wuthering Waves (Global) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/wuthering-waves/",
     "actionLabel": "Inquire",
     "quoteName": "Wuthering Waves (Global) — 60 Lunites",
@@ -2257,7 +2258,7 @@ const gear = [
     "price": "From $0.91",
     "tier": "100+10 Diamonds",
     "image": "/assets/digital/free-fire-square.png",
-    "alt": "Free Fire (Global)",
+    "alt": "Free Fire (Global) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/free-fire/",
     "actionLabel": "Inquire",
     "quoteName": "Free Fire (Global) — 100+10 Diamonds",
@@ -2351,7 +2352,7 @@ const gear = [
     "price": "From $1.33",
     "tier": "78+8 Diamonds",
     "image": "/assets/digital/mobile-legends-square.png",
-    "alt": "Mobile Legends: Bang Bang",
+    "alt": "Mobile Legends: Bang Bang logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/mobile-legends/",
     "actionLabel": "Inquire",
     "quoteName": "Mobile Legends: Bang Bang — 78+8 Diamonds",
@@ -2456,7 +2457,7 @@ const gear = [
     "price": "From $4.44",
     "tier": "Operation Brite Starter Pack",
     "image": "/assets/digital/fortnite-card-square.png",
-    "alt": "Fortnite (Global)",
+    "alt": "Fortnite (Global) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/fortnite/",
     "actionLabel": "Inquire",
     "quoteName": "Fortnite (Global) — Operation Brite Starter Pack",
@@ -2550,7 +2551,7 @@ const gear = [
     "price": "From $9.13",
     "tier": "800 Robux Gift Card",
     "image": "/assets/digital/roblox-gift-card-square.png",
-    "alt": "Roblox Gift Card (Global, Robux)",
+    "alt": "Roblox Gift Card (Global, Robux) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/roblox-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Roblox Gift Card (Global, Robux) — 800 Robux Gift Card",
@@ -2597,7 +2598,7 @@ const gear = [
     "fulfillmentHint": "Enter the email address where the Roblox gift card code should be delivered.",
     "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
     "detailRegion": "Global",
-    "detailType": "Game Top-up"
+    "detailType": "Gift Card"
   },
   {
     "id": "steam-wallet",
@@ -2607,7 +2608,7 @@ const gear = [
     "price": "From $4.69",
     "tier": "5 USD",
     "image": "/assets/digital/steam-wallet-square.png",
-    "alt": "Steam Wallet Gift Card (USD)",
+    "alt": "Steam Wallet Gift Card (USD) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/steam-wallet/",
     "actionLabel": "Inquire",
     "quoteName": "Steam Wallet Gift Card (USD) — 5 USD",
@@ -2649,7 +2650,7 @@ const gear = [
     "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
     "detailRegion": "US",
     "detailNote": "US Steam Wallet code. Region-locked codes cannot be exchanged once delivered.",
-    "detailType": "Game Top-up"
+    "detailType": "Gift Card"
   },
   {
     "id": "apple-gift-card",
@@ -2659,7 +2660,7 @@ const gear = [
     "price": "From $25.50",
     "tier": "25 USD",
     "image": "/assets/digital/apple-gift-card-square.png",
-    "alt": "Apple / iTunes Gift Card (US)",
+    "alt": "Apple / iTunes Gift Card (US) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/apple-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Apple / iTunes Gift Card (US) — 25 USD",
@@ -2719,7 +2720,7 @@ const gear = [
     "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
     "detailRegion": "US",
     "detailNote": "US Apple / iTunes region only. Region-locked codes cannot be exchanged once delivered.",
-    "detailType": "Game Top-up"
+    "detailType": "Gift Card"
   },
   {
     "id": "google-play-gift-card",
@@ -2729,7 +2730,7 @@ const gear = [
     "price": "From $4.89",
     "tier": "5 USD",
     "image": "/assets/digital/google-play-gift-card-square.png",
-    "alt": "Google Play Gift Card (US)",
+    "alt": "Google Play Gift Card (US) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/google-play-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Google Play Gift Card (US) — 5 USD",
@@ -2795,7 +2796,7 @@ const gear = [
     "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
     "detailRegion": "US",
     "detailNote": "US Google Play region only. Region-locked codes cannot be exchanged once delivered.",
-    "detailType": "Game Top-up"
+    "detailType": "Gift Card"
   },
   {
     "id": "netflix-gift-card",
@@ -2805,7 +2806,7 @@ const gear = [
     "price": "From $14.98",
     "tier": "15 USD",
     "image": "/assets/digital/netflix-gift-card-us-square.png",
-    "alt": "Netflix Gift Card (US)",
+    "alt": "Netflix Gift Card (US) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/netflix-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Netflix Gift Card (US) — 15 USD",
@@ -2871,7 +2872,7 @@ const gear = [
     "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
     "detailRegion": "US",
     "detailNote": "US Netflix gift card. Region-locked codes cannot be exchanged once delivered.",
-    "detailType": "Game Top-up"
+    "detailType": "Gift Card"
   },
   {
     "id": "playstation-gift-card",
@@ -2881,7 +2882,7 @@ const gear = [
     "price": "From $24.38",
     "tier": "25 USD",
     "image": "/assets/digital/playstation-square.png",
-    "alt": "PlayStation Gift Card (US)",
+    "alt": "PlayStation Gift Card (US) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/playstation-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "PlayStation Gift Card (US) — 25 USD",
@@ -2947,7 +2948,7 @@ const gear = [
     "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
     "detailRegion": "US",
     "detailNote": "US PlayStation Store region only. Region-locked codes cannot be exchanged once delivered.",
-    "detailType": "Game Top-up"
+    "detailType": "Gift Card"
   },
   {
     "id": "xbox-gift-card",
@@ -2957,7 +2958,7 @@ const gear = [
     "price": "From $14.55",
     "tier": "15 USD",
     "image": "/assets/digital/xbox-gift-card-square.png",
-    "alt": "Xbox Gift Card (US)",
+    "alt": "Xbox Gift Card (US) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/xbox-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Xbox Gift Card (US) — 15 USD",
@@ -3011,7 +3012,7 @@ const gear = [
     "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
     "detailRegion": "US",
     "detailNote": "US Xbox region only. Region-locked codes cannot be exchanged once delivered.",
-    "detailType": "Game Top-up"
+    "detailType": "Gift Card"
   },
   {
     "id": "nintendo-eshop-gift-card",
@@ -3021,7 +3022,7 @@ const gear = [
     "price": "From $4.69",
     "tier": "5 USD",
     "image": "/assets/digital/nintendo-eshop-square.png",
-    "alt": "Nintendo eShop Gift Card (US)",
+    "alt": "Nintendo eShop Gift Card (US) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/nintendo-eshop-gift-card/",
     "actionLabel": "Inquire",
     "quoteName": "Nintendo eShop Gift Card (US) — 5 USD",
@@ -3081,7 +3082,7 @@ const gear = [
     "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
     "detailRegion": "US",
     "detailNote": "US Nintendo eShop region only. Region-locked codes cannot be exchanged once delivered.",
-    "detailType": "Game Top-up"
+    "detailType": "Gift Card"
   },
   {
     "id": "discord-nitro",
@@ -3091,7 +3092,7 @@ const gear = [
     "price": "From $4.65",
     "tier": "1 Month Nitro Basic",
     "image": "/assets/digital/discord-nitro-square.png",
-    "alt": "Discord Nitro",
+    "alt": "Discord Nitro logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/discord-nitro/",
     "actionLabel": "Inquire",
     "quoteName": "Discord Nitro — 1 Month Nitro Basic",
@@ -3142,7 +3143,7 @@ const gear = [
     "price": "From $4.88",
     "tier": "1 Month Premium",
     "image": "/assets/digital/telegram-square.png",
-    "alt": "Telegram Premium",
+    "alt": "Telegram Premium logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/telegram-premium/",
     "actionLabel": "Inquire",
     "quoteName": "Telegram Premium — 1 Month Premium",
@@ -3182,7 +3183,7 @@ const gear = [
     "price": "From $15.94",
     "tier": "1000 Diamonds",
     "image": "/assets/digital/douyin-top-up-square.png",
-    "alt": "抖音 Douyin Diamonds (CN)",
+    "alt": "抖音 Douyin Diamonds (CN) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/douyin-cn/",
     "actionLabel": "Inquire",
     "quoteName": "抖音 Douyin Diamonds (CN) — 1000 Diamonds",
@@ -3290,7 +3291,7 @@ const gear = [
     "fulfillmentNote": "Requires a China-region account. Enter the exact account ID or bound phone number used in the app.",
     "detailRegion": "CN",
     "detailNote": "China region only. Enter the exact Douyin account ID or bound phone number.",
-    "detailType": "Game Top-up"
+    "detailType": "CN App Top-up"
   },
   {
     "id": "kuaishou-cn",
@@ -3300,7 +3301,7 @@ const gear = [
     "price": "From $15.65",
     "tier": "1000 Coins",
     "image": "/assets/digital/kuaishou-cn-square.png",
-    "alt": "快手 Kuaishou Coins (CN)",
+    "alt": "快手 Kuaishou Coins (CN) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/kuaishou-cn/",
     "actionLabel": "Inquire",
     "quoteName": "快手 Kuaishou Coins (CN) — 1000 Coins",
@@ -3414,7 +3415,7 @@ const gear = [
     "fulfillmentNote": "Requires a China-region account. Enter the exact account ID or bound phone number used in the app.",
     "detailRegion": "CN",
     "detailNote": "China region only. Enter the exact Kuaishou account ID or bound phone number.",
-    "detailType": "Game Top-up"
+    "detailType": "CN App Top-up"
   },
   {
     "id": "xiaohongshu",
@@ -3424,7 +3425,7 @@ const gear = [
     "price": "From $6.33",
     "tier": "400 Shubi",
     "image": "/assets/digital/xiaohongshu-square.png",
-    "alt": "小红书 Xiaohongshu Shubi (CN)",
+    "alt": "小红书 Xiaohongshu Shubi (CN) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/xiaohongshu/",
     "actionLabel": "Inquire",
     "quoteName": "小红书 Xiaohongshu Shubi (CN) — 400 Shubi",
@@ -3508,7 +3509,7 @@ const gear = [
     "fulfillmentNote": "Requires a China-region account. Enter the exact account ID or bound phone number used in the app.",
     "detailRegion": "CN",
     "detailNote": "China region only. Enter the exact Xiaohongshu account ID or bound phone number.",
-    "detailType": "Game Top-up"
+    "detailType": "CN App Top-up"
   },
   {
     "id": "app-store-china-card",
@@ -3518,7 +3519,7 @@ const gear = [
     "price": "From $8.01",
     "tier": "¥50",
     "image": "/assets/digital/app-store-china-square.png",
-    "alt": "App Store China Gift Card (CN)",
+    "alt": "App Store China Gift Card (CN) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/app-store-china-card/",
     "actionLabel": "Inquire",
     "quoteName": "App Store China Gift Card (CN) — ¥50",
@@ -3602,7 +3603,7 @@ const gear = [
     "fulfillmentNote": "Digital codes are region-locked where stated and cannot be exchanged once delivered. Enter the correct email address for code delivery.",
     "detailRegion": "CN",
     "detailNote": "China App Store / Apple ID region only. Region-locked codes cannot be exchanged once delivered.",
-    "detailType": "Game Top-up"
+    "detailType": "Gift Card"
   },
   {
     "id": "honor-of-kings-cn",
@@ -3612,7 +3613,7 @@ const gear = [
     "price": "From $10.57",
     "tier": "680 Tokens",
     "image": "/assets/digital/hok-cn-square.png",
-    "alt": "王者荣耀 Honor of Kings (CN)",
+    "alt": "王者荣耀 Honor of Kings (CN) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/honor-of-kings-cn/",
     "actionLabel": "Inquire",
     "quoteName": "王者荣耀 Honor of Kings (CN) — 680 Tokens",
@@ -3678,7 +3679,7 @@ const gear = [
     "fulfillmentNote": "Requires a China-region account. Enter the exact account ID or bound phone number used in the app.",
     "detailRegion": "CN",
     "detailNote": "China server only. Enter the exact game account ID / bound QQ or WeChat account details.",
-    "detailType": "Game Top-up"
+    "detailType": "CN Game Top-up"
   },
   {
     "id": "hpjy-cn",
@@ -3688,7 +3689,7 @@ const gear = [
     "price": "From $4.67",
     "tier": "300 Tokens",
     "image": "/assets/digital/hpjy-cn-square.png",
-    "alt": "和平精英 Game for Peace (CN)",
+    "alt": "和平精英 Game for Peace (CN) logo — digital delivery on AceBase",
     "detailUrl": "/top-ups/hpjy-cn/",
     "actionLabel": "Inquire",
     "quoteName": "和平精英 Game for Peace (CN) — 300 Tokens",
@@ -3761,7 +3762,7 @@ const gear = [
     "fulfillmentNote": "Requires a China-region account. Enter the exact account ID or bound phone number used in the app.",
     "detailRegion": "CN",
     "detailNote": "China server only. Enter the exact Player ID of the account to top up.",
-    "detailType": "Game Top-up"
+    "detailType": "CN Game Top-up"
   }
 ];
 
